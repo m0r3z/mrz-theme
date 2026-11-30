@@ -7,6 +7,12 @@ Toutes les évolutions notables du thème. Format inspiré de [Keep a Changelog]
 ### Corrigé
 - Header transparent sous un bandeau « Top bar » : placé sous le bandeau dès le premier affichage (petit script en ligne après le bandeau), il ne saute plus au chargement.
 
+## [0.17.0] - 2026-11-30
+
+### Ajouté
+- Réglages de section « Couleur des boutons » et « Couleur du surlignage » : une couleur de la palette pour les boutons pleins et pour le mot entre `<em>` des titres de la section (classes `.mrz-buttons--*` et `.mrz-highlight--*`). Par défaut, celle du thème : rien ne change.
+- Variables `--mrz-highlight-mark-amount` (force du surlignage) et `--mrz-highlight-word-color` (couleur du mot quand une section choisit sa couleur de surlignage).
+
 ## [0.16.0] - 2026-11-30
 
 ### Ajouté
