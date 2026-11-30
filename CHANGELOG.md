@@ -4,6 +4,9 @@ Toutes les évolutions notables du thème. Format inspiré de [Keep a Changelog]
 
 ## [Non publié]
 
+### Ajouté
+- Boutique : fil d'Ariane de WooCommerce sur les fiches produit, les catégories et les étiquettes, en liste dans un `<nav>` nommé, réglable dans MRZ Theme > Boutique (activé par défaut). Variables `--mrz-breadcrumb-gap`, `--mrz-breadcrumb-color`, `--mrz-breadcrumb-size`.
+
 ## [0.11.0] - 2026-11-25
 
 ### Corrigé

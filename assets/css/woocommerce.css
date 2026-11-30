@@ -165,6 +165,34 @@
 	font-size: var(--mrz-field-font-size);
 }
 
+/* Fil d'Ariane : une ligne qui passe à la ligne, séparateur ignoré des lecteurs d'écran. */
+.woocommerce .woocommerce-breadcrumb {
+	margin: 0 0 var(--mrz-breadcrumb-gap, var(--mrz-space-lg));
+	color: var(--mrz-breadcrumb-color, var(--color-muted));
+	font-size: var(--mrz-breadcrumb-size, var(--mrz-text-sm));
+}
+
+.mrz-breadcrumb ol {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mrz-breadcrumb li + li::before {
+	content: "/" / "";
+	margin: 0 var(--mrz-space-xs);
+}
+
+.woocommerce .mrz-breadcrumb a {
+	color: inherit;
+}
+
+.woocommerce .mrz-breadcrumb a:hover {
+	color: var(--color-text);
+}
+
 /* Pagination : pastilles rondes, page courante à la couleur des boutons. */
 .woocommerce nav.woocommerce-pagination ul {
 	display: inline-flex;

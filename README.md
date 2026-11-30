@@ -201,6 +201,7 @@ Les écrans Compositions et Polices de Gutenberg sont retirés d'Apparence.
 | | Zoom au survol de l'image du produit (sans zoom, un clic ouvre l'image en plein écran) | oui |
 | | Produits par ligne (boutique, catégories ; le shortcode `[products]` garde ses colonnes, MRZ Product Filter impose les siennes avec sa barre latérale) ; sur mobile (1 ou 2) | 4, 2 |
 | | Produits similaires : nombre sous la fiche produit, sur une ligne (0 : aucun) | 4 |
+| | Fil d'Ariane sur les fiches produit, les catégories et les étiquettes (variables `--mrz-breadcrumb-gap`, `--mrz-breadcrumb-color`, `--mrz-breadcrumb-size`) | oui |
 | | Produits par page | 12 |
 | | Menu de tri, nombre de résultats | oui, oui |
 | | Badge promo : texte, réduction en pourcentage, aucun | texte |

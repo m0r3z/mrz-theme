@@ -214,6 +214,17 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 		)
 	);
 
+	mrz_theme_add_setting( $wp_customize, 'shop_breadcrumb', 'mrz_theme_sanitize_checkbox' );
+	$wp_customize->add_control(
+		'mrz_shop_breadcrumb',
+		array(
+			'label'       => __( 'Breadcrumb', 'mrz-theme-exp' ),
+			'description' => __( 'On product pages, categories and tags.', 'mrz-theme-exp' ),
+			'section'     => 'mrz_shop',
+			'type'        => 'checkbox',
+		)
+	);
+
 	mrz_theme_add_setting( $wp_customize, 'shop_sorting', 'mrz_theme_sanitize_checkbox' );
 	$wp_customize->add_control(
 		'mrz_shop_sorting',
@@ -294,6 +305,22 @@ function mrz_theme_shop_loop_tools() {
 	}
 }
 add_action( 'wp', 'mrz_theme_shop_loop_tools' );
+
+// Fil d'Ariane : liste ordonnée dans un <nav> nommé, séparateurs en CSS.
+function mrz_theme_shop_breadcrumb() {
+	if ( ! mrz_theme_option( 'shop_breadcrumb' ) || ! ( is_product() || is_product_taxonomy() ) ) {
+		return;
+	}
+	woocommerce_breadcrumb(
+		array(
+			'wrap_before' => '<nav class="woocommerce-breadcrumb mrz-breadcrumb" aria-label="' . esc_attr__( 'Breadcrumb', 'mrz-theme-exp' ) . '"><ol>',
+			'wrap_after'  => '</ol></nav>',
+			'before'      => '<li>',
+			'after'       => '</li>',
+			'delimiter'   => '',
+		)
+	);
+}
 
 /**
  * Badge promo : texte de WooCommerce, réduction en pourcentage, ou rien.

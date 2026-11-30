@@ -67,15 +67,15 @@ msgstr "Les commentaires sont fermés."
 msgid "Skip to content"
 msgstr "Aller au contenu"
 
-#: inc/admin.php:28
-#: inc/admin.php:29
+#: inc/admin.php:42
+#: inc/admin.php:43
 #: inc/customizer.php:241
 #: inc/page-options.php:62
 msgid "MRZ Theme"
 msgstr "MRZ Theme"
 
-#: inc/admin.php:39
-#: inc/admin.php:40
+#: inc/admin.php:53
+#: inc/admin.php:54
 msgid "Theme options"
 msgstr "Options du thème"
 
@@ -88,7 +88,7 @@ msgid "Section settings"
 msgstr "Réglages de la section"
 
 #: inc/builder-sections.php:54
-#: inc/builder-sections.php:520
+#: inc/builder-sections.php:518
 msgid "Background"
 msgstr "Fond"
 
@@ -97,8 +97,8 @@ msgstr "Fond"
 #: inc/builder-sections.php:210
 #: inc/builder-sections.php:226
 #: inc/builder-sections.php:271
-#: inc/builder-sections.php:692
-#: inc/woocommerce.php:192
+#: inc/builder-sections.php:688
+#: inc/woocommerce.php:258
 msgid "None"
 msgstr "Aucun"
 
@@ -125,7 +125,7 @@ msgstr "Espacement"
 
 #: inc/builder-sections.php:66
 #: inc/builder-sections.php:273
-#: inc/builder-sections.php:966
+#: inc/builder-sections.php:962
 msgid "Normal"
 msgstr "Normal"
 
@@ -156,11 +156,11 @@ msgid "Full width"
 msgstr "Pleine largeur"
 
 #: inc/builder-sections.php:91
-#: inc/builder-sections.php:891
+#: inc/builder-sections.php:887
 msgid "Anchor"
 msgstr "Ancre"
 
-#: inc/builder-sections.php:143
+#: inc/builder-sections.php:142
 msgid "Background image"
 msgstr "Image de fond"
 
@@ -172,37 +172,37 @@ msgstr "Réglages de section (à cloner)"
 msgid "Free text"
 msgstr "Texte libre"
 
-#: inc/builder-sections.php:335
-#: inc/builder-sections.php:513
-#: inc/builder-sections.php:564
-#: inc/builder-sections.php:1040
+#: inc/builder-sections.php:334
+#: inc/builder-sections.php:511
+#: inc/builder-sections.php:561
+#: inc/builder-sections.php:1036
 msgid "Title"
 msgstr "Titre"
 
-#: inc/builder-sections.php:353
-#: inc/builder-sections.php:529
-#: inc/builder-sections.php:582
-#: inc/builder-sections.php:694
-#: inc/builder-sections.php:885
-#: inc/builder-sections.php:939
+#: inc/builder-sections.php:352
+#: inc/builder-sections.php:527
+#: inc/builder-sections.php:579
+#: inc/builder-sections.php:690
+#: inc/builder-sections.php:881
+#: inc/builder-sections.php:935
 msgid "Text"
 msgstr "Texte"
 
-#: inc/builder-sections.php:382
+#: inc/builder-sections.php:380
 msgid "Raw HTML"
 msgstr "HTML brut"
 
-#: inc/builder-sections.php:388
+#: inc/builder-sections.php:386
 msgid "HTML code"
 msgstr "Code HTML"
 
-#: inc/builder-sections.php:390
+#: inc/builder-sections.php:388
 msgid "Displayed as is, scripts included. Reserved for administrators."
 msgstr "Affiché tel quel, scripts compris. Réservé aux administrateurs."
 
-#: inc/builder-sections.php:1120
-#: inc/builder-sections.php:1126
-#: inc/global-sections.php:43
+#: inc/builder-sections.php:1116
+#: inc/builder-sections.php:1122
+#: inc/global-sections.php:44
 msgid "Global section"
 msgstr "Section globale"
 
@@ -322,90 +322,90 @@ msgstr "Général"
 msgid "Content width (px)"
 msgstr "Largeur du contenu (px)"
 
-#: inc/customizer.php:609
+#: inc/customizer.php:620
 msgid "404 page"
 msgstr "Page 404"
 
-#: inc/customizer.php:610
+#: inc/customizer.php:621
 msgid "Page displayed when a URL does not exist. The real 404 status is kept for search engines."
 msgstr "Page affichée quand une adresse n'existe pas. Le vrai statut 404 est conservé pour les moteurs de recherche."
 
-#: inc/global-sections.php:21
+#: inc/global-sections.php:22
 msgid "Before the header"
 msgstr "Avant le header"
 
-#: inc/global-sections.php:22
+#: inc/global-sections.php:23
 msgid "After the header"
 msgstr "Après le header"
 
-#: inc/global-sections.php:23
+#: inc/global-sections.php:24
 msgid "Before the content"
 msgstr "Avant le contenu"
 
-#: inc/global-sections.php:24
+#: inc/global-sections.php:25
 msgid "After the content"
 msgstr "Après le contenu"
 
-#: inc/global-sections.php:25
+#: inc/global-sections.php:26
 msgid "Footer (the site footer)"
 msgstr "Footer (le pied de page du site)"
 
-#: inc/global-sections.php:26
+#: inc/global-sections.php:27
 msgid "Before the footer"
 msgstr "Avant le footer"
 
-#: inc/global-sections.php:27
+#: inc/global-sections.php:28
 msgid "After the footer"
 msgstr "Après le footer"
 
-#: inc/global-sections.php:29
+#: inc/global-sections.php:30
 msgid "WooCommerce: before the product list"
 msgstr "WooCommerce : avant la liste des produits"
 
-#: inc/global-sections.php:30
+#: inc/global-sections.php:31
 msgid "WooCommerce: after a product"
 msgstr "WooCommerce : après un produit"
 
-#: inc/global-sections.php:42
-#: inc/global-sections.php:46
+#: inc/global-sections.php:43
+#: inc/global-sections.php:47
 msgid "Global sections"
 msgstr "Sections globales"
 
-#: inc/global-sections.php:44
+#: inc/global-sections.php:45
 msgid "Add a global section"
 msgstr "Ajouter une section globale"
 
-#: inc/global-sections.php:45
+#: inc/global-sections.php:46
 msgid "Edit the global section"
 msgstr "Modifier la section globale"
 
-#: inc/global-sections.php:251
-#: inc/global-sections.php:315
+#: inc/global-sections.php:252
+#: inc/global-sections.php:316
 msgid "Manual insertion only"
 msgstr "Insertion manuelle seulement"
 
-#: inc/global-sections.php:267
+#: inc/global-sections.php:268
 msgid "Where it shows"
 msgstr "Où elle s'affiche"
 
 #. translators: %s: list of content types or pages.
-#: inc/global-sections.php:304
+#: inc/global-sections.php:305
 #, php-format
 msgid "only on %s"
 msgstr "seulement sur %s"
 
 #. translators: %s: list of content types or pages.
-#: inc/global-sections.php:307
+#: inc/global-sections.php:308
 #, php-format
 msgid "everywhere except %s"
 msgstr "partout sauf sur %s"
 
-#: inc/global-sections.php:309
+#: inc/global-sections.php:310
 msgid "whole site"
 msgstr "tout le site"
 
 #. translators: 1: location, 2: where it shows, 3: priority.
-#: inc/global-sections.php:313
+#: inc/global-sections.php:314
 #, php-format
 msgid "%1$s, %2$s (priority %3$d)"
 msgstr "%1$s, %2$s (priorité %3$d)"
@@ -426,15 +426,15 @@ msgstr "Transparent"
 msgid "Not transparent"
 msgstr "Non transparent"
 
-#: inc/setup.php:44
+#: inc/setup.php:55
 msgid "Primary menu"
 msgstr "Menu principal"
 
-#: inc/setup.php:45
+#: inc/setup.php:56
 msgid "Secondary menu (header, right)"
 msgstr "Menu secondaire (header, à droite)"
 
-#: inc/setup.php:46
+#: inc/setup.php:57
 msgid "Mobile menu (falls back to primary)"
 msgstr "Menu mobile (à défaut, le menu principal)"
 
@@ -456,7 +456,7 @@ msgid "My account"
 msgstr "Mon compte"
 
 #: inc/template-tags.php:276
-#: inc/woocommerce.php:444
+#: inc/woocommerce.php:675
 msgid "Cart"
 msgstr "Panier"
 
@@ -472,15 +472,15 @@ msgstr "Derniers articles"
 
 #: inc/carousel.php:112
 #: inc/lightbox.php:34
-#: index.php:33
-#: parts/content/single.php:35
+#: index.php:44
+#: parts/content/single.php:58
 msgid "Previous"
 msgstr "Précédent"
 
 #: inc/carousel.php:121
 #: inc/lightbox.php:35
-#: index.php:34
-#: parts/content/single.php:36
+#: index.php:45
+#: parts/content/single.php:59
 msgid "Next"
 msgstr "Suivant"
 
@@ -537,6 +537,7 @@ msgid "Drops down below the header"
 msgstr "Déroulé sous le header"
 
 #: inc/customizer.php:250
+#: inc/woocommerce-swatches.php:29
 msgid "Colors"
 msgstr "Couleurs"
 
@@ -544,7 +545,7 @@ msgstr "Couleurs"
 msgid "How the menu opens. Its look (background, blur, hover) is styled in the child theme."
 msgstr "La façon dont le menu s'ouvre. Son apparence (fond, flou, survol) se règle dans le thème enfant."
 
-#: inc/global-sections.php:28
+#: inc/global-sections.php:29
 msgid "Mobile menu: below the links"
 msgstr "Menu mobile : sous les liens"
 
@@ -616,8 +617,8 @@ msgstr "Affiché quand Polylang est actif, dans le header et le menu mobile."
 msgid "Text on %s"
 msgstr "Texte sur : %s"
 
-#: inc/builder-sections.php:343
-#: inc/builder-sections.php:572
+#: inc/builder-sections.php:342
+#: inc/builder-sections.php:569
 msgid "Title level"
 msgstr "Niveau du titre"
 
@@ -646,135 +647,135 @@ msgstr "Relancer le carrousel"
 msgid "carousel"
 msgstr "carrousel"
 
-#: inc/builder-sections.php:1047
+#: inc/builder-sections.php:1043
 msgid "A bulleted list of links."
 msgstr "Une liste à puces de liens."
 
-#: inc/builder-sections.php:497
+#: inc/builder-sections.php:495
 msgid "Add a card"
 msgstr "Ajouter une carte"
 
-#: inc/builder-sections.php:1035
+#: inc/builder-sections.php:1031
 msgid "Add a column"
 msgstr "Ajouter une colonne"
 
-#: inc/builder-sections.php:1062
+#: inc/builder-sections.php:1058
 msgid "Add a network"
 msgstr "Ajouter un réseau"
 
-#: inc/builder-sections.php:504
+#: inc/builder-sections.php:502
 msgid "An SVG icon takes the text color of the card."
 msgstr "Une icône SVG prend la couleur du texte de la carte."
 
-#: inc/builder-sections.php:425
+#: inc/builder-sections.php:423
 msgid "Autoplay"
 msgstr "Défilement automatique"
 
-#: inc/builder-sections.php:1059
+#: inc/builder-sections.php:1055
 msgid "Black SVG icon (colored by the theme), link and network name (read by screen readers)."
 msgstr "Icône SVG noire (colorée par le thème), lien et nom du réseau (lu par les lecteurs d'écran)."
 
-#: inc/builder-sections.php:1107
+#: inc/builder-sections.php:1103
 msgid "Bottom line"
 msgstr "Ligne du bas"
 
-#: inc/builder-sections.php:362
-#: inc/builder-sections.php:591
-#: inc/builder-sections.php:1024
+#: inc/builder-sections.php:361
+#: inc/builder-sections.php:588
+#: inc/builder-sections.php:1020
 msgid "Button"
 msgstr "Bouton"
 
-#: inc/builder-sections.php:399
-#: inc/builder-sections.php:494
+#: inc/builder-sections.php:397
+#: inc/builder-sections.php:492
 msgid "Cards"
 msgstr "Cartes"
 
-#: inc/builder-sections.php:417
-#: inc/builder-sections.php:809
+#: inc/builder-sections.php:415
+#: inc/builder-sections.php:805
 msgid "Carousel"
 msgstr "Carrousel"
 
-#: inc/builder-sections.php:1108
+#: inc/builder-sections.php:1104
 msgid "Copyright, legal links. Tags: {year}, {site}."
 msgstr "Copyright, liens légaux. Balises : {year}, {site}."
 
-#: inc/builder-sections.php:413
-#: inc/builder-sections.php:804
+#: inc/builder-sections.php:411
+#: inc/builder-sections.php:800
 msgid "Display"
 msgstr "Affichage"
 
-#: inc/builder-sections.php:426
+#: inc/builder-sections.php:424
 msgid "Every 5 seconds, with a pause button."
 msgstr "Toutes les 5 secondes, avec un bouton pause."
 
-#: inc/builder-sections.php:999
+#: inc/builder-sections.php:995
 msgid "Footer"
 msgstr "Footer"
 
-#: inc/builder-sections.php:416
-#: inc/builder-sections.php:807
+#: inc/builder-sections.php:414
+#: inc/builder-sections.php:803
 msgid "Grid"
 msgstr "Grille"
 
-#: inc/builder-sections.php:1067
+#: inc/builder-sections.php:1063
 msgid "Icon"
 msgstr "Icône"
 
-#: inc/builder-sections.php:503
+#: inc/builder-sections.php:501
 msgid "Image or icon"
 msgstr "Image ou icône"
 
-#: inc/builder-sections.php:538
-#: inc/builder-sections.php:953
-#: inc/builder-sections.php:1075
+#: inc/builder-sections.php:536
+#: inc/builder-sections.php:949
+#: inc/builder-sections.php:1071
 msgid "Link"
 msgstr "Lien"
 
-#: inc/builder-sections.php:1032
+#: inc/builder-sections.php:1028
 msgid "Link columns"
 msgstr "Colonnes de liens"
 
-#: inc/builder-sections.php:876
-#: inc/builder-sections.php:1046
+#: inc/builder-sections.php:872
+#: inc/builder-sections.php:1042
 msgid "Links"
 msgstr "Liens"
 
-#: inc/builder-sections.php:1005
+#: inc/builder-sections.php:1001
 msgid "Logo"
 msgstr "Logo"
 
-#: inc/builder-sections.php:1081
+#: inc/builder-sections.php:1077
 msgid "Name"
 msgstr "Nom"
 
-#: inc/builder-sections.php:522
+#: inc/builder-sections.php:520
 msgid "None (border)"
 msgstr "Aucun (bordure)"
 
-#: inc/builder-sections.php:406
-#: inc/builder-sections.php:779
+#: inc/builder-sections.php:404
+#: inc/builder-sections.php:775
 msgid "Optional. Also names the carousel for screen readers."
 msgstr "Facultatif. Nomme aussi le carrousel pour les lecteurs d'écran."
 
-#: inc/builder-sections.php:1006
+#: inc/builder-sections.php:1002
 msgid "Optional: centered above the footer."
 msgstr "Facultatif : centré au-dessus du footer."
 
-#: inc/builder-sections.php:405
-#: inc/builder-sections.php:711
-#: inc/builder-sections.php:778
+#: inc/builder-sections.php:403
+#: inc/builder-sections.php:707
+#: inc/builder-sections.php:774
 msgid "Section title"
 msgstr "Titre de la section"
 
-#: inc/builder-sections.php:1015
+#: inc/builder-sections.php:1011
 msgid "Sentence"
 msgstr "Phrase"
 
-#: inc/builder-sections.php:539
+#: inc/builder-sections.php:537
 msgid "Shown as an arrow link."
 msgstr "Affiché en lien fléché."
 
-#: inc/builder-sections.php:1058
+#: inc/builder-sections.php:1054
 msgid "Social networks"
 msgstr "Réseaux sociaux"
 
@@ -798,35 +799,31 @@ msgstr "Automatique (contenu)"
 msgid "Large (70% of the screen)"
 msgstr "Grande (70 % de l'écran)"
 
-#: inc/builder-sections.php:124
-msgid "Content centered vertically."
-msgstr "Contenu centré verticalement."
-
-#: inc/builder-sections.php:130
+#: inc/builder-sections.php:129
 msgid "Image overlay"
 msgstr "Voile sur l'image"
 
-#: inc/builder-sections.php:133
+#: inc/builder-sections.php:132
 msgid "Dark overlay, light text"
 msgstr "Voile sombre, texte clair"
 
-#: inc/builder-sections.php:134
+#: inc/builder-sections.php:133
 msgid "Light overlay, light text"
 msgstr "Voile léger, texte clair"
 
-#: inc/builder-sections.php:135
+#: inc/builder-sections.php:134
 msgid "No overlay, section colors"
 msgstr "Sans voile, couleurs de la section"
 
-#: inc/builder-sections.php:147
+#: inc/builder-sections.php:146
 msgid "Shown behind the content. On the first section of the page, it loads first (main image of the page)."
 msgstr "Affichée derrière le contenu. Sur la première section de la page, elle se charge en premier (image principale de la page)."
 
-#: inc/builder-sections.php:171
+#: inc/builder-sections.php:170
 msgid "Gradient"
 msgstr "Dégradé"
 
-#: inc/builder-sections.php:174
+#: inc/builder-sections.php:173
 msgid "From the background color to a second color"
 msgstr "De la couleur de fond vers une seconde couleur"
 
@@ -844,7 +841,7 @@ msgid "Downward"
 msgstr "Vers le bas"
 
 #: inc/builder-sections.php:195
-#: inc/builder-sections.php:979
+#: inc/builder-sections.php:975
 #: inc/customizer.php:550
 msgid "To the right"
 msgstr "Vers la droite"
@@ -867,197 +864,187 @@ msgid "Put a word between <em> and </em> to color it; <br> for a line break."
 msgstr "Mettre un mot entre <em> et </em> pour le colorer ; <br> pour un retour à la ligne."
 
 #: inc/builder-sections.php:315
-#: inc/builder-sections.php:557
+#: inc/builder-sections.php:555
 msgid "Eyebrow"
 msgstr "Surtitre"
 
-#: inc/builder-sections.php:316
-#: inc/builder-sections.php:558
-msgid "Optional. Short line above the title."
-msgstr "Facultatif. Courte ligne au-dessus du titre."
-
-#: inc/builder-sections.php:323
-#: inc/builder-sections.php:909
+#: inc/builder-sections.php:322
+#: inc/builder-sections.php:905
 msgid "Alignment"
 msgstr "Alignement"
 
-#: inc/builder-sections.php:326
-#: inc/builder-sections.php:655
-#: inc/builder-sections.php:912
+#: inc/builder-sections.php:325
+#: inc/builder-sections.php:651
+#: inc/builder-sections.php:908
 msgid "Left"
 msgstr "À gauche"
 
-#: inc/builder-sections.php:327
-#: inc/builder-sections.php:679
-#: inc/builder-sections.php:913
+#: inc/builder-sections.php:326
+#: inc/builder-sections.php:675
+#: inc/builder-sections.php:909
 msgid "Centered"
 msgstr "Centré"
 
-#: inc/builder-sections.php:370
-#: inc/builder-sections.php:599
+#: inc/builder-sections.php:369
+#: inc/builder-sections.php:596
 msgid "Second button"
 msgstr "Second bouton"
 
-#: inc/builder-sections.php:371
-#: inc/builder-sections.php:600
-msgid "Outlined."
-msgstr "Bouton à contour."
-
-#: inc/builder-sections.php:443
+#: inc/builder-sections.php:441
 msgid "Cards per row"
 msgstr "Cartes par ligne"
 
-#: inc/builder-sections.php:444
+#: inc/builder-sections.php:442
 msgid "On a large screen. Automatic: the site setting."
 msgstr "Sur grand écran. Automatique : le réglage du site."
 
-#: inc/builder-sections.php:447
-#: inc/builder-sections.php:821
+#: inc/builder-sections.php:445
+#: inc/builder-sections.php:817
 msgid "Automatic"
 msgstr "Automatique"
 
-#: inc/builder-sections.php:458
+#: inc/builder-sections.php:456
 msgid "Card style"
 msgstr "Style des cartes"
 
-#: inc/builder-sections.php:459
+#: inc/builder-sections.php:457
 msgid "Key figures: the card title is the figure, shown large."
 msgstr "Chiffres clés : le titre de la carte est le chiffre, affiché en grand."
 
-#: inc/builder-sections.php:462
+#: inc/builder-sections.php:460
 msgid "Standard"
 msgstr "Standard"
 
-#: inc/builder-sections.php:463
+#: inc/builder-sections.php:461
 msgid "Key figures"
 msgstr "Chiffres clés"
 
-#: inc/builder-sections.php:551
+#: inc/builder-sections.php:549
 msgid "Text and media"
 msgstr "Texte et média"
 
-#: inc/builder-sections.php:608
+#: inc/builder-sections.php:604
 msgid "Other column"
 msgstr "Autre colonne"
 
-#: inc/builder-sections.php:611
-#: inc/builder-sections.php:620
-#: inc/builder-sections.php:945
+#: inc/builder-sections.php:607
+#: inc/builder-sections.php:616
+#: inc/builder-sections.php:941
 msgid "Image"
 msgstr "Image"
 
-#: inc/builder-sections.php:612
+#: inc/builder-sections.php:608
 msgid "Content"
 msgstr "Contenu"
 
-#: inc/builder-sections.php:630
+#: inc/builder-sections.php:626
 msgid "Column background"
 msgstr "Fond de la colonne"
 
-#: inc/builder-sections.php:631
+#: inc/builder-sections.php:627
 msgid "None: a second text. A color: a colored box."
 msgstr "Aucun : un second texte. Une couleur : un encadré coloré."
 
-#: inc/builder-sections.php:641
+#: inc/builder-sections.php:637
 msgid "Column content"
 msgstr "Contenu de la colonne"
 
-#: inc/builder-sections.php:651
+#: inc/builder-sections.php:647
 msgid "Image or content side"
 msgstr "Côté de l'image ou du contenu"
 
-#: inc/builder-sections.php:654
+#: inc/builder-sections.php:650
 msgid "Right"
 msgstr "À droite"
 
-#: inc/builder-sections.php:663
+#: inc/builder-sections.php:659
 msgid "Column widths"
 msgstr "Largeur des colonnes"
 
-#: inc/builder-sections.php:666
+#: inc/builder-sections.php:662
 msgid "Equal"
 msgstr "Égales"
 
-#: inc/builder-sections.php:667
+#: inc/builder-sections.php:663
 msgid "Wide text (2/3)"
 msgstr "Texte large (2/3)"
 
-#: inc/builder-sections.php:668
+#: inc/builder-sections.php:664
 msgid "Wide image or content (2/3)"
 msgstr "Image ou contenu large (2/3)"
 
-#: inc/builder-sections.php:676
+#: inc/builder-sections.php:672
 msgid "Vertical alignment"
 msgstr "Alignement vertical"
 
-#: inc/builder-sections.php:680
+#: inc/builder-sections.php:676
 msgid "Top"
 msgstr "En haut"
 
-#: inc/builder-sections.php:688
+#: inc/builder-sections.php:684
 msgid "Sticky column"
 msgstr "Colonne collante"
 
-#: inc/builder-sections.php:689
+#: inc/builder-sections.php:685
 msgid "Stays visible while scrolling, on a large screen."
 msgstr "Reste visible au défilement, sur grand écran."
 
-#: inc/builder-sections.php:693
+#: inc/builder-sections.php:689
 msgid "Image or content"
 msgstr "Image ou contenu"
 
-#: inc/builder-sections.php:705
+#: inc/builder-sections.php:701
 msgid "Accordion"
 msgstr "Accordéon"
 
-#: inc/builder-sections.php:712
+#: inc/builder-sections.php:708
 msgid "Optional."
 msgstr "Facultatif."
 
-#: inc/builder-sections.php:719
-#: inc/builder-sections.php:786
+#: inc/builder-sections.php:715
+#: inc/builder-sections.php:782
 msgid "Introduction"
 msgstr "Introduction"
 
-#: inc/builder-sections.php:726
-#: inc/builder-sections.php:930
+#: inc/builder-sections.php:722
+#: inc/builder-sections.php:926
 msgid "Items"
 msgstr "Éléments"
 
-#: inc/builder-sections.php:729
-#: inc/builder-sections.php:934
+#: inc/builder-sections.php:725
+#: inc/builder-sections.php:930
 msgid "Add an item"
 msgstr "Ajouter un élément"
 
-#: inc/builder-sections.php:735
+#: inc/builder-sections.php:731
 msgid "Question or heading"
 msgstr "Question ou intitulé"
 
-#: inc/builder-sections.php:741
+#: inc/builder-sections.php:737
 msgid "Answer"
 msgstr "Réponse"
 
-#: inc/builder-sections.php:752
+#: inc/builder-sections.php:748
 msgid "First item open"
 msgstr "Premier élément ouvert"
 
-#: inc/builder-sections.php:760
+#: inc/builder-sections.php:756
 msgid "One item open at a time"
 msgstr "Un seul élément ouvert à la fois"
 
-#: inc/builder-sections.php:761
+#: inc/builder-sections.php:757
 msgid "Opening an item closes the others."
 msgstr "Ouvrir un élément ferme les autres."
 
-#: inc/builder-sections.php:1089
+#: inc/builder-sections.php:1085
 msgid "Free column: title"
 msgstr "Colonne libre : titre"
 
-#: inc/builder-sections.php:1096
+#: inc/builder-sections.php:1092
 msgid "Free column: content"
 msgstr "Colonne libre : contenu"
 
-#: inc/builder-sections.php:1097
+#: inc/builder-sections.php:1093
 msgid "After the link columns: text, newsletter form (shortcode)…"
 msgstr "Après les colonnes de liens : texte, formulaire d'inscription (shortcode)…"
 
@@ -1081,15 +1068,10 @@ msgstr "Sens du rideau"
 msgid "Upward"
 msgstr "Vers le haut"
 
-#: inc/builder-sections.php:978
+#: inc/builder-sections.php:974
 #: inc/customizer.php:549
 msgid "To the left"
 msgstr "Vers la gauche"
-
-#: inc/builder-sections.php:344
-#: inc/builder-sections.php:573
-msgid "H1 only when this section opens the page (one H1 per page). No skipped level."
-msgstr "H1 seulement quand cette section ouvre la page (un seul H1 par page). Pas de niveau sauté."
 
 #: inc/customizer.php:350
 msgid "Centered logo: main menu on the left, secondary menu and tools on the right"
@@ -1143,19 +1125,19 @@ msgstr "Le mot entre <em> et </em> d’un titre se surligne quand le titre arriv
 msgid "Subtle"
 msgstr "Légère"
 
-#: inc/builder-sections.php:152
+#: inc/builder-sections.php:151
 msgid "Background video"
 msgstr "Vidéo de fond"
 
-#: inc/builder-sections.php:153
+#: inc/builder-sections.php:152
 msgid "MP4 or WebM, muted and looped, with a pause button. Always set a background image too: it is shown first, while the video loads, and stays alone on mobile."
 msgstr "MP4 ou WebM, sans son et en boucle, avec un bouton pause. Toujours renseigner aussi une image de fond : elle s'affiche d'abord, pendant le chargement de la vidéo, et reste seule sur mobile."
 
-#: inc/builder-sections.php:162
+#: inc/builder-sections.php:161
 msgid "Video on mobile"
 msgstr "Vidéo sur mobile"
 
-#: inc/builder-sections.php:165
+#: inc/builder-sections.php:164
 msgid "Also play the video on small screens (more data)"
 msgstr "Lire aussi la vidéo sur les petits écrans (plus de données)"
 
@@ -1168,51 +1150,51 @@ msgstr "Mettre en pause la vidéo de fond"
 msgid "Play the background video"
 msgstr "Lire la vidéo de fond"
 
-#: inc/builder-sections.php:772
+#: inc/builder-sections.php:768
 msgid "Gallery"
 msgstr "Galerie"
 
-#: inc/builder-sections.php:793
+#: inc/builder-sections.php:789
 msgid "Images"
 msgstr "Images"
 
-#: inc/builder-sections.php:794
+#: inc/builder-sections.php:790
 msgid "The alternative text of each image describes it in the gallery; its caption is shown under it and in the viewer."
 msgstr "Le texte alternatif de chaque image la décrit dans la galerie ; sa légende s'affiche dessous et dans la visionneuse."
 
-#: inc/builder-sections.php:817
+#: inc/builder-sections.php:813
 msgid "Images per row"
 msgstr "Images par ligne"
 
-#: inc/builder-sections.php:818
+#: inc/builder-sections.php:814
 msgid "On a large screen."
 msgstr "Sur grand écran."
 
-#: inc/builder-sections.php:833
+#: inc/builder-sections.php:829
 msgid "Image format"
 msgstr "Format des images"
 
-#: inc/builder-sections.php:837
+#: inc/builder-sections.php:833
 msgid "Original"
 msgstr "D'origine"
 
-#: inc/builder-sections.php:838
+#: inc/builder-sections.php:834
 msgid "Square"
 msgstr "Carré"
 
-#: inc/builder-sections.php:848
+#: inc/builder-sections.php:844
 msgid "Captions"
 msgstr "Légendes"
 
-#: inc/builder-sections.php:851
+#: inc/builder-sections.php:847
 msgid "Show captions under the images"
 msgstr "Afficher les légendes sous les images"
 
-#: inc/builder-sections.php:857
+#: inc/builder-sections.php:853
 msgid "Viewer"
 msgstr "Visionneuse"
 
-#: inc/builder-sections.php:861
+#: inc/builder-sections.php:857
 msgid "Open images full size on click"
 msgstr "Ouvrir les images en grand au clic"
 
@@ -1221,7 +1203,7 @@ msgid "Image viewer"
 msgstr "Visionneuse d'images"
 
 #: inc/lightbox.php:33
-#: inc/woocommerce.php:418
+#: inc/woocommerce.php:645
 msgid "Close"
 msgstr "Fermer"
 
@@ -1249,67 +1231,67 @@ msgstr "%1$s / %2$s"
 msgid "Enlarge image %1$s of %2$s"
 msgstr "Agrandir l'image %1$s sur %2$s"
 
-#: inc/builder-sections.php:808
+#: inc/builder-sections.php:804
 msgid "Masonry (original formats, in columns)"
 msgstr "Mosaïque (formats d'origine, en colonnes)"
 
-#: inc/builder-sections.php:834
+#: inc/builder-sections.php:830
 msgid "Not used in masonry."
 msgstr "Sans effet en mosaïque."
 
-#: inc/builder-sections.php:484
+#: inc/builder-sections.php:482
 msgid "Counter"
 msgstr "Compteur"
 
-#: inc/builder-sections.php:487
+#: inc/builder-sections.php:485
 msgid "Figures count up from 0 when the cards come into view"
 msgstr "Les chiffres montent depuis 0 quand les cartes arrivent à l'écran"
 
-#: inc/builder-sections.php:870
+#: inc/builder-sections.php:866
 msgid "Anchor menu"
 msgstr "Sous-menu d'ancres"
 
-#: inc/builder-sections.php:877
+#: inc/builder-sections.php:873
 msgid "Each link goes to a section of the page that has this anchor (section settings > Anchor)."
 msgstr "Chaque lien mène à une section de la page qui a cette ancre (réglages de la section > Ancre)."
 
-#: inc/builder-sections.php:880
+#: inc/builder-sections.php:876
 msgid "Add a link"
 msgstr "Ajouter un lien"
 
-#: inc/builder-sections.php:899
+#: inc/builder-sections.php:895
 msgid "Sticky"
 msgstr "Collant"
 
-#: inc/builder-sections.php:903
+#: inc/builder-sections.php:899
 msgid "Stays visible under the header while scrolling"
 msgstr "Reste visible sous le header pendant le défilement"
 
-#: inc/builder-sections.php:924
+#: inc/builder-sections.php:920
 msgid "Scrolling band"
 msgstr "Bandeau défilant"
 
-#: inc/builder-sections.php:962
+#: inc/builder-sections.php:958
 msgid "Speed"
 msgstr "Vitesse"
 
-#: inc/builder-sections.php:965
+#: inc/builder-sections.php:961
 msgid "Slow"
 msgstr "Lent"
 
-#: inc/builder-sections.php:967
+#: inc/builder-sections.php:963
 msgid "Fast"
 msgstr "Rapide"
 
-#: inc/builder-sections.php:975
+#: inc/builder-sections.php:971
 msgid "Direction"
 msgstr "Sens"
 
-#: inc/builder-sections.php:987
+#: inc/builder-sections.php:983
 msgid "Separator"
 msgstr "Séparateur"
 
-#: inc/builder-sections.php:988
+#: inc/builder-sections.php:984
 msgid "Between two texts."
 msgstr "Entre deux textes."
 
@@ -1335,128 +1317,126 @@ msgid "The page fades out to this color, then the next page comes in: the two pa
 msgstr "La page s'efface sur cette couleur, puis la suivante arrive : les deux pages ne se superposent jamais."
 
 #. translators: %d: réduction en pourcentage.
-#: inc/woocommerce.php:284
+#: inc/woocommerce.php:366
 #, php-format
 msgid "-%d%%"
 msgstr "-%d %%"
 
-#: inc/woocommerce.php:97
+#: inc/woocommerce.php:108
 msgid "Add to cart without reloading the product page"
 msgstr "Ajout au panier sans recharger la fiche produit"
 
-#: inc/woocommerce.php:83
+#: inc/woocommerce.php:94
 msgid "Cart icon"
 msgstr "Icône du panier"
 
-#: inc/woocommerce.php:447
+#: inc/woocommerce.php:678
 msgid "Close the cart"
 msgstr "Fermer le panier"
 
-#: inc/woocommerce.php:465
+#: inc/woocommerce.php:696
 msgid "Continue shopping"
 msgstr "Continuer les achats"
 
-#: inc/woocommerce.php:419
+#: inc/woocommerce.php:649
+#: inc/woocommerce.php:781
 msgid "Decrease quantity"
 msgstr "Diminuer la quantité"
 
-#: inc/woocommerce.php:108
+#: inc/woocommerce.php:119
 msgid "Description, additional information and reviews"
 msgstr "Description, informations complémentaires et avis"
 
-#: inc/woocommerce.php:191
+#: inc/woocommerce.php:257
 msgid "Discount (\"-20%\")"
 msgstr "Réduction (« -20 % »)"
 
-#: inc/woocommerce.php:88
+#: inc/woocommerce.php:99
 msgid "Goes to the cart page"
 msgstr "Mène à la page Panier"
 
-#: inc/woocommerce.php:420
+#: inc/woocommerce.php:650
+#: inc/woocommerce.php:786
 msgid "Increase quantity"
 msgstr "Augmenter la quantité"
 
-#: inc/woocommerce.php:113
+#: inc/woocommerce.php:124
 msgid "Next to the images, under the add to cart button"
 msgstr "À côté des images, sous le bouton d'ajout au panier"
 
-#: inc/woocommerce.php:176
+#: inc/woocommerce.php:242
 msgid "Number of results"
 msgstr "Nombre de résultats"
 
-#: inc/woocommerce.php:87
+#: inc/woocommerce.php:98
 msgid "Opens a cart panel on the right"
 msgstr "Ouvre un panneau du panier à droite"
 
-#: inc/woocommerce.php:201
+#: inc/woocommerce.php:267
 msgid "Plus and minus buttons around the quantity"
 msgstr "Boutons plus et moins autour de la quantité"
 
-#: inc/woocommerce.php:152
+#: inc/woocommerce.php:192
 msgid "Products per page"
 msgstr "Produits par page"
 
-#: inc/woocommerce.php:123
+#: inc/woocommerce.php:163
 msgid "Products per row"
 msgstr "Produits par ligne"
 
-#: inc/woocommerce.php:138
+#: inc/woocommerce.php:178
 msgid "Products per row on mobile"
 msgstr "Produits par ligne sur mobile"
 
-#: inc/woocommerce.php:186
+#: inc/woocommerce.php:252
 msgid "Sale badge"
 msgstr "Badge promo"
 
-#: inc/woocommerce.php:74
+#: inc/woocommerce.php:85
 msgid "Shop"
 msgstr "Boutique"
 
-#: inc/woocommerce.php:124
-msgid "Shop, categories and related products. The [products] shortcode keeps its own columns."
-msgstr "Boutique, catégories et produits similaires. Le shortcode [products] garde ses propres colonnes."
-
-#: inc/woocommerce.php:109
+#: inc/woocommerce.php:120
 msgid "Shown as accordions instead of tabs."
 msgstr "Affichés en accordéons, sans onglets."
 
-#: inc/woocommerce.php:166
+#: inc/woocommerce.php:232
 msgid "Sorting menu"
 msgstr "Menu de tri"
 
-#: inc/woocommerce.php:190
+#: inc/woocommerce.php:256
 msgid "Text (\"Sale!\")"
 msgstr "Texte (« Promo ! »)"
 
-#: inc/woocommerce.php:421
+#: inc/woocommerce.php:651
 msgid "The product could not be added to the cart. Please try again."
 msgstr "Le produit n'a pas pu être ajouté au panier. Veuillez réessayer."
 
-#: inc/woocommerce.php:98
+#: inc/woocommerce.php:109
 msgid "The product lists follow the WooCommerce setting (Settings > Products)."
 msgstr "Les listes de produits suivent le réglage de WooCommerce (Réglages > Produits)."
 
-#: inc/woocommerce.php:114
+#: inc/woocommerce.php:125
 msgid "Under the images, full width"
 msgstr "Sous les images, pleine largeur"
 
-#: inc/builder-sections.php:931
+#: inc/builder-sections.php:927
 msgid "A text, or an image (logo). With a logo, the text becomes its alternative text (the logo name); left empty, the media library alternative text is used."
 msgstr "Un texte, ou une image (logo). Avec un logo, le texte devient son texte alternatif (le nom du logo) ; vide, c'est celui de la médiathèque."
 
-#: inc/builder-sections.php:471
+#: inc/builder-sections.php:469
 msgid "Link style"
 msgstr "Style du lien"
 
-#: inc/builder-sections.php:474
+#: inc/builder-sections.php:472
 msgid "Arrow link"
 msgstr "Lien fléché"
 
-#: inc/builder-sections.php:475
+#: inc/builder-sections.php:473
 msgid "Outline button"
 msgstr "Bouton à contour"
 
-#: inc/builder-sections.php:476
+#: inc/builder-sections.php:474
 msgid "Filled button"
 msgstr "Bouton plein"
 
@@ -1493,147 +1473,205 @@ msgctxt "menu button"
 msgid "Menu"
 msgstr "Menu"
 
+#: inc/global-sections.php:21
 msgid "Top bar (above the header, hidden on scroll)"
 msgstr "Bandeau au-dessus du header (masqué au défilement)"
 
+#: inc/customizer.php:609
 msgid "Play scroll animations only once"
 msgstr "Jouer les animations au défilement une seule fois"
 
+#: inc/customizer.php:610
 msgid "Once an element has appeared, it stays, even when scrolling back up and down again. Unchecked: the animation plays when scrolling down, and in reverse when scrolling back up."
 msgstr "Un élément apparu reste affiché, même si on remonte puis redescend. Décoché : l’animation se joue en descendant, et à l’envers en remontant."
 
-
-
+#: inc/woocommerce.php:646
 msgid "out of stock"
 msgstr "en rupture de stock"
 
+#: inc/woocommerce-swatches.php:28
 msgid "Buttons"
 msgstr "Pastilles"
 
+#: inc/woocommerce-swatches.php:42
 msgid "Drop-down menu"
 msgstr "Menu déroulant"
 
+#: inc/woocommerce-swatches.php:139
+#: inc/woocommerce-swatches.php:150
+#: inc/woocommerce-swatches.php:182
 msgid "Color"
 msgstr "Couleur"
 
+#: inc/woocommerce-swatches.php:132
 msgid "Shown as a round swatch on the product page. Empty: the name is shown instead."
 msgstr "Affichée en rond de couleur sur la fiche produit. Vide : le nom s’affiche à la place."
 
 #. translators: %s: couleur choisie, après le libellé de l'attribut (« Couleur : Moutarde »).
+#: inc/woocommerce.php:648
 #, php-format
 msgid ": %s"
 msgstr " : %s"
 
 #. translators: %s: nom du produit.
+#: inc/woocommerce.php:785
 #, php-format
 msgid "Quantity of %s"
 msgstr "Quantité de %s"
 
+#: inc/woocommerce.php:206
 msgid "Related products"
 msgstr "Produits similaires"
 
+#: inc/woocommerce.php:207
 msgid "Number shown under the product page, on one row. 0: none."
 msgstr "Nombre affiché sous la fiche produit, sur une ligne. 0 : aucun."
 
+#: inc/woocommerce.php:164
 msgid "Shop and categories. The [products] shortcode keeps its own columns."
 msgstr "Boutique et catégories. Le shortcode [products] garde ses propres colonnes."
 
+#: inc/woocommerce.php:931
 msgid "Don’t have an account yet?"
 msgstr "Vous n’avez pas encore de compte ?"
 
+#: inc/woocommerce.php:933
 msgid "Sign up"
 msgstr "S’inscrire"
 
+#: inc/woocommerce.php:944
 msgid "Already have an account?"
 msgstr "Vous avez déjà un compte ?"
 
+#: inc/woocommerce.php:946
 msgid "Log in"
 msgstr "Se connecter"
 
+#: inc/woocommerce.php:962
 msgid "Back to log in"
 msgstr "Retour à la connexion"
 
+#: inc/blog.php:20
 msgid "Blog"
 msgstr "Blog"
 
+#: inc/blog.php:29
 msgid "Single post layout"
 msgstr "Disposition de l’article seul"
 
+#: inc/blog.php:30
 msgid "Banner: the featured image fills the top of the post, with the title on it, and the header is transparent over it. A post without a featured image keeps the classic layout."
 msgstr "Bannière : l’image à la une occupe le haut de l’article, avec le titre posé dessus, et le header passe par-dessus en transparent. Un article sans image à la une garde la disposition classique."
 
+#: inc/blog.php:34
 msgid "Classic: title, then featured image"
 msgstr "Classique : titre, puis image à la une"
 
+#: inc/blog.php:35
 msgid "Banner: title on the featured image"
 msgstr "Bannière : titre posé sur l’image à la une"
 
+#: inc/blog.php:44
 msgid "Posts per row"
 msgstr "Articles par ligne"
 
+#: inc/blog.php:45
 msgid "Blog page, categories, archives and search, on a computer. One per row on mobile."
 msgstr "Page des articles, catégories, archives et recherche, sur ordinateur. Un par ligne sur mobile."
 
+#: inc/blog.php:59
 msgid "Show the excerpt in the lists"
 msgstr "Afficher l’extrait dans les listes"
 
+#: inc/blog.php:143
 msgid "Categories"
 msgstr "Catégories"
 
+#: inc/blog.php:148
 msgid "All"
 msgstr "Tous"
 
+#: inc/blog.php:69
 msgid "Show the previous and next posts"
 msgstr "Afficher les articles précédent et suivant"
 
+#: inc/blog.php:70
 msgid "Links at the bottom of a single post, before the comments."
 msgstr "Liens en bas de l’article seul, avant les commentaires."
 
+#: inc/builder-sections.php:1356
 msgid "Show the section settings"
 msgstr "Afficher les réglages de la section"
 
+#: inc/builder-sections.php:343
+#: inc/builder-sections.php:570
 msgid "One H1 per page."
 msgstr "Un seul H1 par page."
 
+#: inc/builder-sections.php:1417
 msgid "Expand all"
 msgstr "Tout déplier"
 
+#: inc/builder-sections.php:1421
 msgid "Collapse all"
 msgstr "Tout replier"
 
+#: inc/woocommerce.php:134
+#: inc/woocommerce.php:521
 msgid "Product images"
 msgstr "Images du produit"
 
+#: inc/woocommerce.php:135
 msgid "Stacked: every image one under the other, the product details stay on screen while scrolling. On mobile, stacked images are swiped sideways, and side thumbnails go under the image."
 msgstr "Images empilées : toutes les images les unes sous les autres, la fiche du produit reste à l'écran pendant le défilement. Sur mobile, les images empilées se font glisser de côté, et les miniatures placées sur le côté passent sous l'image."
 
+#: inc/woocommerce.php:139
 msgid "Slideshow, thumbnails below"
 msgstr "Diaporama, miniatures dessous"
 
+#: inc/woocommerce.php:140
 msgid "Slideshow, thumbnails on the left"
 msgstr "Diaporama, miniatures à gauche"
 
+#: inc/woocommerce.php:141
 msgid "Slideshow, thumbnails on the right"
 msgstr "Diaporama, miniatures à droite"
 
+#: inc/woocommerce.php:142
 msgid "Stacked images, thumbnails on the left"
 msgstr "Images empilées, miniatures à gauche"
 
+#: inc/woocommerce.php:143
 msgid "Stacked images, thumbnails on the right"
 msgstr "Images empilées, miniatures à droite"
 
+#: inc/woocommerce.php:152
 msgid "Zoom on the product image"
 msgstr "Zoom sur l'image du produit"
 
+#: inc/woocommerce.php:153
 msgid "Enlarges the image under the mouse; the magnifier button opens it in full screen. Without zoom, a click on the image opens it in full screen."
 msgstr "Agrandit l'image sous la souris ; la loupe l'ouvre en plein écran. Sans zoom, un clic sur l'image l'ouvre en plein écran."
 
 #. translators: %d: image number.
+#: inc/woocommerce.php:532
+#, php-format
 msgid "Image %d"
 msgstr "Image %d"
 
+#: inc/builder-sections.php:1386
 msgid "Site sections"
 msgstr "Sections du site"
 
+#: inc/builder-sections.php:1387
 msgid "Theme sections"
 msgstr "Sections du thème"
+
+#: inc/woocommerce.php:221
+#: inc/woocommerce.php:316
+msgid "Breadcrumb"
+msgstr "Fil d’Ariane"
+
+#: inc/woocommerce.php:222
+msgid "On product pages, categories and tags."
+msgstr "Sur les fiches produit, les catégories et les étiquettes."

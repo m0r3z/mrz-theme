@@ -15,6 +15,7 @@ if ( mrz_theme_shop_has_sections() ) {
 }
 ?>
 <div class="mrz-container py-12">
+	<?php mrz_theme_shop_breadcrumb(); ?>
 	<?php woocommerce_content(); ?>
 </div>
 <?php

@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MRZ Theme Experience 0.10.2\n"
+"Project-Id-Version: MRZ Theme Experience 0.11.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/mrz-theme-exp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T16:24:29+00:00\n"
+"POT-Creation-Date: 2026-11-30T10:40:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: mrz-theme-exp\n"
@@ -137,7 +137,7 @@ msgstr ""
 #: inc/builder-sections.php:226
 #: inc/builder-sections.php:271
 #: inc/builder-sections.php:688
-#: inc/woocommerce.php:247
+#: inc/woocommerce.php:258
 msgid "None"
 msgstr ""
 
@@ -1323,7 +1323,7 @@ msgid "Image viewer"
 msgstr ""
 
 #: inc/lightbox.php:33
-#: inc/woocommerce.php:618
+#: inc/woocommerce.php:645
 msgid "Close"
 msgstr ""
 
@@ -1405,7 +1405,7 @@ msgid "My account"
 msgstr ""
 
 #: inc/template-tags.php:276
-#: inc/woocommerce.php:648
+#: inc/woocommerce.php:675
 msgid "Cart"
 msgstr ""
 
@@ -1487,7 +1487,7 @@ msgid "Under the images, full width"
 msgstr ""
 
 #: inc/woocommerce.php:134
-#: inc/woocommerce.php:494
+#: inc/woocommerce.php:521
 msgid "Product images"
 msgstr ""
 
@@ -1548,96 +1548,105 @@ msgid "Number shown under the product page, on one row. 0: none."
 msgstr ""
 
 #: inc/woocommerce.php:221
+#: inc/woocommerce.php:316
+msgid "Breadcrumb"
+msgstr ""
+
+#: inc/woocommerce.php:222
+msgid "On product pages, categories and tags."
+msgstr ""
+
+#: inc/woocommerce.php:232
 msgid "Sorting menu"
 msgstr ""
 
-#: inc/woocommerce.php:231
+#: inc/woocommerce.php:242
 msgid "Number of results"
 msgstr ""
 
-#: inc/woocommerce.php:241
+#: inc/woocommerce.php:252
 msgid "Sale badge"
 msgstr ""
 
-#: inc/woocommerce.php:245
+#: inc/woocommerce.php:256
 msgid "Text (\"Sale!\")"
 msgstr ""
 
-#: inc/woocommerce.php:246
+#: inc/woocommerce.php:257
 msgid "Discount (\"-20%\")"
 msgstr ""
 
-#: inc/woocommerce.php:256
+#: inc/woocommerce.php:267
 msgid "Plus and minus buttons around the quantity"
 msgstr ""
 
 #. translators: %d: réduction en pourcentage.
-#: inc/woocommerce.php:339
+#: inc/woocommerce.php:366
 #, php-format
 msgid "-%d%%"
 msgstr ""
 
 #. translators: %d: image number.
-#: inc/woocommerce.php:505
+#: inc/woocommerce.php:532
 #, php-format
 msgid "Image %d"
 msgstr ""
 
-#: inc/woocommerce.php:619
+#: inc/woocommerce.php:646
 msgid "out of stock"
 msgstr ""
 
 #. translators: %s: couleur choisie, après le libellé de l'attribut (« Couleur : Moutarde »).
-#: inc/woocommerce.php:621
+#: inc/woocommerce.php:648
 #, php-format
 msgid ": %s"
 msgstr ""
 
-#: inc/woocommerce.php:622
-#: inc/woocommerce.php:754
+#: inc/woocommerce.php:649
+#: inc/woocommerce.php:781
 msgid "Decrease quantity"
 msgstr ""
 
-#: inc/woocommerce.php:623
-#: inc/woocommerce.php:759
+#: inc/woocommerce.php:650
+#: inc/woocommerce.php:786
 msgid "Increase quantity"
 msgstr ""
 
-#: inc/woocommerce.php:624
+#: inc/woocommerce.php:651
 msgid "The product could not be added to the cart. Please try again."
 msgstr ""
 
-#: inc/woocommerce.php:651
+#: inc/woocommerce.php:678
 msgid "Close the cart"
 msgstr ""
 
-#: inc/woocommerce.php:669
+#: inc/woocommerce.php:696
 msgid "Continue shopping"
 msgstr ""
 
 #. translators: %s: nom du produit.
-#: inc/woocommerce.php:758
+#: inc/woocommerce.php:785
 #, php-format
 msgid "Quantity of %s"
 msgstr ""
 
-#: inc/woocommerce.php:904
+#: inc/woocommerce.php:931
 msgid "Don’t have an account yet?"
 msgstr ""
 
-#: inc/woocommerce.php:906
+#: inc/woocommerce.php:933
 msgid "Sign up"
 msgstr ""
 
-#: inc/woocommerce.php:917
+#: inc/woocommerce.php:944
 msgid "Already have an account?"
 msgstr ""
 
-#: inc/woocommerce.php:919
+#: inc/woocommerce.php:946
 msgid "Log in"
 msgstr ""
 
-#: inc/woocommerce.php:935
+#: inc/woocommerce.php:962
 msgid "Back to log in"
 msgstr ""
 
