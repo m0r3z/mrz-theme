@@ -80,7 +80,8 @@
 	--gf-ctrl-label-font-size-primary: var(--mrz-label-font-size);
 	--gf-ctrl-label-font-weight-primary: var(--mrz-label-font-weight);
 	--gf-ctrl-label-color-secondary: var(--color-text);
-	--gf-ctrl-label-font-size-secondary: var(--mrz-field-font-size);
+	/* Libellés des cases et boutons radio, consentement compris. */
+	--gf-ctrl-label-font-size-secondary: var(--mrz-choice-label-size);
 	--gf-ctrl-label-color-quaternary: var(--color-text);
 	--gf-ctrl-desc-color: var(--color-muted);
 	--gf-ctrl-desc-font-size: var(--mrz-text-sm);
@@ -113,6 +114,18 @@
 	--gf-ctrl-btn-shadow: none;
 	--gf-ctrl-btn-shadow-hover: none;
 	--gf-ctrl-btn-shadow-focus: none;
+}
+
+/*
+ * Phrase « * indique les champs nécessaires » : sa taille et son astérisque, qu'Orbital
+ * ne règle par aucune variable (l'astérisque y prend directement --gf-color-danger).
+ */
+.gform_wrapper.gform-theme--framework .gform_required_legend {
+	font-size: var(--mrz-form-legend-size);
+}
+
+.gform_wrapper.gform-theme--framework .gform_required_legend .gfield_required {
+	color: var(--mrz-required-color, var(--gf-color-danger));
 }
 
 /* Survol du bouton : comme les boutons du thème. */

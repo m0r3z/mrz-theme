@@ -157,6 +157,10 @@
 	--mrz-label-font-weight: 600;
 	/* Formulaires Gravity Forms : écart vertical entre deux lignes de champs (celui d'Orbital par défaut). */
 	--mrz-form-gap-y: 2.5rem;
+	/* Petits textes des formulaires : libellés des cases et boutons radio (consentement compris),
+	   phrase « * indique les champs nécessaires ». Par défaut, comme aujourd'hui. */
+	--mrz-choice-label-size: var(--mrz-field-font-size);
+	--mrz-form-legend-size: 1em;
 	/* --mrz-required-color : couleur de l'astérisque des champs obligatoires (rouge de Gravity Forms par défaut). */
 
 	/* Menus (header et menu mobile) */
