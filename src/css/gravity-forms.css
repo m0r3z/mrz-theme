@@ -84,6 +84,11 @@
 	--gf-ctrl-label-color-quaternary: var(--color-text);
 	--gf-ctrl-desc-color: var(--color-muted);
 	--gf-ctrl-desc-font-size: var(--mrz-text-sm);
+	/* Indicateur des champs obligatoires (astérisque ou texte) : rouge d'Orbital si le site n'en choisit pas. */
+	--gf-ctrl-label-color-req: var(--mrz-required-color, var(--gf-color-danger));
+
+	/* Écart vertical entre deux lignes de champs */
+	--gf-form-gap-y: var(--mrz-form-gap-y);
 
 	/* Bouton d'envoi : le bouton du thème */
 	--gf-ctrl-btn-bg-color-primary: var(--mrz-button-bg);

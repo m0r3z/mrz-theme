@@ -155,6 +155,9 @@
 	--mrz-field-radius: var(--radius-base);
 	--mrz-label-font-size: 0.9375rem;
 	--mrz-label-font-weight: 600;
+	/* Formulaires Gravity Forms : écart vertical entre deux lignes de champs (celui d'Orbital par défaut). */
+	--mrz-form-gap-y: 2.5rem;
+	/* --mrz-required-color : couleur de l'astérisque des champs obligatoires (rouge de Gravity Forms par défaut). */
 
 	/* Menus (header et menu mobile) */
 	--mrz-menu-font-family: var(--font-body);
