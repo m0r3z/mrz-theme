@@ -248,12 +248,19 @@
 
 .woocommerce div.product .product_title {
 	font-size: var(--mrz-product-single-title-size, var(--mrz-h2));
+	margin-bottom: var(--mrz-product-single-title-space, 0);
 }
 
 /* Prix de la fiche produit (celui de la colonne d'achat, pas des listes). */
 .woocommerce div.product .summary .price {
 	font-size: var(--mrz-product-single-price-size, 1.25em);
 	font-weight: var(--mrz-product-single-price-weight, 400);
+	margin-bottom: var(--mrz-product-single-price-space, 0);
+}
+
+/* Air sous le formulaire d'ajout de la fiche (2em de WooCommerce par défaut). */
+.woocommerce div.product .summary form.cart {
+	margin-bottom: var(--mrz-product-cart-space, 2em);
 }
 
 /*
@@ -434,6 +441,7 @@
 }
 
 .woocommerce div.product .summary .mrz-product-details {
+	margin-top: var(--mrz-product-details-space, var(--mrz-space-xl));
 	margin-bottom: 0;
 }
 
