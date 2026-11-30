@@ -7,6 +7,11 @@ Toutes les évolutions notables du thème. Format inspiré de [Keep a Changelog]
 ### Corrigé
 - Header transparent sous un bandeau « Top bar » : placé sous le bandeau dès le premier affichage (petit script en ligne après le bandeau), il ne saute plus au chargement.
 
+## [0.15.1] - 2026-11-30
+
+### Corrigé
+- Quantité des cartes produit : les boutons − et + s'ajoutent aussi aux grilles remplacées en AJAX (filtres, pagination), qui arrivaient sans eux.
+
 ## [0.15.0] - 2026-11-30
 
 ### Ajouté
