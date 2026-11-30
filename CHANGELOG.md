@@ -4,6 +4,14 @@ Toutes les évolutions notables du thème. Format inspiré de [Keep a Changelog]
 
 ## [Non publié]
 
+## [0.14.0] - 2026-11-30
+
+### Ajouté
+- Gravity Forms : variables `--mrz-choice-label-size` (libellés des cases et boutons radio, consentement compris ; taille des champs par défaut) et `--mrz-form-legend-size` (phrase « * indique les champs nécessaires », 1em par défaut).
+
+### Corrigé
+- Gravity Forms : l'astérisque de la phrase « * indique les champs nécessaires » suit `--mrz-required-color`, comme celui des libellés.
+
 ## [0.13.0] - 2026-11-30
 
 ### Ajouté
