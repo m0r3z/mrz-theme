@@ -4,6 +4,11 @@ Toutes les évolutions notables du thème. Format inspiré de [Keep a Changelog]
 
 ## [Non publié]
 
+## [0.13.0] - 2026-11-30
+
+### Ajouté
+- Gravity Forms : variables `--mrz-form-gap-y` (écart vertical entre deux lignes de champs, 2,5 rem par défaut, comme Orbital) et `--mrz-required-color` (couleur de l'indicateur des champs obligatoires, rouge de Gravity Forms tant qu'elle n'est pas définie).
+
 ## [0.12.0] - 2026-11-30
 
 ### Ajouté
