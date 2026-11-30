@@ -7,6 +7,14 @@ Toutes les évolutions notables du thème. Format inspiré de [Keep a Changelog]
 ### Corrigé
 - Header transparent sous un bandeau « Top bar » : placé sous le bandeau dès le premier affichage (petit script en ligne après le bandeau), il ne saute plus au chargement.
 
+## [0.16.0] - 2026-11-30
+
+### Ajouté
+- Fiche produit : espaces de la colonne d'achat réglables, `--mrz-product-single-title-space` (sous le titre), `--mrz-product-single-price-space` (sous le prix), `--mrz-product-cart-space` (sous le formulaire d'ajout) et `--mrz-product-details-space` (au-dessus des accordéons). Valeurs par défaut inchangées.
+
+### Corrigé
+- Fiche produit : la quantité n'est plus décalée de l'écart `--mrz-product-cart-gap` (clearfix de WooCommerce compté dans la ligne flexible).
+
 ## [0.15.1] - 2026-11-30
 
 ### Corrigé
