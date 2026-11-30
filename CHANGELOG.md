@@ -4,6 +4,18 @@ Toutes les évolutions notables du thème. Format inspiré de [Keep a Changelog]
 
 ## [Non publié]
 
+### Corrigé
+- Header transparent sous un bandeau « Top bar » : placé sous le bandeau dès le premier affichage (petit script en ligne après le bandeau), il ne saute plus au chargement.
+
+## [0.15.0] - 2026-11-30
+
+### Ajouté
+- Fiche produit : variables `--mrz-product-single-title-size` (titre, `--mrz-h2` par défaut), `--mrz-product-single-price-size` et `--mrz-product-single-price-weight` (prix), `--mrz-product-cart-gap` et `--mrz-product-cart-button-grow` (bouton d'ajout qui prend la place restante à côté de la quantité).
+
+### Modifié
+- Fil d'Ariane (réglage Boutique) : aussi sur la page Boutique.
+- Fiche produit : quantité et bouton d'ajout alignés par une ligne flexible au lieu de flottants (même rendu par défaut).
+
 ## [0.14.0] - 2026-11-30
 
 ### Ajouté
