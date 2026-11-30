@@ -275,6 +275,14 @@
 	gap: var(--mrz-product-cart-gap, var(--mrz-space-sm));
 }
 
+/* Le clearfix de WooCommerce (::before, ::after) deviendrait un élément de la ligne et décalerait la quantité de l'écart. */
+.woocommerce div.product form.cart:not(.variations_form)::before,
+.woocommerce div.product form.cart:not(.variations_form)::after,
+.woocommerce div.product .woocommerce-variation-add-to-cart::before,
+.woocommerce div.product .woocommerce-variation-add-to-cart::after {
+	content: none;
+}
+
 .woocommerce div.product form.cart:not(.variations_form) .quantity,
 .woocommerce div.product .woocommerce-variation-add-to-cart .quantity {
 	float: none;
