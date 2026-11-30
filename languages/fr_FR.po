@@ -1675,3 +1675,18 @@ msgstr "Fil d’Ariane"
 #: inc/woocommerce.php:222
 msgid "On product pages, categories and tags."
 msgstr "Sur les fiches produit, les catégories et les étiquettes."
+
+msgid "Button color"
+msgstr "Couleur des boutons"
+
+msgid "Filled buttons of the section. Check the contrast with the background."
+msgstr "Boutons pleins de la section. Vérifier le contraste avec le fond."
+
+msgid "Highlight color"
+msgstr "Couleur du surlignage"
+
+msgid "Word between <em> and </em> in the titles of the section."
+msgstr "Mot entre <em> et </em> dans les titres de la section."
+
+msgid "Theme default"
+msgstr "Celle du thème"

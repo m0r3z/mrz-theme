@@ -902,6 +902,71 @@
 		--mrz-button-color: var(--color-primary);
 	}
 
+	/*
+	 * Réglages de section « Couleur des boutons » et « Couleur du surlignage » : une couleur de
+	 * la palette pour les boutons pleins et pour le mot en couleur des titres (et son surlignage).
+	 * Après les fonds : le choix l'emporte sur l'inversion des boutons d'un fond principal.
+	 */
+	.mrz-buttons--light {
+		--mrz-button-bg: var(--color-light);
+		--mrz-button-color: var(--color-light-contrast);
+	}
+
+	.mrz-buttons--dark {
+		--mrz-button-bg: var(--color-dark);
+		--mrz-button-color: var(--color-dark-contrast);
+	}
+
+	.mrz-buttons--primary {
+		--mrz-button-bg: var(--color-primary);
+		--mrz-button-color: var(--color-primary-contrast);
+	}
+
+	.mrz-buttons--secondary {
+		--mrz-button-bg: var(--color-secondary);
+		--mrz-button-color: var(--color-secondary-contrast);
+	}
+
+	.mrz-buttons--tertiary {
+		--mrz-button-bg: var(--color-tertiary);
+		--mrz-button-color: var(--color-tertiary-contrast);
+	}
+
+	.mrz-buttons--quaternary {
+		--mrz-button-bg: var(--color-quaternary);
+		--mrz-button-color: var(--color-quaternary-contrast);
+	}
+
+	.mrz-highlight--light {
+		--mrz-title-highlight-color: var(--mrz-highlight-word-color, var(--color-light));
+		--mrz-highlight-mark: color-mix(in srgb, var(--color-light) var(--mrz-highlight-mark-amount), transparent);
+	}
+
+	.mrz-highlight--dark {
+		--mrz-title-highlight-color: var(--mrz-highlight-word-color, var(--color-dark));
+		--mrz-highlight-mark: color-mix(in srgb, var(--color-dark) var(--mrz-highlight-mark-amount), transparent);
+	}
+
+	.mrz-highlight--primary {
+		--mrz-title-highlight-color: var(--mrz-highlight-word-color, var(--color-primary));
+		--mrz-highlight-mark: color-mix(in srgb, var(--color-primary) var(--mrz-highlight-mark-amount), transparent);
+	}
+
+	.mrz-highlight--secondary {
+		--mrz-title-highlight-color: var(--mrz-highlight-word-color, var(--color-secondary));
+		--mrz-highlight-mark: color-mix(in srgb, var(--color-secondary) var(--mrz-highlight-mark-amount), transparent);
+	}
+
+	.mrz-highlight--tertiary {
+		--mrz-title-highlight-color: var(--mrz-highlight-word-color, var(--color-tertiary));
+		--mrz-highlight-mark: color-mix(in srgb, var(--color-tertiary) var(--mrz-highlight-mark-amount), transparent);
+	}
+
+	.mrz-highlight--quaternary {
+		--mrz-title-highlight-color: var(--mrz-highlight-word-color, var(--color-quaternary));
+		--mrz-highlight-mark: color-mix(in srgb, var(--color-quaternary) var(--mrz-highlight-mark-amount), transparent);
+	}
+
 	/* Voile sombre sur les images de fond : le texte prend Clair. */
 	.mrz-has-image {
 		--mrz-title-color: currentColor;

@@ -100,6 +100,8 @@ Le Texte libre et les sections sur mesure qui les reprennent ont un groupe de r�
 | Dégradé | De la couleur de fond vers une seconde couleur de la palette, vers le bas, la droite ou en diagonale |
 | Animation au défilement | Aucune, apparition vers le haut, fondu, zoom, en cascade (éléments un par un, sauf dans un accordéon). Déclenchée quand l'élément entre à l'écran, puis jouée en entier ; jouée à l'envers en remontant, ou une seule fois (MRZ Theme > General) ; jamais sur la première section ; coupée si le visiteur limite les animations |
 | Parallaxe | Aucune, légère, moyenne : l'image de fond défile moins vite que la page |
+| Couleur des boutons | Celle du thème, ou une couleur de la palette pour les boutons pleins de la section (vérifier le contraste avec le fond) |
+| Couleur du surlignage | Celle du thème, ou une couleur de la palette pour le mot entre `<em>` des titres de la section et son surlignage |
 | Vidéo de fond | MP4 ou WebM, sans son, en boucle, avec bouton pause. L'image de fond s'affiche d'abord et reste seule sur mobile (sauf « Vidéo sur mobile »), si le visiteur limite les animations ou économise ses données |
 
 **Bannière de page** : un Texte libre en tête de page, titre en H1, image de fond, hauteur grande ou plein écran. Le header transparent suit tout seul.

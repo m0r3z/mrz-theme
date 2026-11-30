@@ -326,7 +326,9 @@
 	--mrz-motion-easing: cubic-bezier(0.25, 0.6, 0.3, 1); /* départ franc, arrivée tout en douceur */
 	--mrz-parallax-light: 8%;
 	--mrz-parallax-medium: 16%;
-	--mrz-highlight-mark: color-mix(in srgb, var(--color-primary) 25%, transparent); /* surlignage du mot en couleur */
+	--mrz-highlight-mark-amount: 25%; /* force du surlignage (part de la couleur) */
+	--mrz-highlight-mark: color-mix(in srgb, var(--color-primary) var(--mrz-highlight-mark-amount), transparent); /* surlignage du mot en couleur */
+	/* --mrz-highlight-word-color : couleur du mot quand une section choisit sa couleur de surlignage (celle choisie par défaut). */
 	--mrz-highlight-height: 0.35em;
 	--mrz-highlight-duration: 0.8s; /* tracé du surlignage animé */
 	--mrz-highlight-delay: 0.2s; /* après l'arrivée du titre */

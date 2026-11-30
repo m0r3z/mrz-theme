@@ -151,6 +151,14 @@ function mrz_theme_section_open( $layout, $args = array() ) {
 	if ( in_array( $height, array( 'large', 'screen' ), true ) ) {
 		$classes[] = 'mrz-height--' . $height;
 	}
+	// Couleur des boutons et du mot en couleur des titres : une couleur de la palette, sinon celle du thème.
+	$colors = array( 'light', 'dark', 'primary', 'secondary', 'tertiary', 'quaternary' );
+	if ( in_array( $settings['button_color'] ?? 'none', $colors, true ) ) {
+		$classes[] = 'mrz-buttons--' . $settings['button_color'];
+	}
+	if ( in_array( $settings['highlight_color'] ?? 'none', $colors, true ) ) {
+		$classes[] = 'mrz-highlight--' . $settings['highlight_color'];
+	}
 	// Animation au défilement : jamais sur la première section (elle porterait l'image principale, LCP).
 	$motion = $settings['motion'] ?? 'none';
 	if ( in_array( $motion, array( 'fade_up', 'fade', 'zoom', 'cascade' ), true ) && 1 !== ( $GLOBALS['mrz_theme_section_index'] ?? 0 ) && empty( $GLOBALS['mrz_theme_in_menu'] ) ) {

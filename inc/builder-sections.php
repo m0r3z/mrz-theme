@@ -230,6 +230,27 @@ function mrz_theme_section_settings_field( $prefix ) {
 				'default_value' => 'none',
 				'wrapper'       => array( 'width' => '50' ),
 			),
+			array(
+				'key'           => $prefix . '_settings_button_color',
+				'name'          => 'button_color',
+				'label'         => __( 'Button color', 'mrz-theme-exp' ),
+				'instructions'  => __( 'Filled buttons of the section. Check the contrast with the background.', 'mrz-theme-exp' ),
+				'type'          => 'select',
+				'choices'       => mrz_theme_background_choices( __( 'Theme default', 'mrz-theme-exp' ) ),
+				'default_value' => 'none',
+				'wrapper'       => array( 'width' => '50' ),
+			),
+			array(
+				'key'           => $prefix . '_settings_highlight_color',
+				'name'          => 'highlight_color',
+				'label'         => __( 'Highlight color', 'mrz-theme-exp' ),
+				// Échappé : ACF affiche l'aide en HTML, les balises citées doivent rester visibles.
+				'instructions'  => esc_html__( 'Word between <em> and </em> in the titles of the section.', 'mrz-theme-exp' ),
+				'type'          => 'select',
+				'choices'       => mrz_theme_background_choices( __( 'Theme default', 'mrz-theme-exp' ) ),
+				'default_value' => 'none',
+				'wrapper'       => array( 'width' => '50' ),
+			),
 		),
 	);
 }

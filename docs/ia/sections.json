@@ -194,6 +194,40 @@
                     "medium": "Medium"
                 },
                 "default": "none"
+            },
+            {
+                "name": "button_color",
+                "key": "field_mrz_section_settings_button_color",
+                "type": "select",
+                "label": "Button color",
+                "instructions": "Filled buttons of the section. Check the contrast with the background.",
+                "choices": {
+                    "none": "Theme default",
+                    "light": "Light",
+                    "dark": "Dark",
+                    "primary": "Primary color",
+                    "secondary": "Secondary color",
+                    "tertiary": "Tertiary color",
+                    "quaternary": "Quaternary color"
+                },
+                "default": "none"
+            },
+            {
+                "name": "highlight_color",
+                "key": "field_mrz_section_settings_highlight_color",
+                "type": "select",
+                "label": "Highlight color",
+                "instructions": "Word between <em> and </em> in the titles of the section.",
+                "choices": {
+                    "none": "Theme default",
+                    "light": "Light",
+                    "dark": "Dark",
+                    "primary": "Primary color",
+                    "secondary": "Secondary color",
+                    "tertiary": "Tertiary color",
+                    "quaternary": "Quaternary color"
+                },
+                "default": "none"
             }
         ]
     },
