@@ -308,7 +308,7 @@ add_action( 'wp', 'mrz_theme_shop_loop_tools' );
 
 // Fil d'Ariane : liste ordonnée dans un <nav> nommé, séparateurs en CSS.
 function mrz_theme_shop_breadcrumb() {
-	if ( ! mrz_theme_option( 'shop_breadcrumb' ) || ! ( is_product() || is_product_taxonomy() ) ) {
+	if ( ! mrz_theme_option( 'shop_breadcrumb' ) || ! ( is_product() || is_product_taxonomy() || is_shop() ) ) {
 		return;
 	}
 	woocommerce_breadcrumb(

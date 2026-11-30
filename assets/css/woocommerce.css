@@ -247,7 +247,36 @@
 }
 
 .woocommerce div.product .product_title {
-	font-size: var(--mrz-h2);
+	font-size: var(--mrz-product-single-title-size, var(--mrz-h2));
+}
+
+/* Prix de la fiche produit (celui de la colonne d'achat, pas des listes). */
+.woocommerce div.product .summary .price {
+	font-size: var(--mrz-product-single-price-size, 1.25em);
+	font-weight: var(--mrz-product-single-price-weight, 400);
+}
+
+/*
+ * Quantité et bouton d'ajout de la fiche sur une ligne. Le bouton prend la place restante
+ * si --mrz-product-cart-button-grow vaut 1 (0 par défaut : sa largeur).
+ */
+.woocommerce div.product form.cart:not(.variations_form),
+.woocommerce div.product .woocommerce-variation-add-to-cart {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--mrz-product-cart-gap, var(--mrz-space-sm));
+}
+
+.woocommerce div.product form.cart:not(.variations_form) .quantity,
+.woocommerce div.product .woocommerce-variation-add-to-cart .quantity {
+	float: none;
+	margin: 0;
+}
+
+.woocommerce div.product form.cart .single_add_to_cart_button {
+	flex-grow: var(--mrz-product-cart-button-grow, 0);
+	float: none;
 }
 
 /* Bouton désactivé (variation non choisie, commande en cours) : même bouton, atténué. */
