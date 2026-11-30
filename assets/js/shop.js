@@ -315,6 +315,19 @@
 		if ( window.jQuery ) {
 			window.jQuery( document.body ).on( 'updated_wc_div updated_cart_totals', addQuantityButtons );
 		}
+		// Grille de produits remplacée en AJAX (filtres, pagination) : les nouveaux champs reçoivent aussi leurs boutons.
+		if ( window.MutationObserver ) {
+			new MutationObserver( function ( mutations ) {
+				var added = mutations.some( function ( mutation ) {
+					return Array.prototype.some.call( mutation.addedNodes, function ( node ) {
+						return 1 === node.nodeType && ( node.matches( 'input.qty' ) || node.querySelector( 'input.qty' ) );
+					} );
+				} );
+				if ( added ) {
+					addQuantityButtons();
+				}
+			} ).observe( document.body, { childList: true, subtree: true } );
+		}
 	}
 
 	/*
