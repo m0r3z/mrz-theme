@@ -286,3 +286,20 @@ function mrz_theme_builder_excerpt( $excerpt, $post = null ) {
 	return wp_trim_words( $text, $length, $more );
 }
 add_filter( 'get_the_excerpt', 'mrz_theme_builder_excerpt', 20, 2 );
+
+// Portée de la recherche (Customizer) : posée avant la requête, une recherche de produits devient la page boutique de WooCommerce.
+function mrz_theme_search_scope( $query_vars ) {
+	if ( is_admin() || ! isset( $query_vars['s'] ) ) {
+		return $query_vars;
+	}
+
+	$post_type = (string) mrz_theme_option( 'search_scope' );
+	if ( 'all' === $post_type || ! post_type_exists( $post_type ) ) {
+		return $query_vars;
+	}
+
+	$query_vars['post_type'] = $post_type;
+
+	return $query_vars;
+}
+add_filter( 'request', 'mrz_theme_search_scope' );

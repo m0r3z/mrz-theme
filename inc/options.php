@@ -31,6 +31,7 @@ function mrz_theme_option_defaults() {
 		'header_sticky'             => true,
 		'header_transparent'        => false,
 		'header_search'             => false,
+		'search_scope'              => 'all',
 		'header_account'            => false,
 		'lang_switcher'             => 'codes',
 		'logo_transparent'          => 0,

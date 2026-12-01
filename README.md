@@ -185,6 +185,7 @@ Les écrans Compositions et Polices de Gutenberg sont retirés d'Apparence.
 | | Header sticky | oui |
 | | Header transparent quand applicable (pages dont la première section a une image ou une vidéo de fond) | non |
 | | Recherche : icône qui déplie le formulaire de recherche (Échap ou clic ailleurs pour fermer) | non |
+| | Chercher dans : tout le site, les articles, les pages ou les produits (WooCommerce actif ; résultats affichés comme une page boutique), pour tous les formulaires de recherche et une recherche tapée dans l'adresse (`?s=`) | tout le site |
 | | Lien vers le compte : icône vers la page « Mon compte » de WooCommerce, à côté du panier | non |
 | MRZ Theme > Mobile header | Header sticky sur mobile | oui |
 | | Menu mobile : panneau à droite, panneau à gauche, plein écran, ou déroulé sous le header (le burger ouvre et ferme). Le parent ne pose que la position et l'ouverture ; fond, flou, survol se règlent dans l'enfant | panneau à droite |

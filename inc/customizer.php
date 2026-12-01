@@ -410,6 +410,26 @@ function mrz_theme_customize_register( $wp_customize ) {
 		)
 	);
 
+	$search_scopes = array(
+		'all'  => __( 'Whole site', 'mrz-theme-exp' ),
+		'post' => __( 'Posts', 'mrz-theme-exp' ),
+		'page' => __( 'Pages', 'mrz-theme-exp' ),
+	);
+	if ( class_exists( 'WooCommerce' ) ) {
+		$search_scopes['product'] = __( 'Products (results shown as a shop page)', 'mrz-theme-exp' );
+	}
+	mrz_theme_add_setting( $wp_customize, 'search_scope', 'mrz_theme_sanitize_choice' );
+	$wp_customize->add_control(
+		'mrz_search_scope',
+		array(
+			'label'       => __( 'Search in', 'mrz-theme-exp' ),
+			'description' => __( 'Content searched by every search form of the site (header, 404 page).', 'mrz-theme-exp' ),
+			'section'     => 'mrz_header',
+			'type'        => 'radio',
+			'choices'     => $search_scopes,
+		)
+	);
+
 	mrz_theme_add_setting( $wp_customize, 'header_account', 'mrz_theme_sanitize_checkbox' );
 	$wp_customize->add_control(
 		'mrz_header_account',
