@@ -398,4 +398,9 @@ function mrz_theme_topbar( $context = 'header' ) {
 	$attributes = 'cart' === $context ? 'class="mrz-topbar mrz-topbar--cart"' : 'class="mrz-topbar" data-mrz-topbar';
 
 	echo '<div ' . $attributes . '>' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sections globales, échappées par leurs templates.
+
+	// Header transparent : placé sous le bandeau dès le premier affichage, sans attendre main.js.
+	if ( 'header' === $context && mrz_theme_is_transparent_header() ) {
+		wp_print_inline_script_tag( 'document.documentElement.style.setProperty("--mrz-topbar-visible",document.currentScript.previousElementSibling.offsetHeight+"px");' );
+	}
 }
