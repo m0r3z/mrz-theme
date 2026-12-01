@@ -2302,16 +2302,47 @@
 		border-radius: var(--radius-base);
 	}
 
+	/* Tableaux : en-tête teinté, une ligne sur deux teintée, défilement horizontal sur petit écran. */
+	.mrz-prose .wp-block-table {
+		overflow-x: auto;
+		border: var(--mrz-table-border);
+		border-radius: var(--mrz-table-radius);
+	}
+
 	.mrz-prose table {
 		width: 100%;
 		border-collapse: collapse;
+		font-size: var(--mrz-table-font-size);
 	}
 
 	.mrz-prose th,
 	.mrz-prose td {
-		padding: 0.6em 0.8em;
-		border-bottom: 1px solid var(--color-border);
+		padding: var(--mrz-table-padding);
+		border-bottom: var(--mrz-table-border);
 		text-align: left;
+		vertical-align: top;
+	}
+
+	.mrz-prose thead th {
+		background: var(--mrz-table-head-bg);
+		font-weight: 600;
+	}
+
+	.mrz-prose tbody tr > :first-child {
+		font-weight: var(--mrz-table-first-column-weight);
+	}
+
+	.mrz-prose tbody tr:nth-child(even) {
+		background: var(--mrz-table-stripe-bg);
+	}
+
+	.mrz-prose .wp-block-table tbody:last-child tr:last-child > * {
+		border-bottom: 0;
+	}
+
+	.mrz-prose .wp-block-table figcaption {
+		padding: var(--mrz-table-padding);
+		font-size: var(--mrz-text-sm);
 	}
 
 	.mrz-prose .mrz-btn {

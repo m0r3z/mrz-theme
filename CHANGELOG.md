@@ -4,6 +4,9 @@ Toutes les évolutions notables du thème. Format inspiré de [Keep a Changelog]
 
 ## [Non publié]
 
+### Ajouté
+- Tableaux du texte : en-tête teinté, une ligne sur deux teintée, première colonne en gras, cadre arrondi et défilement horizontal du bloc Tableau sur petit écran. Variables `--mrz-table-*` (taille, padding, bordure, rayon, fond de l'en-tête et des lignes alternées).
+
 ### Corrigé
 - Header transparent sous un bandeau « Top bar » : placé sous le bandeau dès le premier affichage (petit script en ligne après le bandeau), il ne saute plus au chargement.
 

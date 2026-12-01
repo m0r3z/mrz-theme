@@ -233,6 +233,15 @@
 	--mrz-accordion-duration: 0.35s; /* ouverture et fermeture d'un élément */
 	--mrz-accordion-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 
+	/* Tableaux du contenu (.mrz-prose) : teintes tirées de la couleur du texte, lisibles sur tout fond. */
+	--mrz-table-font-size: 0.9375em;
+	--mrz-table-padding: 0.75em 1em;
+	--mrz-table-border: 1px solid var(--color-border);
+	--mrz-table-head-bg: color-mix(in srgb, currentColor 8%, transparent);
+	--mrz-table-stripe-bg: color-mix(in srgb, currentColor 4%, transparent); /* une ligne sur deux (transparent : aucune) */
+	--mrz-table-radius: var(--radius-base);
+	--mrz-table-first-column-weight: 600; /* première colonne du corps (400 : comme le reste) */
+
 	/* Section Footer (mrz_footer) */
 	--mrz-footer-logo-height: 4.5rem;
 	--mrz-footer-logo-space: var(--mrz-space-3xl); /* sous le logo */
