@@ -4,6 +4,8 @@ Toutes les évolutions notables du thème. Format inspiré de [Keep a Changelog]
 
 ## [Non publié]
 
+## [0.18.0] - 2026-12-01
+
 ### Ajouté
 - Tableaux du texte : en-tête teinté, une ligne sur deux teintée, première colonne en gras, cadre arrondi et défilement horizontal du bloc Tableau sur petit écran. Variables `--mrz-table-*` (taille, padding, bordure, rayon, fond de l'en-tête et des lignes alternées).
 
