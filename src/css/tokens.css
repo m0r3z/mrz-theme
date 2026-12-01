@@ -233,6 +233,15 @@
 	--mrz-accordion-duration: 0.35s; /* ouverture et fermeture d'un élément */
 	--mrz-accordion-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 
+	/* Formulaire de recherche (header, 404). */
+	--mrz-search-width: 30rem; /* panneau du header sur grand écran */
+	--mrz-search-height: 3.5rem;
+	--mrz-search-radius: 999px;
+	--mrz-search-button-size: 2.75rem; /* bouton rond à loupe, 44 px : cible tactile confortable */
+	--mrz-search-font-size: 1.0625rem;
+	--mrz-search-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.25);
+	--mrz-search-duration: 0.25s;
+
 	/* Tableaux du contenu (.mrz-prose) : teintes tirées de la couleur du texte, lisibles sur tout fond. */
 	--mrz-table-font-size: 0.9375em;
 	--mrz-table-padding: 0.75em 1em;

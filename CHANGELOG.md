@@ -4,6 +4,12 @@ Toutes les évolutions notables du thème. Format inspiré de [Keep a Changelog]
 
 ## [Non publié]
 
+### Ajouté
+- Recherche : réglage « Chercher dans » (MRZ Theme > Header) pour limiter la recherche du site aux articles, aux pages ou aux produits. Avec les produits, les résultats s'affichent comme une page boutique de WooCommerce (grille, tri, pagination).
+
+### Modifié
+- Formulaire de recherche : champ en pilule avec un bouton rond à loupe à l'intérieur (l'intitulé « Recherche » reste pour les lecteurs d'écran). Dans le header, il flotte par-dessus la page sous la loupe, plus large, avec une ombre et un fondu ; sur mobile, il prend toute la largeur aux marges du site. Variables `--mrz-search-*`.
+
 ## [0.18.0] - 2026-12-01
 
 ### Ajouté
