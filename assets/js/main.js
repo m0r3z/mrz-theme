@@ -36,10 +36,28 @@
 			}
 		}
 
+		// Caché en descendant, rendu en remontant et en bas de page (réglage du Customizer).
+		var reveal = body.classList.contains( 'mrz-header-reveal' );
+		var lastY = window.scrollY;
+		var revealHeader = function () {
+			var y = window.scrollY;
+			if ( window.innerHeight + y >= document.documentElement.scrollHeight - 2 ) {
+				header.classList.remove( 'is-hidden' );
+			} else if ( Math.abs( y - lastY ) >= 5 ) {
+				header.classList.toggle( 'is-hidden', y > lastY && y > header.offsetHeight );
+			} else {
+				return;
+			}
+			lastY = y;
+		};
+
 		var onScroll = function () {
 			header.classList.toggle( 'is-scrolled', window.scrollY > 10 );
 			if ( shiftHeader ) {
 				setTopbarVisible();
+			}
+			if ( reveal ) {
+				revealHeader();
 			}
 		};
 		onScroll();

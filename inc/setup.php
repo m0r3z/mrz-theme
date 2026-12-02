@@ -98,8 +98,12 @@ remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
 function mrz_theme_body_classes( $classes ) {
 	$classes[] = 'mrz-header-layout-' . sanitize_html_class( mrz_theme_option( 'header_layout' ) );
 
-	if ( mrz_theme_option( 'header_sticky' ) ) {
+	// Caché en descendant : le header est collant, sinon il ne pourrait pas revenir en remontant.
+	if ( mrz_theme_option( 'header_sticky' ) || mrz_theme_option( 'header_reveal' ) ) {
 		$classes[] = 'mrz-header-sticky';
+	}
+	if ( mrz_theme_option( 'header_reveal' ) ) {
+		$classes[] = 'mrz-header-reveal';
 	}
 	if ( ! mrz_theme_option( 'mobile_sticky' ) ) {
 		$classes[] = 'mrz-mobile-static';

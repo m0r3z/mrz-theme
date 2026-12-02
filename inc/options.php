@@ -29,6 +29,7 @@ function mrz_theme_option_defaults() {
 		'color_quaternary_contrast' => 'auto',
 		'header_layout'             => 'classic',
 		'header_sticky'             => true,
+		'header_reveal'             => false,
 		'header_transparent'        => false,
 		'header_search'             => false,
 		'search_scope'              => 'all',

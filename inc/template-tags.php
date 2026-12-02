@@ -133,8 +133,19 @@ function mrz_theme_header_tools() {
 	 * Fin des outils du header, juste avant le bouton du menu mobile.
 	 */
 	do_action( 'mrz_header_tools_end' );
+
+	// Disposition « bouton Menu à gauche » : le bouton est déjà à côté du logo.
+	if ( 'button' !== mrz_theme_option( 'header_layout' ) ) {
+		mrz_theme_menu_button();
+	}
+	echo '</div>';
+}
+
+// Bouton du menu mobile (panneau) ; $always : aussi sur ordinateur, quel que soit le réglage.
+function mrz_theme_menu_button( $always = false ) {
+	$extra_class = ! $always && 'none' === mrz_theme_menu_button_desktop() ? ' mrz-mobile-only' : '';
 	?>
-	<button type="button" class="mrz-burger<?php echo 'none' === mrz_theme_menu_button_desktop() ? ' mrz-mobile-only' : ''; ?>" data-mrz-menu-toggle aria-controls="mrz-mobile-menu" aria-expanded="false">
+	<button type="button" class="mrz-burger<?php echo esc_attr( $extra_class ); ?>" data-mrz-menu-toggle aria-controls="mrz-mobile-menu" aria-expanded="false">
 		<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
 		<?php if ( mrz_theme_option( 'menu_button_label' ) ) : ?>
 			<?php // Libellé visible : il sert aussi de nom au bouton (RGAA 11.9, l'état vient d'aria-expanded). ?>
@@ -144,7 +155,6 @@ function mrz_theme_header_tools() {
 		<?php endif; ?>
 	</button>
 	<?php
-	echo '</div>';
 }
 
 /**

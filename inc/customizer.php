@@ -348,6 +348,7 @@ function mrz_theme_customize_register( $wp_customize ) {
 				'left'     => __( 'Menu left: logo, menu next to it, tools on the right', 'mrz-theme-exp' ),
 				'centered' => __( 'Centered: logo above, menu below', 'mrz-theme-exp' ),
 				'split'    => __( 'Centered logo: main menu on the left, secondary menu and tools on the right', 'mrz-theme-exp' ),
+				'button'   => __( 'Menu button on the left: logo and Menu button, menu and tools on the right', 'mrz-theme-exp' ),
 			),
 		)
 	);
@@ -385,6 +386,17 @@ function mrz_theme_customize_register( $wp_customize ) {
 			'label'   => __( 'Sticky header', 'mrz-theme-exp' ),
 			'section' => 'mrz_header',
 			'type'    => 'checkbox',
+		)
+	);
+
+	mrz_theme_add_setting( $wp_customize, 'header_reveal', 'mrz_theme_sanitize_checkbox' );
+	$wp_customize->add_control(
+		'mrz_header_reveal',
+		array(
+			'label'       => __( 'Hide the header when scrolling down', 'mrz-theme-exp' ),
+			'description' => __( 'The header slides away when scrolling down and comes back when scrolling up or at the bottom of the page. Works with or without the sticky header.', 'mrz-theme-exp' ),
+			'section'     => 'mrz_header',
+			'type'        => 'checkbox',
 		)
 	);
 

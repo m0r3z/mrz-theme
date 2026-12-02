@@ -179,10 +179,11 @@ Les écrans Compositions et Polices de Gutenberg sont retirés d'Apparence.
 | MRZ Theme > Header | Logo (le logo natif de WordPress, déplacé ici) | |
 | | Logo du header transparent : affiché avant le défilement, remplacé par le logo principal ensuite | aucun |
 | | Hauteur du logo : desktop, mobile (px) | 48, 40 |
-| | Disposition : classique (logo à gauche, menu à droite), menu à gauche (logo, menu juste après, outils à droite), centrée (logo au-dessus, menu dessous) ou logo centré (menu principal à gauche, menu secondaire et outils à droite ; logo à gauche sur mobile) | classique |
+| | Disposition : classique (logo à gauche, menu à droite), menu à gauche (logo, menu juste après, outils à droite), centrée (logo au-dessus, menu dessous), logo centré (menu principal à gauche, menu secondaire et outils à droite ; logo à gauche sur mobile) ou bouton Menu à gauche (logo et bouton Menu à gauche, sur ordinateur comme sur mobile ; menu principal et outils à droite. Avec « Bouton Menu sur ordinateur » à la place du menu principal, il ne reste à droite que le menu secondaire et les outils) | classique |
 | | Bouton Menu sur ordinateur : non (mobile seulement), à la place du menu principal, ou en plus du menu principal. Il ouvre le panneau du menu mobile (menu Mobile s'il est affecté, sinon le menu principal) | non |
 | | Mot « Menu » écrit à côté de l'icône du bouton Menu | non |
 | | Header sticky | oui |
+| | Cacher le header en descendant : il glisse hors de l'écran, revient en remontant et en bas de la page (rend le header collant même si « Header sticky » est décoché ; reste visible quand il a le focus, qu'une recherche est ouverte ou que le menu mobile est ouvert) | non |
 | | Header transparent quand applicable (pages dont la première section a une image ou une vidéo de fond) | non |
 | | Recherche : icône qui déplie le formulaire de recherche (Échap ou clic ailleurs pour fermer) | non |
 | | Chercher dans : tout le site, les articles, les pages ou les produits (WooCommerce actif ; résultats affichés comme une page boutique), pour tous les formulaires de recherche et une recherche tapée dans l'adresse (`?s=`) | tout le site |

@@ -4,6 +4,10 @@ Toutes les évolutions notables du thème. Format inspiré de [Keep a Changelog]
 
 ## [Non publié]
 
+### Ajouté
+- Header : réglage « Cacher le header en descendant ». Il glisse hors de l'écran quand on descend et revient quand on remonte ou en bas de la page ; il reste visible quand il a le focus, qu'une recherche est ouverte ou que le menu mobile est ouvert. Variable `--mrz-header-reveal-duration` (0,4 s).
+- Header : disposition « Bouton Menu à gauche » (logo et bouton Menu à gauche, menu principal et outils à droite). Nouvelle fonction `mrz_theme_menu_button()` pour le bouton du menu mobile.
+
 ## [0.19.0] - 2026-12-01
 
 ### Ajouté

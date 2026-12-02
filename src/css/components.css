@@ -57,6 +57,25 @@
 		top: var(--wp-admin--admin-bar--height, 32px);
 	}
 
+	/* Caché en descendant : glisse hors de l'écran, jamais quand il a le focus ou que le menu est ouvert. */
+	.mrz-header-reveal .mrz-header {
+		transition: background-color 0.3s var(--mrz-ease), color 0.3s var(--mrz-ease), border-color 0.3s var(--mrz-ease), translate var(--mrz-header-reveal-duration) var(--mrz-ease);
+	}
+
+	.mrz-header-reveal .mrz-header.is-hidden:not(:focus-within, :has([open])) {
+		translate: 0 calc(-100% - var(--mrz-topbar-visible, 0px) - var(--wp-admin--admin-bar--height, 0px));
+	}
+
+	.mrz-header-reveal:has(.mrz-offcanvas.is-open) .mrz-header {
+		translate: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.mrz-header-reveal .mrz-header {
+			transition: none;
+		}
+	}
+
 	/* Header transparent : par-dessus le hero, couleurs claires jusqu'au défilement. */
 	.mrz-header-transparent .mrz-header:not(.is-scrolled) {
 		backdrop-filter: none;
