@@ -432,6 +432,7 @@ En place : éditeur classique, constructeur (sections du parent injectées, sect
 7. ~~**0.7, sections d'appoint**~~ : faites (sous-menu d'ancres, bandeau défilant, compteur ; séparateurs de forme abandonnés). Abandonné pour le parent : la fenêtre pop-up (ce sera un plugin à part), la transition d'élément partagé et la révélation circulaire (dans l'enfant du site qui les veut).
 8. **Premier site client (1.0)** : vérifier que ManageWP détecte et lance la mise à jour du thème.
 9. **Theme Check (1.0)** : passer le plugin avant la 1.0.
+10. **Favicon pour les moteurs** (plus tard, relevé le 02/12/2026 sur Kayamb) : WordPress n'a pas de vrai fichier à `/favicon.ico`, il renvoie vers l'icône du site en PNG. Bing affiche parfois mal ce favicon, cause non confirmée. Servir un vrai `favicon.ico` (16, 32, 48) tiré de l'icône du site, et générer les tailles 32, 180, 192 et 270 quand l'icône est réglée hors Customizer (en CLI, seul le PNG d'origine est utilisé). À vérifier d'abord sur un site en production où Bing ne l'affiche pas.
 
 Petits restes, à traiter dans la 1.0 :
 - **Bordure des champs sur les fonds de couleur** (RGAA, contraste des composants) : sur une section sombre ou colorée, `--color-border` peut se confondre avec le fond. Prendre une bordure tirée du texte de la section (`color-mix()` de `--color-text`) quand `--mrz-field-border` n'est pas réglée.
