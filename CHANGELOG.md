@@ -4,6 +4,11 @@ Toutes les évolutions notables du thème. Format inspiré de [Keep a Changelog]
 
 ## [Non publié]
 
+## [0.20.1] - 2026-12-02
+
+### Modifié
+- Documentation pour l'IA (`docs/ia/integrations.md`) : les types de contenu et taxonomies d'un site se déclarent en JSON ACF dans `acf-json/` de l'enfant, plus en mu-plugin. Les types déjà déclarés en PHP restent tels quels.
+
 ## [0.20.0] - 2026-12-02
 
 ### Ajouté
