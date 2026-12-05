@@ -1,0 +1,100 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "var(--mrz-container)",
+			"wideSize": "var(--mrz-container-wide)"
+		},
+		"color": {
+			"custom": false,
+			"customGradient": false,
+			"customDuotone": false,
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"duotone": [],
+			"gradients": [],
+			"link": false,
+			"text": true,
+			"background": true,
+			"palette": []
+		},
+		"typography": {
+			"customFontSize": false,
+			"defaultFontSizes": false,
+			"fluid": false,
+			"dropCap": false,
+			"fontStyle": false,
+			"fontWeight": false,
+			"letterSpacing": false,
+			"lineHeight": false,
+			"textDecoration": false,
+			"textTransform": false,
+			"writingMode": false,
+			"fontSizes": [
+				{ "slug": "small", "name": "Petit", "size": "var(--mrz-text-sm)" },
+				{ "slug": "medium", "name": "Normal", "size": "var(--mrz-body-size)" },
+				{ "slug": "large", "name": "Grand", "size": "var(--mrz-text-lg)" }
+			]
+		},
+		"spacing": {
+			"customSpacingSize": false,
+			"defaultSpacingSizes": false,
+			"blockGap": true,
+			"margin": false,
+			"padding": true,
+			"units": [ "px", "rem", "%" ],
+			"spacingSizes": [
+				{ "slug": "xs", "name": "Très petit", "size": "var(--mrz-space-xs)" },
+				{ "slug": "sm", "name": "Petit", "size": "var(--mrz-space-sm)" },
+				{ "slug": "md", "name": "Moyen", "size": "var(--mrz-space-md)" },
+				{ "slug": "lg", "name": "Grand", "size": "var(--mrz-space-lg)" },
+				{ "slug": "xl", "name": "Très grand", "size": "var(--mrz-space-xl)" },
+				{ "slug": "section-sm", "name": "Section compacte", "size": "var(--spacing-section-sm)" },
+				{ "slug": "section", "name": "Section", "size": "var(--spacing-section)" },
+				{ "slug": "section-lg", "name": "Grande section", "size": "var(--spacing-section-lg)" }
+			]
+		},
+		"border": {
+			"color": false,
+			"radius": false,
+			"style": false,
+			"width": false
+		},
+		"shadow": {
+			"defaultPresets": false,
+			"presets": []
+		},
+		"dimensions": {
+			"aspectRatio": true,
+			"minHeight": true
+		},
+		"background": {
+			"backgroundImage": false,
+			"backgroundSize": false
+		},
+		"position": {
+			"sticky": false
+		},
+		"blocks": {
+			"core/button": {
+				"color": { "text": false, "background": false }
+			},
+			"core/cover": {
+				"spacing": { "padding": true }
+			}
+		}
+	},
+	"styles": {
+		"spacing": {
+			"blockGap": "var(--mrz-space-lg)",
+			"padding": {
+				"left": "var(--mrz-gutter)",
+				"right": "var(--mrz-gutter)"
+			}
+		}
+	}
+}

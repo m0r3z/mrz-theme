@@ -23,7 +23,7 @@ function mrz_theme_has_content( $post_id = null ) {
  * @param int $post_id Contenu à afficher.
  */
 function mrz_theme_render_content( $post_id ) {
-	echo '<div class="mrz-blocks">' . apply_filters( 'the_content', get_post_field( 'post_content', $post_id ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- contenu filtré par the_content.
+	echo '<div class="mrz-blocks is-layout-constrained has-global-padding">' . apply_filters( 'the_content', get_post_field( 'post_content', $post_id ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- contenu filtré par the_content.
 }
 
 /**

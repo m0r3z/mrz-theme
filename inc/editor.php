@@ -1,0 +1,185 @@
+<?php
+/**
+ * Éditeur de blocs : palette branchée sur le Customizer, styles du site dans l'éditeur, blocs proposés.
+ *
+ * @package mrz-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Couleurs proposées dans l'éditeur, dans l'ordre : celles de la marque, puis Sombre, Clair et le fond du site.
+ *
+ * @return array Slug => libellé.
+ */
+function mrz_theme_editor_palette_colors() {
+	$labels = mrz_theme_color_labels();
+	$slugs  = array( 'primary', 'secondary', 'tertiary', 'quaternary', 'dark', 'light', 'background' );
+
+	return array_intersect_key( $labels, array_flip( $slugs ) );
+}
+
+/**
+ * Palette de theme.json : les couleurs du Customizer, seule source des couleurs du site.
+ * Une couleur non réglée garde la valeur par défaut du thème (src/css/tokens.css).
+ *
+ * @param WP_Theme_JSON_Data $theme_json Données de theme.json.
+ * @return WP_Theme_JSON_Data
+ */
+function mrz_theme_editor_palette( $theme_json ) {
+	$defaults = array(
+		'primary'    => '#2a5bd7',
+		'secondary'  => '#1d1d1f',
+		'tertiary'   => '#e0a526',
+		'quaternary' => '#8a5cc2',
+		'dark'       => '#20201f',
+		'light'      => '#f4f4f2',
+		'background' => '#ffffff',
+	);
+
+	$palette = array();
+	foreach ( mrz_theme_editor_palette_colors() as $slug => $label ) {
+		$color     = sanitize_hex_color( mrz_theme_option( 'color_' . $slug ) );
+		$palette[] = array(
+			'slug'  => $slug,
+			'name'  => $label,
+			'color' => $color ? $color : ( $defaults[ $slug ] ?? '#000000' ),
+		);
+	}
+
+	return $theme_json->update_with(
+		array(
+			'version'  => 3,
+			'settings' => array( 'color' => array( 'palette' => $palette ) ),
+		)
+	);
+}
+add_filter( 'wp_theme_json_data_theme', 'mrz_theme_editor_palette' );
+
+// CSS des blocs du cœur chargé bloc par bloc : seulement celui des blocs présents dans la page.
+add_filter( 'should_load_separate_core_block_assets', '__return_true' );
+
+/**
+ * Styles du site dans l'éditeur (dans son iframe) : même CSS, mêmes couleurs, même enfant.
+ */
+function mrz_theme_editor_styles() {
+	if ( ! is_admin() ) {
+		return;
+	}
+
+	wp_enqueue_style( 'mrz-theme-editor', MRZ_THEME_URI . '/dist/main.css', array(), mrz_theme_asset_version( 'dist/main.css' ) );
+	wp_add_inline_style( 'mrz-theme-editor', mrz_theme_customizer_css() );
+
+	if ( is_child_theme() ) {
+		$child_dir = get_stylesheet_directory();
+		wp_enqueue_style( 'mrz-theme-editor-child', get_stylesheet_uri(), array( 'mrz-theme-editor' ), (string) filemtime( $child_dir . '/style.css' ) );
+
+		$child_files = glob( $child_dir . '/css/*.css' );
+		foreach ( $child_files ? $child_files : array() as $child_file ) {
+			wp_enqueue_style( 'mrz-theme-editor-child-' . sanitize_key( basename( $child_file, '.css' ) ), get_stylesheet_directory_uri() . '/css/' . rawurlencode( basename( $child_file ) ), array( 'mrz-theme-editor-child' ), (string) filemtime( $child_file ) );
+		}
+	}
+}
+add_action( 'enqueue_block_assets', 'mrz_theme_editor_styles' );
+
+/**
+ * Blocs du cœur écartés : ceux qui font doublon avec le thème (navigation, listes de
+ * contenus remplacées par MRZ Display Post, recherche du header), ceux du full site
+ * editing, et ceux qui ne servent pas sur un site vitrine. Les blocs des extensions
+ * (WooCommerce, Gravity Forms, MRZ) restent proposés.
+ *
+ * @return array Noms de blocs.
+ */
+function mrz_theme_disallowed_blocks() {
+	return array(
+		'core/archives',
+		'core/audio',
+		'core/avatar',
+		'core/calendar',
+		'core/categories',
+		'core/code',
+		'core/comment-author-name',
+		'core/comment-content',
+		'core/comment-date',
+		'core/comment-edit-link',
+		'core/comment-reply-link',
+		'core/comment-template',
+		'core/comments',
+		'core/comments-pagination',
+		'core/comments-title',
+		'core/footnotes',
+		'core/freeform',
+		'core/home-link',
+		'core/latest-comments',
+		'core/latest-posts',
+		'core/loginout',
+		'core/more',
+		'core/navigation',
+		'core/navigation-link',
+		'core/navigation-submenu',
+		'core/nextpage',
+		'core/page-list',
+		'core/post-author',
+		'core/post-author-biography',
+		'core/post-author-name',
+		'core/post-comments-form',
+		'core/post-content',
+		'core/post-date',
+		'core/post-excerpt',
+		'core/post-featured-image',
+		'core/post-navigation-link',
+		'core/post-template',
+		'core/post-terms',
+		'core/post-title',
+		'core/preformatted',
+		'core/query',
+		'core/query-no-results',
+		'core/query-pagination',
+		'core/query-title',
+		'core/read-more',
+		'core/rss',
+		'core/search',
+		'core/site-logo',
+		'core/site-tagline',
+		'core/site-title',
+		'core/spacer',
+		'core/tag-cloud',
+		'core/template-part',
+		'core/term-description',
+		'core/verse',
+	);
+}
+
+/**
+ * Liste des blocs proposés : tous les blocs enregistrés, moins les blocs écartés.
+ *
+ * @param bool|array $allowed Blocs autorisés.
+ * @return bool|array
+ */
+function mrz_theme_allowed_blocks( $allowed ) {
+	if ( is_array( $allowed ) ) {
+		return array_values( array_diff( $allowed, mrz_theme_disallowed_blocks() ) );
+	}
+
+	$names = array_keys( WP_Block_Type_Registry::get_instance()->get_all_registered() );
+
+	return array_values( array_diff( $names, mrz_theme_disallowed_blocks() ) );
+}
+add_filter( 'allowed_block_types_all', 'mrz_theme_allowed_blocks' );
+
+// Pas de compositions téléchargées depuis wordpress.org : seulement celles du thème et du site.
+add_filter( 'should_load_remote_block_patterns', '__return_false' );
+
+/**
+ * Style de bouton « Lien fléché » (texte souligné suivi d'une flèche), comme le lien fléché du thème.
+ */
+function mrz_theme_register_block_styles() {
+	register_block_style(
+		'core/button',
+		array(
+			'name'  => 'mrz-link',
+			'label' => __( 'Arrow link', 'mrz-theme' ),
+		)
+	);
+}
+add_action( 'init', 'mrz_theme_register_block_styles' );

@@ -1,6 +1,6 @@
 <?php
 /**
- * Supports du thème, menus, zones de widgets, éditeur classique.
+ * Supports du thème, menus, zones de widgets.
  *
  * @package mrz-theme
  */
@@ -68,26 +68,18 @@ function mrz_theme_content_width() {
 }
 add_action( 'after_setup_theme', 'mrz_theme_content_width', 0 );
 
-/*
- * Éditeur classique partout : le contenu des pages passe par le constructeur ACF,
- * le texte par TinyMCE. Filtres natifs, aucun plugin nécessaire.
- */
-add_filter( 'use_block_editor_for_post_type', '__return_false', 100 );
+// Widgets : écran classique (les zones de widgets ne servent qu'aux extensions).
 add_filter( 'use_widgets_block_editor', '__return_false' );
 
 /**
- * Retire du front les CSS de Gutenberg, inutiles sans blocs.
+ * Retire les styles de boutons des thèmes classiques (le thème a les siens) et le CSS
+ * général des blocs WooCommerce (panier et commande le chargent eux-mêmes).
  */
 function mrz_theme_dequeue_block_styles() {
-	wp_dequeue_style( 'wp-block-library' );
-	wp_dequeue_style( 'wp-block-library-theme' );
 	wp_dequeue_style( 'classic-theme-styles' );
-	wp_dequeue_style( 'global-styles' );
 	wp_dequeue_style( 'wc-blocks-style' );
 }
 add_action( 'wp_enqueue_scripts', 'mrz_theme_dequeue_block_styles', 100 );
-remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
-remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
 
 /**
  * Classes du body selon les options.

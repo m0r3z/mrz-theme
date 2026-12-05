@@ -26,6 +26,7 @@ $mrz_theme_includes = array(
 	'lightbox',
 	'modules',
 	'content',
+	'editor',
 	'global-sections',
 	'blog',
 	'search',

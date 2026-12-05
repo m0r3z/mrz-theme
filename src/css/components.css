@@ -1279,7 +1279,7 @@
 	 * Un hero dont l'image est dans le flux (pas en fond) remet padding-top à 0 dans
 	 * l'enfant et décale son texte de var(--mrz-header-offset).
 	 */
-	.mrz-header-transparent .mrz-main > :first-child {
+	.mrz-header-transparent .mrz-main > :first-child:not(.mrz-blocks) {
 		padding-top: calc(var(--spacing-section) + var(--mrz-header-offset));
 	}
 

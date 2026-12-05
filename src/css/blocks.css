@@ -1,0 +1,182 @@
+/*
+ * Blocs de l'éditeur (Gutenberg) : mise en page des contenus, fonds de la palette,
+ * texte, boutons. Les mêmes règles valent dans l'éditeur (.editor-styles-wrapper).
+ *
+ * Hors couche (@layer), contrairement aux composants : le CSS des blocs du cœur est
+ * hors couche lui aussi, et passerait toujours devant une règle en couche. Le CSS du
+ * thème enfant, chargé après, passe devant à spécificité égale.
+ */
+
+/* Sections : un Groupe pleine largeur s'empile sans espace, son fond touche le suivant. */
+:is(.mrz-blocks, .editor-styles-wrapper .is-root-container) > .alignfull {
+	margin-block-start: 0;
+}
+
+/* Couverture : espace de section en haut et en bas, marges du site sur les côtés. */
+.wp-block-cover {
+	padding: var(--spacing-section) var(--mrz-gutter);
+}
+
+/* La première section passe sous un header transparent : place du header en haut. */
+.mrz-header-transparent .mrz-main > .mrz-blocks > .wp-block-cover:first-child {
+	padding-top: calc(var(--spacing-section) + var(--mrz-header-offset));
+}
+
+/* Citation : filet de la couleur principale. */
+.wp-block-quote {
+	padding-left: 1.25em;
+	border-left: 3px solid var(--color-primary);
+	font-style: italic;
+}
+
+/*
+ * Fonds de la palette : comme les fonds de section, chacun redéfinit le fond et le
+ * texte qui va dessus (Sombre ou Clair, calculé par le Customizer). Une couleur de
+ * texte choisie dans l'éditeur passe devant (has-text-color, réglé par WordPress).
+ */
+.has-light-background-color {
+	--color-background: var(--color-light);
+	--color-text: var(--color-light-contrast);
+}
+
+.has-dark-background-color {
+	--color-background: var(--color-dark);
+	--color-text: var(--color-dark-contrast);
+}
+
+.has-primary-background-color {
+	--color-background: var(--color-primary);
+	--color-text: var(--color-primary-contrast);
+	--mrz-button-bg: var(--color-primary-contrast);
+	--mrz-button-color: var(--color-primary);
+}
+
+.has-secondary-background-color {
+	--color-background: var(--color-secondary);
+	--color-text: var(--color-secondary-contrast);
+}
+
+.has-tertiary-background-color {
+	--color-background: var(--color-tertiary);
+	--color-text: var(--color-tertiary-contrast);
+}
+
+.has-quaternary-background-color {
+	--color-background: var(--color-quaternary);
+	--color-text: var(--color-quaternary-contrast);
+}
+
+:is(.has-light-background-color, .has-dark-background-color, .has-primary-background-color, .has-secondary-background-color, .has-tertiary-background-color, .has-quaternary-background-color) {
+	--color-muted: color-mix(in srgb, var(--color-text) 60%, transparent);
+	--mrz-title-color: currentColor;
+	--mrz-focus-color: var(--color-text);
+	--mrz-link-color: var(--color-text);
+	--mrz-title-highlight-color: currentColor;
+}
+
+:is(.has-light-background-color, .has-dark-background-color, .has-primary-background-color, .has-secondary-background-color, .has-tertiary-background-color, .has-quaternary-background-color):not(.has-text-color) {
+	color: var(--color-text);
+}
+
+/* Groupe et Colonne avec un fond, dans le texte : un peu d'air si aucun espacement n'est réglé. */
+:is(.wp-block-group, .wp-block-column).has-background:not(.alignfull, [style*="padding"]) {
+	padding: var(--mrz-space-xl);
+}
+
+/* Section (Groupe pleine largeur) : espace de section en haut et en bas si aucun n'est réglé. */
+.wp-block-group.alignfull:not([style*="padding-top"]) {
+	padding-top: var(--spacing-section);
+}
+
+.wp-block-group.alignfull:not([style*="padding-bottom"]) {
+	padding-bottom: var(--spacing-section);
+}
+
+/* Texte : liens soulignés de la couleur des liens, listes, citation. */
+:is(.mrz-blocks, .editor-styles-wrapper) :where(p, li, td, th, figcaption, .wp-block-details) a:not(.mrz-btn, .wp-block-button__link) {
+	color: var(--mrz-link-color);
+	font-weight: var(--mrz-link-weight, inherit);
+	text-decoration: underline;
+	text-decoration-thickness: var(--mrz-link-underline-thickness, auto);
+	text-underline-offset: 0.2em;
+}
+
+:is(.mrz-blocks, .editor-styles-wrapper) :where(ul, ol):where(.wp-block-list) {
+	padding-left: 1.5em;
+}
+
+:is(.mrz-blocks, .editor-styles-wrapper) ul.wp-block-list {
+	list-style: disc;
+}
+
+:is(.mrz-blocks, .editor-styles-wrapper) ol.wp-block-list {
+	list-style: decimal;
+}
+
+:is(.mrz-blocks, .editor-styles-wrapper) .wp-block-list li + li {
+	margin-top: 0.4em;
+}
+
+/* Titres : plus d'air au-dessus d'un titre qu'entre deux paragraphes. */
+:is(.mrz-blocks, .editor-styles-wrapper) :where(.is-layout-flow, .is-layout-constrained) > :where(h2, h3, h4):not(:first-child) {
+	margin-block-start: var(--mrz-space-2xl);
+}
+
+:is(.mrz-blocks, .editor-styles-wrapper) :where(.is-layout-flow, .is-layout-constrained) > :where(h1, h2, h3, h4, h5, h6) + * {
+	margin-block-start: var(--mrz-space-md);
+}
+
+/* Boutons : ceux du thème (variables --mrz-button-*). Style « Contour » natif, style « Lien fléché » du thème. */
+.wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--mrz-space-xs);
+	padding: var(--mrz-button-padding, var(--mrz-button-padding-y) var(--mrz-button-padding-x));
+	border: var(--mrz-button-border-width) solid var(--mrz-button-bg);
+	border-radius: var(--radius-button);
+	background: var(--mrz-button-bg);
+	color: var(--mrz-button-color);
+	font-family: var(--mrz-button-font-family, inherit);
+	font-size: var(--mrz-button-font-size);
+	font-weight: var(--mrz-button-font-weight);
+	letter-spacing: var(--mrz-button-letter-spacing);
+	text-transform: var(--mrz-button-text-transform);
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background-color 0.2s var(--mrz-ease), color 0.2s var(--mrz-ease), border-color 0.2s var(--mrz-ease);
+}
+
+.wp-block-button__link:hover {
+	filter: brightness(1.08);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	background: transparent;
+	color: inherit;
+	border-color: currentColor;
+}
+
+.wp-block-button.is-style-mrz-link > .wp-block-button__link {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+	font-size: var(--mrz-link-font-size);
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
+.wp-block-button.is-style-mrz-link > .wp-block-button__link::after {
+	content: "";
+	flex-shrink: 0;
+	width: var(--mrz-link-arrow-size);
+	height: var(--mrz-link-arrow-size);
+	background: currentColor;
+	mask: var(--mrz-link-arrow) center / contain no-repeat;
+}
+
+.wp-block-buttons {
+	gap: var(--mrz-space-sm);
+}

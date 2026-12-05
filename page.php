@@ -12,7 +12,7 @@ get_header();
 while ( have_posts() ) {
 	the_post();
 	?>
-	<article id="post-<?php the_ID(); ?>" <?php post_class( 'mrz-blocks' ); ?>>
+	<article id="post-<?php the_ID(); ?>" <?php post_class( 'mrz-blocks is-layout-constrained has-global-padding' ); ?>>
 		<?php the_content(); ?>
 	</article>
 	<?php

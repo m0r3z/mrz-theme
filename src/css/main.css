@@ -8,11 +8,13 @@
 /* Fichiers scannés pour trouver les classes utilisées. */
 @source "../../*.php";
 @source "../../parts";
-@source "../../layouts";
+@source "../../blocks";
+@source "../../patterns";
 @source "../../inc";
 @source "../../assets/js";
 
 @import "./tokens.css";
 @import "./base.css";
 @import "./components.css";
+@import "./blocks.css";
 @import "./gravity-forms.css";
