@@ -222,17 +222,12 @@
 	border: var(--mrz-card-border);
 }
 
-.wp-block-group.is-style-mrz-card > :where(h2, h3, h4, h5, h6):not(.is-style-mrz-figure, .is-style-mrz-figure-count) {
+.wp-block-group.is-style-mrz-card > :where(h2, h3, h4, h5, h6, [data-mrz-heading]):not(.is-style-mrz-figure, .is-style-mrz-figure-count) {
 	font-size: var(--mrz-card-title-size);
 }
 
 .wp-block-group.is-style-mrz-card > .wp-block-buttons:last-child {
 	margin-top: auto;
-}
-
-.wp-block-group.is-style-mrz-card .wp-block-image img {
-	aspect-ratio: var(--mrz-card-media-ratio, auto);
-	object-fit: cover;
 }
 
 /* Grille de cartes : même hauteur pour toutes les cartes d'une ligne. */

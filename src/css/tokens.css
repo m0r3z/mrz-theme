@@ -187,7 +187,6 @@
 	--mrz-card-icon-size: 2rem;
 	--mrz-card-title-size: var(--mrz-h4);
 	--mrz-card-figure-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); /* style « chiffres clés » : taille du chiffre */
-	/* --mrz-card-media-ratio : format des images des cartes (16 / 9, 1…), recadrées ; format d'origine par défaut. */
 
 	/* Média et texte, colonne avec un fond */
 	--mrz-split-gap: clamp(var(--mrz-space-xl), 5vw, 5rem); /* entre le média et le texte */
