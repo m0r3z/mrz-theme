@@ -205,3 +205,44 @@ function mrz_theme_register_pattern_category() {
 	register_block_pattern_category( 'mrz-theme', array( 'label' => 'MRZ Theme' ) );
 }
 add_action( 'init', 'mrz_theme_register_pattern_category' );
+
+/**
+ * Préréglages par défaut de WordPress retirés (couleurs, dégradés, duotones, tailles,
+ * espacements, ombres) : l'éditeur ne les propose pas, et les styles globaux ne les
+ * impriment plus. Ceux du thème (theme.json, palette du Customizer) restent.
+ *
+ * @param WP_Theme_JSON_Data $theme_json Données par défaut de WordPress.
+ * @return WP_Theme_JSON_Data
+ */
+function mrz_theme_trim_default_presets( $theme_json ) {
+	$data = $theme_json->get_data();
+
+	unset(
+		$data['settings']['color']['palette'],
+		$data['settings']['color']['gradients'],
+		$data['settings']['color']['duotone'],
+		$data['settings']['typography']['fontSizes'],
+		$data['settings']['spacing']['spacingSizes'],
+		$data['settings']['shadow']['presets']
+	);
+
+	return new WP_Theme_JSON_Data( $data, 'default' );
+}
+add_filter( 'wp_theme_json_data_default', 'mrz_theme_trim_default_presets' );
+
+/**
+ * Icônes sociales : le CSS de WordPress (couleurs de chaque réseau) n'est pas chargé ;
+ * src/css/blocks.css l'affiche à la couleur du texte, en quelques lignes.
+ *
+ * @param array  $args Arguments du type de bloc.
+ * @param string $name Nom du bloc.
+ * @return array
+ */
+function mrz_theme_social_links_style( $args, $name ) {
+	if ( 'core/social-links' === $name ) {
+		$args['style_handles'] = array();
+	}
+
+	return $args;
+}
+add_filter( 'register_block_type_args', 'mrz_theme_social_links_style', 10, 2 );

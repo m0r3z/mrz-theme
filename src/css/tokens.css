@@ -178,10 +178,7 @@
 	/* --mrz-carousel-button-bg, --mrz-carousel-button-color : fond et couleur des boutons (transparent et texte par défaut). */
 	--mrz-carousel-dot-size: 0.625rem;
 
-	/* Section Cartes (mrz_cards) : cartes par ligne selon l'écran, grille et carrousel. */
-	--mrz-cards-per-view: 1;
-	--mrz-cards-per-view-md: 2; /* à partir de 640px */
-	--mrz-cards-per-view-lg: 3; /* à partir de 1024px */
+	/* Cartes (style de Groupe « Carte ») */
 	--mrz-card-padding: var(--mrz-space-xl);
 	--mrz-card-gap: var(--mrz-space-md); /* entre l'icône, le titre, le texte et le lien */
 	--mrz-card-radius: var(--radius-base);
@@ -192,18 +189,12 @@
 	--mrz-card-figure-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); /* style « chiffres clés » : taille du chiffre */
 	/* --mrz-card-media-ratio : format des images des cartes (16 / 9, 1…), recadrées ; format d'origine par défaut. */
 
-	/* Section Texte et média (mrz_split) */
-	--mrz-split-gap: clamp(var(--mrz-space-xl), 5vw, 5rem);
-	--mrz-split-radius: var(--radius-base); /* coins de l'image et de l'encadré */
-	--mrz-split-box-padding: clamp(var(--mrz-space-lg), 4vw, 3.5rem);
-	/* --mrz-split-image-ratio : format de l'image (4 / 3, 1…), recadrée ; format d'origine par défaut. */
+	/* Média et texte, colonne avec un fond */
+	--mrz-split-gap: clamp(var(--mrz-space-xl), 5vw, 5rem); /* entre le média et le texte */
+	--mrz-split-radius: var(--radius-base); /* coins d'une colonne avec un fond */
 
-	/* Section Galerie (mrz_gallery) : images par ligne selon l'écran, grille et carrousel. */
-	--mrz-gallery-per-view: 2;
-	--mrz-gallery-per-view-md: 3; /* à partir de 640px */
-	--mrz-gallery-per-view-lg: 4; /* à partir de 1024px */
+	/* Galerie (bloc Galerie, mosaïque comprise) */
 	--mrz-gallery-gap: var(--mrz-space-md);
-	--mrz-gallery-radius: var(--radius-base);
 
 	/* Lightbox (images en grand, vidéos) */
 	--mrz-lightbox-bg: rgb(0 0 0 / 0.92);
@@ -253,21 +244,12 @@
 	--mrz-table-radius: var(--radius-base);
 	--mrz-table-first-column-weight: 600; /* première colonne du corps (400 : comme le reste) */
 
-	/* Section Footer (mrz_footer) */
-	--mrz-footer-logo-height: 4.5rem;
-	--mrz-footer-logo-space: var(--mrz-space-3xl); /* sous le logo */
-	--mrz-footer-gap: var(--mrz-space-2xl); /* entre la phrase et les colonnes */
-	--mrz-footer-title-size: var(--mrz-h2);
-	--mrz-footer-columns-gap: var(--mrz-space-2xl) 8rem;
-	--mrz-footer-heading-size: var(--mrz-h5);
-	--mrz-footer-link-size: var(--mrz-text-sm);
-	--mrz-footer-link-space: var(--mrz-space-lg); /* entre deux liens */
-	--mrz-footer-social-size: 1.5rem;
-	--mrz-footer-bottom-space: var(--mrz-space-3xl); /* au-dessus de la ligne du bas */
-	--mrz-footer-bottom-size: var(--mrz-text-sm);
-	--mrz-footer-bottom-border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-	--mrz-footer-free-width: 22rem; /* colonne libre (formulaire d'inscription…) */
-	/* --mrz-footer-link-color : couleur des liens du footer, celle du texte de la section par défaut. */
+	/* Icônes sociales (bloc du cœur), à la couleur du texte */
+	--mrz-social-icon-size: 1.5rem;
+
+	/* Footer (composition) et listes de liens */
+	--mrz-footer-link-space: var(--mrz-space-lg); /* entre deux liens d'une liste de liens */
+	/* --mrz-footer-link-color : couleur des liens du footer, celle du texte par défaut. */
 
 	/* Mega menu (classe « mrz-megamenu » sur un élément du premier niveau) */
 	--mrz-megamenu-columns: auto-fit; /* auto-fit : une colonne par élément du deuxième niveau ; ou un nombre */
@@ -333,9 +315,8 @@
 	--mrz-site-background: var(--color-background);
 	--mrz-site-focus-color: var(--mrz-focus-color);
 
-	/* Voile posé sur les images de fond de section (texte en Clair par-dessus). */
+	/* Voile posé sur l'image de la bannière d'article (texte en Clair par-dessus). Couvertures : réglage du bloc. */
 	--mrz-image-overlay: rgb(0 0 0 / 0.45);
-	--mrz-image-overlay-light: rgb(0 0 0 / 0.25); /* réglage « voile léger » : vérifier le contraste du texte */
 	/* --mrz-section-image-position : cadrage de l'image de fond (center par défaut, top, 30% 50%…). */
 
 	/* Animations au défilement (réglages « Animation » et « Parallaxe ») */
@@ -348,7 +329,6 @@
 	--mrz-parallax-medium: 16%;
 	--mrz-highlight-mark-amount: 25%; /* force du surlignage (part de la couleur) */
 	--mrz-highlight-mark: color-mix(in srgb, var(--color-primary) var(--mrz-highlight-mark-amount), transparent); /* surlignage du mot en couleur */
-	/* --mrz-highlight-word-color : couleur du mot quand une section choisit sa couleur de surlignage (celle choisie par défaut). */
 	--mrz-highlight-height: 0.35em;
 	--mrz-highlight-duration: 0.8s; /* tracé du surlignage animé */
 	--mrz-highlight-delay: 0.2s; /* après l'arrivée du titre */

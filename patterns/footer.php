@@ -13,8 +13,8 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:group {"metadata":{"name":"Footer"},"align":"full","backgroundColor":"dark","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-dark-background-color has-background"><!-- wp:columns -->
-<div class="wp-block-columns"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading -->
+<div class="wp-block-columns"><!-- wp:column {"width":"40%"} -->
+<div class="wp-block-column" style="flex-basis:40%"><!-- wp:heading -->
 <h2 class="wp-block-heading">Une phrase qui résume le site.</h2>
 <!-- /wp:heading -->
 

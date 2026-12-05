@@ -369,8 +369,13 @@
 	transform: rotate(45deg);
 }
 
+/* Réponse : écart sous la question et sous le dernier bloc (passe devant le :last-child de WordPress, marge à 0). */
 .wp-block-details > :not(summary) {
-	margin-block: 0 var(--mrz-space-lg);
+	margin-block: 0 var(--mrz-space-md);
+}
+
+.wp-block-details > :not(summary):last-child {
+	margin-block-end: var(--mrz-space-lg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -494,9 +499,55 @@
 	opacity: 1;
 }
 
-/* Icônes sociales : à la couleur du texte. */
-.wp-block-social-links.is-style-logos-only .wp-social-link {
+/*
+ * Icônes sociales : à la couleur du texte, sans les couleurs des réseaux. Le CSS de WordPress
+ * pour ce bloc (12 Ko, surtout ces couleurs) n'est pas chargé (inc/editor.php) : ces règles le remplacent.
+ */
+.wp-block-social-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--mrz-space-sm);
+	padding-left: 0;
+	list-style: none;
+}
+
+.wp-block-social-links.aligncenter {
+	justify-content: center;
+}
+
+.wp-block-social-links .wp-social-link {
+	display: block;
+	margin: 0;
+	padding: 0;
+}
+
+.wp-block-social-links .wp-block-social-link-anchor {
+	display: flex;
+	align-items: center;
+	gap: var(--mrz-space-xs);
+	padding: var(--mrz-space-2xs);
 	color: inherit;
+	text-decoration: none;
+}
+
+.wp-block-social-links .wp-block-social-link-anchor svg {
+	width: var(--mrz-social-icon-size);
+	height: var(--mrz-social-icon-size);
+	fill: currentColor;
+}
+
+.wp-block-social-links .wp-block-social-link-anchor:hover {
+	opacity: 0.75;
+}
+
+.wp-block-social-links .wp-block-social-link-label.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 /* Sous-menu d'ancres (bloc mrz/anchors). */

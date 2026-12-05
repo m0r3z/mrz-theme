@@ -44,6 +44,8 @@ Ajoutés aux blocs du cœur par `assets/js/editor.js`, rendus par `inc/blocks.ph
 - **Images liées à leur fichier** (Image, Galerie avec « Lien vers : fichier média ») et liens vers une image, une vidéo YouTube ou un fichier MP4 dans le texte : lightbox du thème, une par galerie. La lightbox de WordPress est coupée.
 - **Titres dans un mega menu ou le bandeau du haut** : rendus en paragraphe (`data-mrz-heading`, classe `mrz-heading--h<n>`), même apparence.
 - **Paragraphe** : `{year}` et `{site}` remplacés par l'année et le nom du site (copyright du footer).
+- **Icônes sociales** : toujours à la couleur du texte, sans les couleurs des réseaux (le CSS de WordPress pour ce bloc n'est pas chargé ; taille : `--mrz-social-icon-size`).
+- **Styles globaux** : les couleurs, dégradés, tailles et ombres par défaut de WordPress sont retirés (`mrz_theme_trim_default_presets()`) ; seuls ceux du thème existent.
 
 ## Blocs sur mesure du parent (`blocks/`)
 Dynamiques : le HTML vient de `render.php`, à l'affichage.
