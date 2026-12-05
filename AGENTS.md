@@ -88,7 +88,7 @@ Un site doit avoir **un seul** style de bouton, de champ, de titre et de texte, 
 - `style.css` : en-tête du thème, `@font-face` des polices du site, et les variables du site dans `:root` (et dans des `@media` du `:root` pour les redéfinir sous un point de rupture). Rien d'autre.
 - Une variable qui cite une autre variable (`--mrz-eyebrow-color: var(--color-text)`) est calculée dans `:root`, une fois pour toutes : elle ne suit pas une section qui redéfinit `--color-text`. Pour suivre le fond de la section, écrire `currentColor` ou redéfinir la variable sur la section.
 - Une section globale est enveloppée dans `.mrz-global-section` : les sélecteurs `+` et `:last-child` visent cette enveloppe, pas la section qu'elle contient.
-- `css/<partie>.css` : un fichier par partie du site (`header.css`, `footer.css`, `sections.css`, `formulaires.css` si besoin…). Chargés automatiquement par le parent, après `style.css`, par ordre alphabétique : aucun `wp_enqueue_style` à écrire.
+- `css/<partie>.css` : un fichier par partie du site (`header.css`, `footer.css`, `blocs.css`, `formulaires.css` si besoin…). Chargés automatiquement par le parent, après `style.css`, par ordre alphabétique : aucun `wp_enqueue_style` à écrire.
 - Un bloc sur mesure a ses règles dans le fichier de sa partie, ciblées par sa classe `.wp-block-mrzchild-<nom>` ; une composition, par une classe ajoutée à son Groupe (réglage « Classe(s) CSS additionnelle(s) », préfixe `mrzchild-`).
 
 ### Thème parent

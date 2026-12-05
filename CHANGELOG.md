@@ -10,3 +10,10 @@ Premier état de MRZ Theme, issu de MRZ Theme Experience 0.20.1 (historique Git 
 - Éditeur de blocs réactivé (pages, articles, sections globales). `theme.json` : palette alimentée par les couleurs du Customizer, préréglages de WordPress coupés, couleurs, tailles et dégradés libres fermés, espacements et largeurs branchés sur les variables du thème.
 - CSS des blocs du cœur chargé bloc par bloc ; styles du site dans l'éditeur ; blocs du full site editing et listes de contenus retirés de l'inserteur ; compositions distantes coupées.
 - `src/css/blocks.css` (hors couche) : sections pleine largeur, fonds de la palette (texte, liens et boutons suivent), Couverture, texte, citation, boutons du thème avec le style « Lien fléché ».
+- Blocs sur mesure (sous-menu d'ancres, bandeau défilant, carrousel), styles de bloc (carte, chiffre clé avec compteur, surtitre, icône, mosaïque, accordéon, liste de liens, première colonne collante, lien fléché), réglages Animation et Parallaxe sur les blocs du cœur, vidéo de fond conforme (image d'attente, rien sur mobile, bouton pause), dégradés tirés de la palette, lightbox du thème sur les images.
+- Compositions : bannière, texte, cartes, chiffres clés, texte et média, appel à l'action, FAQ, carrousel de cartes, footer, et deux modèles de page.
+- Sections globales en blocs ; titres d'un mega menu ou du bandeau du haut rendus en paragraphe ; leurs images ne prennent jamais la priorité de chargement.
+- Allègement : préréglages par défaut de WordPress retirés des styles globaux (15 Ko → 8 Ko), CSS des icônes sociales remplacé (12 Ko → quelques lignes), CSS, fonctions et variables des anciennes sections retirés.
+- Header mobile : plus de débordement horizontal (logo qui rétrécit, écarts resserrés, libellé « Menu » masqué sous 480 px mais lu par les lecteurs d'écran).
+- Outil `npm run validate` : validation du balisage de blocs avec les paquets officiels de l'éditeur.
+- Documentation pour l'IA réécrite (`AGENTS.md`, `docs/ia/blocs.md`), traductions françaises de l'éditeur et des blocs.
