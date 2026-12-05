@@ -197,3 +197,11 @@ add_filter( 'allowed_block_types_all', 'mrz_theme_allowed_blocks' );
 // Pas de compositions téléchargées depuis wordpress.org : seulement celles du thème et du site.
 add_filter( 'should_load_remote_block_patterns', '__return_false' );
 
+
+/**
+ * Catégorie « MRZ Theme » des compositions du thème (patterns/, enregistrées par WordPress).
+ */
+function mrz_theme_register_pattern_category() {
+	register_block_pattern_category( 'mrz-theme', array( 'label' => 'MRZ Theme' ) );
+}
+add_action( 'init', 'mrz_theme_register_pattern_category' );
