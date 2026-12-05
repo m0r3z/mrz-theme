@@ -6,7 +6,7 @@
  * variables CSS. Les polices et le reste du design vivent dans les variables
  * de src/css/tokens.css, surchargées dans le style.css du thème enfant.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -64,15 +64,15 @@ function mrz_theme_add_setting( $wp_customize, $name, $sanitize, $transport = 'r
 function mrz_theme_color_labels() {
 	return array(
 		// Ordre d'affichage dans le Customizer : le site, puis la marque, puis les teintes de base.
-		'background' => __( 'Site background', 'mrz-theme-exp' ),
-		'body'       => __( 'Body text', 'mrz-theme-exp' ),
-		'primary'    => __( 'Primary color', 'mrz-theme-exp' ),
-		'secondary'  => __( 'Secondary color', 'mrz-theme-exp' ),
-		'tertiary'   => __( 'Tertiary color', 'mrz-theme-exp' ),
-		'quaternary' => __( 'Quaternary color', 'mrz-theme-exp' ),
-		'dark'       => __( 'Dark', 'mrz-theme-exp' ),
-		'light'      => __( 'Light', 'mrz-theme-exp' ),
-		'border'     => __( 'Borders and lines', 'mrz-theme-exp' ),
+		'background' => __( 'Site background', 'mrz-theme' ),
+		'body'       => __( 'Body text', 'mrz-theme' ),
+		'primary'    => __( 'Primary color', 'mrz-theme' ),
+		'secondary'  => __( 'Secondary color', 'mrz-theme' ),
+		'tertiary'   => __( 'Tertiary color', 'mrz-theme' ),
+		'quaternary' => __( 'Quaternary color', 'mrz-theme' ),
+		'dark'       => __( 'Dark', 'mrz-theme' ),
+		'light'      => __( 'Light', 'mrz-theme' ),
+		'border'     => __( 'Borders and lines', 'mrz-theme' ),
 	);
 }
 
@@ -83,10 +83,10 @@ function mrz_theme_color_labels() {
  */
 function mrz_theme_color_descriptions() {
 	return array(
-		'dark'       => __( 'Text on light backgrounds, "Dark" sections.', 'mrz-theme-exp' ),
-		'light'      => __( 'Text on dark backgrounds, "Light" sections.', 'mrz-theme-exp' ),
-		'background' => __( 'Empty: white. The text takes Dark or Light, whichever reads best on it.', 'mrz-theme-exp' ),
-		'body'       => __( 'Paragraphs on the site background, when they differ from the titles. Empty: same as the titles. Colored sections are not affected.', 'mrz-theme-exp' ),
+		'dark'       => __( 'Text on light backgrounds, "Dark" sections.', 'mrz-theme' ),
+		'light'      => __( 'Text on dark backgrounds, "Light" sections.', 'mrz-theme' ),
+		'background' => __( 'Empty: white. The text takes Dark or Light, whichever reads best on it.', 'mrz-theme' ),
+		'body'       => __( 'Paragraphs on the site background, when they differ from the titles. Empty: same as the titles. Colored sections are not affected.', 'mrz-theme' ),
 	);
 }
 
@@ -141,10 +141,10 @@ add_action( 'wp_body_open', 'mrz_theme_print_icon_filters' );
  */
 function mrz_theme_mobile_menu_styles() {
 	return array(
-		'right'      => __( 'Side panel from the right', 'mrz-theme-exp' ),
-		'left'       => __( 'Side panel from the left', 'mrz-theme-exp' ),
-		'fullscreen' => __( 'Full screen', 'mrz-theme-exp' ),
-		'dropdown'   => __( 'Drops down below the header', 'mrz-theme-exp' ),
+		'right'      => __( 'Side panel from the right', 'mrz-theme' ),
+		'left'       => __( 'Side panel from the left', 'mrz-theme' ),
+		'fullscreen' => __( 'Full screen', 'mrz-theme' ),
+		'dropdown'   => __( 'Drops down below the header', 'mrz-theme' ),
 	);
 }
 
@@ -238,7 +238,7 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_panel(
 		'mrz_theme',
 		array(
-			'title'    => __( 'MRZ Theme', 'mrz-theme-exp' ),
+			'title'    => __( 'MRZ Theme', 'mrz-theme' ),
 			'priority' => 30,
 		)
 	);
@@ -247,10 +247,10 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'mrz_colors',
 		array(
-			'title'       => __( 'Colors', 'mrz-theme-exp' ),
+			'title'       => __( 'Colors', 'mrz-theme' ),
 			'panel'       => 'mrz_theme',
 			'priority'    => 5,
-			'description' => __( 'The site palette. Every color of the theme, the forms and WooCommerce comes from it.', 'mrz-theme-exp' ),
+			'description' => __( 'The site palette. Every color of the theme, the forms and WooCommerce comes from it.', 'mrz-theme' ),
 		)
 	);
 
@@ -276,13 +276,13 @@ function mrz_theme_customize_register( $wp_customize ) {
 				'mrz_color_' . $name . '_contrast',
 				array(
 					/* translators: %s: color name, e.g. "Primary color". */
-					'label'   => sprintf( __( 'Text on %s', 'mrz-theme-exp' ), $label ),
+					'label'   => sprintf( __( 'Text on %s', 'mrz-theme' ), $label ),
 					'section' => 'mrz_colors',
 					'type'    => 'select',
 					'choices' => array(
-						'auto'  => __( 'Automatic (best contrast)', 'mrz-theme-exp' ),
-						'light' => __( 'Light', 'mrz-theme-exp' ),
-						'dark'  => __( 'Dark', 'mrz-theme-exp' ),
+						'auto'  => __( 'Automatic (best contrast)', 'mrz-theme' ),
+						'light' => __( 'Light', 'mrz-theme' ),
+						'dark'  => __( 'Dark', 'mrz-theme' ),
 					),
 				)
 			);
@@ -293,7 +293,7 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'mrz_header',
 		array(
-			'title' => __( 'Header', 'mrz-theme-exp' ),
+			'title' => __( 'Header', 'mrz-theme' ),
 			'panel' => 'mrz_theme',
 		)
 	);
@@ -305,8 +305,8 @@ function mrz_theme_customize_register( $wp_customize ) {
 			$wp_customize,
 			'mrz_logo_transparent',
 			array(
-				'label'       => __( 'Logo for the transparent header', 'mrz-theme-exp' ),
-				'description' => __( 'Shown before scrolling when the header is transparent. Replaced by the main logo on scroll.', 'mrz-theme-exp' ),
+				'label'       => __( 'Logo for the transparent header', 'mrz-theme' ),
+				'description' => __( 'Shown before scrolling when the header is transparent. Replaced by the main logo on scroll.', 'mrz-theme' ),
 				'section'     => 'mrz_header',
 				'mime_type'   => 'image',
 				'priority'    => 2,
@@ -315,8 +315,8 @@ function mrz_theme_customize_register( $wp_customize ) {
 	);
 
 	$logo_sizes = array(
-		'logo_height'        => __( 'Logo height on desktop (px)', 'mrz-theme-exp' ),
-		'logo_height_mobile' => __( 'Logo height on mobile (px)', 'mrz-theme-exp' ),
+		'logo_height'        => __( 'Logo height on desktop (px)', 'mrz-theme' ),
+		'logo_height_mobile' => __( 'Logo height on mobile (px)', 'mrz-theme' ),
 	);
 	foreach ( $logo_sizes as $name => $label ) {
 		mrz_theme_add_setting( $wp_customize, $name, 'absint' );
@@ -340,15 +340,15 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_header_layout',
 		array(
-			'label'   => __( 'Header layout', 'mrz-theme-exp' ),
+			'label'   => __( 'Header layout', 'mrz-theme' ),
 			'section' => 'mrz_header',
 			'type'    => 'radio',
 			'choices' => array(
-				'classic'  => __( 'Classic: logo left, menu right', 'mrz-theme-exp' ),
-				'left'     => __( 'Menu left: logo, menu next to it, tools on the right', 'mrz-theme-exp' ),
-				'centered' => __( 'Centered: logo above, menu below', 'mrz-theme-exp' ),
-				'split'    => __( 'Centered logo: main menu on the left, secondary menu and tools on the right', 'mrz-theme-exp' ),
-				'button'   => __( 'Menu button on the left: logo and Menu button, menu and tools on the right', 'mrz-theme-exp' ),
+				'classic'  => __( 'Classic: logo left, menu right', 'mrz-theme' ),
+				'left'     => __( 'Menu left: logo, menu next to it, tools on the right', 'mrz-theme' ),
+				'centered' => __( 'Centered: logo above, menu below', 'mrz-theme' ),
+				'split'    => __( 'Centered logo: main menu on the left, secondary menu and tools on the right', 'mrz-theme' ),
+				'button'   => __( 'Menu button on the left: logo and Menu button, menu and tools on the right', 'mrz-theme' ),
 			),
 		)
 	);
@@ -357,14 +357,14 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_menu_button_desktop',
 		array(
-			'label'       => __( 'Menu button on desktop', 'mrz-theme-exp' ),
-			'description' => __( 'The Menu button opens the mobile menu panel (style: Mobile header). It shows the Mobile menu if one is assigned, otherwise the main menu.', 'mrz-theme-exp' ),
+			'label'       => __( 'Menu button on desktop', 'mrz-theme' ),
+			'description' => __( 'The Menu button opens the mobile menu panel (style: Mobile header). It shows the Mobile menu if one is assigned, otherwise the main menu.', 'mrz-theme' ),
 			'section'     => 'mrz_header',
 			'type'        => 'radio',
 			'choices'     => array(
-				'none'    => __( 'No: mobile only', 'mrz-theme-exp' ),
-				'replace' => __( 'Instead of the main menu', 'mrz-theme-exp' ),
-				'add'     => __( 'In addition to the main menu', 'mrz-theme-exp' ),
+				'none'    => __( 'No: mobile only', 'mrz-theme' ),
+				'replace' => __( 'Instead of the main menu', 'mrz-theme' ),
+				'add'     => __( 'In addition to the main menu', 'mrz-theme' ),
 			),
 		)
 	);
@@ -373,7 +373,7 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_menu_button_label',
 		array(
-			'label'   => __( 'Show the word "Menu" next to the Menu button icon', 'mrz-theme-exp' ),
+			'label'   => __( 'Show the word "Menu" next to the Menu button icon', 'mrz-theme' ),
 			'section' => 'mrz_header',
 			'type'    => 'checkbox',
 		)
@@ -383,7 +383,7 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_header_sticky',
 		array(
-			'label'   => __( 'Sticky header', 'mrz-theme-exp' ),
+			'label'   => __( 'Sticky header', 'mrz-theme' ),
 			'section' => 'mrz_header',
 			'type'    => 'checkbox',
 		)
@@ -393,8 +393,8 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_header_reveal',
 		array(
-			'label'       => __( 'Hide the header when scrolling down', 'mrz-theme-exp' ),
-			'description' => __( 'The header slides away when scrolling down and comes back when scrolling up or at the bottom of the page. Works with or without the sticky header.', 'mrz-theme-exp' ),
+			'label'       => __( 'Hide the header when scrolling down', 'mrz-theme' ),
+			'description' => __( 'The header slides away when scrolling down and comes back when scrolling up or at the bottom of the page. Works with or without the sticky header.', 'mrz-theme' ),
 			'section'     => 'mrz_header',
 			'type'        => 'checkbox',
 		)
@@ -404,8 +404,8 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_header_transparent',
 		array(
-			'label'       => __( 'Transparent header when applicable', 'mrz-theme-exp' ),
-			'description' => __( 'The header is transparent over the page until the user scrolls, on pages whose first section has a background image or video. A page can force it or turn it off (MRZ Theme box of the page).', 'mrz-theme-exp' ),
+			'label'       => __( 'Transparent header when applicable', 'mrz-theme' ),
+			'description' => __( 'The header is transparent over the page until the user scrolls, on pages whose first section has a background image or video. A page can force it or turn it off (MRZ Theme box of the page).', 'mrz-theme' ),
 			'section'     => 'mrz_header',
 			'type'        => 'checkbox',
 		)
@@ -415,27 +415,27 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_header_search',
 		array(
-			'label'       => __( 'Search', 'mrz-theme-exp' ),
-			'description' => __( 'Search icon in the header, opening the search form.', 'mrz-theme-exp' ),
+			'label'       => __( 'Search', 'mrz-theme' ),
+			'description' => __( 'Search icon in the header, opening the search form.', 'mrz-theme' ),
 			'section'     => 'mrz_header',
 			'type'        => 'checkbox',
 		)
 	);
 
 	$search_scopes = array(
-		'all'  => __( 'Whole site', 'mrz-theme-exp' ),
-		'post' => __( 'Posts', 'mrz-theme-exp' ),
-		'page' => __( 'Pages', 'mrz-theme-exp' ),
+		'all'  => __( 'Whole site', 'mrz-theme' ),
+		'post' => __( 'Posts', 'mrz-theme' ),
+		'page' => __( 'Pages', 'mrz-theme' ),
 	);
 	if ( class_exists( 'WooCommerce' ) ) {
-		$search_scopes['product'] = __( 'Products (results shown as a shop page)', 'mrz-theme-exp' );
+		$search_scopes['product'] = __( 'Products (results shown as a shop page)', 'mrz-theme' );
 	}
 	mrz_theme_add_setting( $wp_customize, 'search_scope', 'mrz_theme_sanitize_choice' );
 	$wp_customize->add_control(
 		'mrz_search_scope',
 		array(
-			'label'       => __( 'Search in', 'mrz-theme-exp' ),
-			'description' => __( 'Content searched by every search form of the site (header, 404 page).', 'mrz-theme-exp' ),
+			'label'       => __( 'Search in', 'mrz-theme' ),
+			'description' => __( 'Content searched by every search form of the site (header, 404 page).', 'mrz-theme' ),
 			'section'     => 'mrz_header',
 			'type'        => 'radio',
 			'choices'     => $search_scopes,
@@ -446,8 +446,8 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_header_account',
 		array(
-			'label'       => __( 'Account link', 'mrz-theme-exp' ),
-			'description' => __( 'Icon linking to the WooCommerce "My account" page, next to the cart. Requires WooCommerce.', 'mrz-theme-exp' ),
+			'label'       => __( 'Account link', 'mrz-theme' ),
+			'description' => __( 'Icon linking to the WooCommerce "My account" page, next to the cart. Requires WooCommerce.', 'mrz-theme' ),
 			'section'     => 'mrz_header',
 			'type'        => 'checkbox',
 		)
@@ -457,14 +457,14 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_lang_switcher',
 		array(
-			'label'       => __( 'Language switcher', 'mrz-theme-exp' ),
-			'description' => __( 'Shown when Polylang is active, in the header and the mobile menu.', 'mrz-theme-exp' ),
+			'label'       => __( 'Language switcher', 'mrz-theme' ),
+			'description' => __( 'Shown when Polylang is active, in the header and the mobile menu.', 'mrz-theme' ),
 			'section'     => 'mrz_header',
 			'type'        => 'radio',
 			'choices'     => array(
-				'codes' => __( 'Codes (FR, EN)', 'mrz-theme-exp' ),
-				'flags' => __( 'Flags', 'mrz-theme-exp' ),
-				'both'  => __( 'Flags and codes', 'mrz-theme-exp' ),
+				'codes' => __( 'Codes (FR, EN)', 'mrz-theme' ),
+				'flags' => __( 'Flags', 'mrz-theme' ),
+				'both'  => __( 'Flags and codes', 'mrz-theme' ),
 			),
 		)
 	);
@@ -473,7 +473,7 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'mrz_mobile',
 		array(
-			'title' => __( 'Mobile header', 'mrz-theme-exp' ),
+			'title' => __( 'Mobile header', 'mrz-theme' ),
 			'panel' => 'mrz_theme',
 		)
 	);
@@ -482,7 +482,7 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_mobile_sticky',
 		array(
-			'label'   => __( 'Sticky header on mobile', 'mrz-theme-exp' ),
+			'label'   => __( 'Sticky header on mobile', 'mrz-theme' ),
 			'section' => 'mrz_mobile',
 			'type'    => 'checkbox',
 		)
@@ -492,8 +492,8 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_mobile_menu_style',
 		array(
-			'label'       => __( 'Mobile menu', 'mrz-theme-exp' ),
-			'description' => __( 'How the menu opens. Its look (background, blur, hover) is styled in the child theme.', 'mrz-theme-exp' ),
+			'label'       => __( 'Mobile menu', 'mrz-theme' ),
+			'description' => __( 'How the menu opens. Its look (background, blur, hover) is styled in the child theme.', 'mrz-theme' ),
 			'section'     => 'mrz_mobile',
 			'type'        => 'radio',
 			'choices'     => mrz_theme_mobile_menu_styles(),
@@ -504,8 +504,8 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_mobile_breakpoint',
 		array(
-			'label'       => __( 'Mobile breakpoint (px)', 'mrz-theme-exp' ),
-			'description' => __( 'Below this width, the menu collapses into the mobile menu. Raise it when the menu has many items.', 'mrz-theme-exp' ),
+			'label'       => __( 'Mobile breakpoint (px)', 'mrz-theme' ),
+			'description' => __( 'Below this width, the menu collapses into the mobile menu. Raise it when the menu has many items.', 'mrz-theme' ),
 			'section'     => 'mrz_mobile',
 			'type'        => 'number',
 			'input_attrs' => array(
@@ -520,9 +520,9 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'mrz_transitions',
 		array(
-			'title'       => __( 'Page transitions', 'mrz-theme-exp' ),
+			'title'       => __( 'Page transitions', 'mrz-theme' ),
 			'panel'       => 'mrz_theme',
-			'description' => __( 'Uses the browser View Transitions API: no JavaScript. Browsers without support simply load the page normally.', 'mrz-theme-exp' ),
+			'description' => __( 'Uses the browser View Transitions API: no JavaScript. Browsers without support simply load the page normally.', 'mrz-theme' ),
 		)
 	);
 
@@ -530,7 +530,7 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_transition_enabled',
 		array(
-			'label'   => __( 'Animated page transitions', 'mrz-theme-exp' ),
+			'label'   => __( 'Animated page transitions', 'mrz-theme' ),
 			'section' => 'mrz_transitions',
 			'type'    => 'checkbox',
 		)
@@ -540,14 +540,14 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_transition_effect',
 		array(
-			'label'   => __( 'Transition effect', 'mrz-theme-exp' ),
+			'label'   => __( 'Transition effect', 'mrz-theme' ),
 			'section' => 'mrz_transitions',
 			'type'    => 'select',
 			'choices' => array(
-				'fade'    => __( 'Fade', 'mrz-theme-exp' ),
-				'slide'   => __( 'Slide up', 'mrz-theme-exp' ),
-				'curtain' => __( 'Curtain: a color sweeps the screen', 'mrz-theme-exp' ),
-				'zoom'    => __( 'Zoom: the page steps back, the next one comes forward', 'mrz-theme-exp' ),
+				'fade'    => __( 'Fade', 'mrz-theme' ),
+				'slide'   => __( 'Slide up', 'mrz-theme' ),
+				'curtain' => __( 'Curtain: a color sweeps the screen', 'mrz-theme' ),
+				'zoom'    => __( 'Zoom: the page steps back, the next one comes forward', 'mrz-theme' ),
 			),
 		)
 	);
@@ -556,8 +556,8 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_transition_color',
 		array(
-			'label'       => __( 'Color between the two pages', 'mrz-theme-exp' ),
-			'description' => __( 'The page fades out to this color, then the next page comes in: the two pages never overlap.', 'mrz-theme-exp' ),
+			'label'       => __( 'Color between the two pages', 'mrz-theme' ),
+			'description' => __( 'The page fades out to this color, then the next page comes in: the two pages never overlap.', 'mrz-theme' ),
 			'section'     => 'mrz_transitions',
 			'type'        => 'select',
 			'choices'     => array_intersect_key( mrz_theme_color_labels(), array_flip( array( 'background', 'primary', 'secondary', 'tertiary', 'quaternary', 'dark', 'light' ) ) ),
@@ -568,7 +568,7 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_transition_direction',
 		array(
-			'label'           => __( 'Curtain direction', 'mrz-theme-exp' ),
+			'label'           => __( 'Curtain direction', 'mrz-theme' ),
 			// Affiché seulement pour l'effet rideau (réévalué à chaque rafraîchissement de l'aperçu).
 			'active_callback' => static function () {
 				return 'curtain' === mrz_theme_option( 'transition_effect' );
@@ -576,10 +576,10 @@ function mrz_theme_customize_register( $wp_customize ) {
 			'section' => 'mrz_transitions',
 			'type'    => 'select',
 			'choices' => array(
-				'up'    => __( 'Upward', 'mrz-theme-exp' ),
-				'down'  => __( 'Downward', 'mrz-theme-exp' ),
-				'left'  => __( 'To the left', 'mrz-theme-exp' ),
-				'right' => __( 'To the right', 'mrz-theme-exp' ),
+				'up'    => __( 'Upward', 'mrz-theme' ),
+				'down'  => __( 'Downward', 'mrz-theme' ),
+				'left'  => __( 'To the left', 'mrz-theme' ),
+				'right' => __( 'To the right', 'mrz-theme' ),
 			),
 		)
 	);
@@ -588,7 +588,7 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_transition_duration',
 		array(
-			'label'       => __( 'Duration (ms)', 'mrz-theme-exp' ),
+			'label'       => __( 'Duration (ms)', 'mrz-theme' ),
 			'section'     => 'mrz_transitions',
 			'type'        => 'number',
 			'input_attrs' => array(
@@ -603,7 +603,7 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'mrz_general',
 		array(
-			'title' => __( 'General', 'mrz-theme-exp' ),
+			'title' => __( 'General', 'mrz-theme' ),
 			'panel' => 'mrz_theme',
 		)
 	);
@@ -612,7 +612,7 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_container_width',
 		array(
-			'label'       => __( 'Content width (px)', 'mrz-theme-exp' ),
+			'label'       => __( 'Content width (px)', 'mrz-theme' ),
 			'section'     => 'mrz_general',
 			'type'        => 'number',
 			'input_attrs' => array(
@@ -627,8 +627,8 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_highlight_animated',
 		array(
-			'label'       => __( 'Animated highlight of the colored word', 'mrz-theme-exp' ),
-			'description' => __( 'The word between <em> and </em> in a title gets highlighted when the title comes into view, like the scroll animations (once or on each pass).', 'mrz-theme-exp' ),
+			'label'       => __( 'Animated highlight of the colored word', 'mrz-theme' ),
+			'description' => __( 'The word between <em> and </em> in a title gets highlighted when the title comes into view, like the scroll animations (once or on each pass).', 'mrz-theme' ),
 			'section'     => 'mrz_general',
 			'type'        => 'checkbox',
 		)
@@ -638,8 +638,8 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_motion_once',
 		array(
-			'label'       => __( 'Play scroll animations only once', 'mrz-theme-exp' ),
-			'description' => __( 'Once an element has appeared, it stays, even when scrolling back up and down again. Unchecked: the animation plays when scrolling down, and in reverse when scrolling back up.', 'mrz-theme-exp' ),
+			'label'       => __( 'Play scroll animations only once', 'mrz-theme' ),
+			'description' => __( 'Once an element has appeared, it stays, even when scrolling back up and down again. Unchecked: the animation plays when scrolling down, and in reverse when scrolling back up.', 'mrz-theme' ),
 			'section'     => 'mrz_general',
 			'type'        => 'checkbox',
 		)
@@ -649,8 +649,8 @@ function mrz_theme_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_page_404',
 		array(
-			'label'       => __( '404 page', 'mrz-theme-exp' ),
-			'description' => __( 'Page displayed when a URL does not exist. The real 404 status is kept for search engines.', 'mrz-theme-exp' ),
+			'label'       => __( '404 page', 'mrz-theme' ),
+			'description' => __( 'Page displayed when a URL does not exist. The real 404 status is kept for search engines.', 'mrz-theme' ),
 			'section'     => 'mrz_general',
 			'type'        => 'dropdown-pages',
 		)

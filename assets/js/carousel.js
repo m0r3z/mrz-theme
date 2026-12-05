@@ -1,5 +1,5 @@
 /**
- * MRZ Theme Experience : carrousel (vanilla, sans dépendance).
+ * MRZ Theme : carrousel (vanilla, sans dépendance).
  *
  * Le navigateur fait défiler la piste (scroll-snap, glissé au doigt, flèches du
  * clavier). Ce script ajoute les commandes : précédent et suivant (par page de

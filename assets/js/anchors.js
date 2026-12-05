@@ -1,5 +1,5 @@
 /**
- * MRZ Theme Experience : sous-menu d'ancres (vanilla).
+ * MRZ Theme : sous-menu d'ancres (vanilla).
  * Met en évidence le lien de la section affichée (aria-current) et donne la hauteur
  * de la barre collante au CSS (--mrz-anchors-height), pour que les ancres s'arrêtent
  * dessous. Chargé seulement par la section mrz_anchors.

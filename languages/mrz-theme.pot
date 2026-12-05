@@ -2,8 +2,8 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MRZ Theme Experience 0.19.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/mrz-theme-exp\n"
+"Project-Id-Version: MRZ Theme 0.19.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/mrz-theme\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -12,16 +12,16 @@ msgstr ""
 "POT-Creation-Date: 2026-12-02T11:28:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: mrz-theme-exp\n"
+"X-Domain: mrz-theme\n"
 
 #. Theme Name of the theme
 #: style.css
-msgid "MRZ Theme Experience"
+msgid "MRZ Theme"
 msgstr ""
 
 #. Theme URI of the theme
 #: style.css
-msgid "https://github.com/m0r3z/mrz-theme-exp"
+msgid "https://github.com/m0r3z/mrz-theme"
 msgstr ""
 
 #. Description of the theme
@@ -929,7 +929,7 @@ msgid "Collapse all"
 msgstr ""
 
 #: inc/builder.php:23
-msgid "MRZ Theme Experience requires Advanced Custom Fields Pro. Without it, pages only display their classic content."
+msgid "MRZ Theme requires Advanced Custom Fields Pro. Without it, pages only display their classic content."
 msgstr ""
 
 #. translators: 1: number of the first visible item, 2: total number of items.

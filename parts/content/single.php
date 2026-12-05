@@ -4,7 +4,7 @@
  * Deux dispositions (Customizer > MRZ Theme > Blog) : classique (titre, puis image à la
  * une) ou bannière (titre posé sur l'image, header transparent par-dessus).
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -55,8 +55,8 @@ $mrz_theme_banner = mrz_theme_is_post_banner();
 			the_post_navigation(
 				array(
 					'class'     => 'mrz-post-nav',
-					'prev_text' => '<span class="text-sm text-muted">' . esc_html__( 'Previous', 'mrz-theme-exp' ) . '</span><br>%title',
-					'next_text' => '<span class="text-sm text-muted">' . esc_html__( 'Next', 'mrz-theme-exp' ) . '</span><br>%title',
+					'prev_text' => '<span class="text-sm text-muted">' . esc_html__( 'Previous', 'mrz-theme' ) . '</span><br>%title',
+					'next_text' => '<span class="text-sm text-muted">' . esc_html__( 'Next', 'mrz-theme' ) . '</span><br>%title',
 				)
 			);
 		}

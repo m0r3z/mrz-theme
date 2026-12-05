@@ -2,7 +2,7 @@
 /**
  * Chargement des CSS et JS.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -68,7 +68,7 @@ function mrz_theme_enqueue_assets() {
 		'window.mrzTheme = ' . wp_json_encode(
 			array(
 				'i18n' => array(
-					'submenu' => __( 'Open submenu', 'mrz-theme-exp' ),
+					'submenu' => __( 'Open submenu', 'mrz-theme' ),
 				),
 			)
 		) . ';',

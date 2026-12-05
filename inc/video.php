@@ -5,7 +5,7 @@
  * Pas de vidéo sur mobile par défaut, ni si le visiteur limite les animations ou
  * économise ses données : l'image reste seule.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -28,8 +28,8 @@ function mrz_theme_register_video_script() {
 		'mrz-video',
 		'window.mrzVideo = ' . wp_json_encode(
 			array(
-				'pause' => __( 'Pause the background video', 'mrz-theme-exp' ),
-				'play'  => __( 'Play the background video', 'mrz-theme-exp' ),
+				'pause' => __( 'Pause the background video', 'mrz-theme' ),
+				'play'  => __( 'Play the background video', 'mrz-theme' ),
 			)
 		) . ';',
 		'before'
@@ -60,7 +60,7 @@ function mrz_theme_section_background_video( $video_id, $mobile = false ) {
 	);
 	printf(
 		'<button type="button" class="mrz-section__video-toggle" data-mrz-video-toggle hidden aria-label="%1$s">%2$s</button>',
-		esc_attr__( 'Pause the background video', 'mrz-theme-exp' ),
+		esc_attr__( 'Pause the background video', 'mrz-theme' ),
 		'<svg class="mrz-section__video-icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg class="mrz-section__video-icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>'
 	);
 }

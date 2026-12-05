@@ -3,7 +3,7 @@
  * Header « logo centré » : menu principal à gauche, logo au centre, menu secondaire
  * et outils à droite. Sur mobile, le menu passe dans le burger : logo à gauche, outils à droite.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;

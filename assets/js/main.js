@@ -1,5 +1,5 @@
 /**
- * MRZ Theme Experience : JavaScript du front (vanilla, sans dépendance).
+ * MRZ Theme : JavaScript du front (vanilla, sans dépendance).
  * Header au défilement, menu mobile, sous-menus.
  */
 ( function () {

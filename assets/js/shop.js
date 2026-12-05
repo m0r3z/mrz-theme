@@ -1,5 +1,5 @@
 /**
- * MRZ Theme Experience : boutique WooCommerce (vanilla).
+ * MRZ Theme : boutique WooCommerce (vanilla).
  * - Panneau du panier : <dialog> ouvert par l'icône du panier, contenu chargé à
  *   l'ouverture par les fragments de WooCommerce (jamais dans le cache de page).
  * - Fiche produit : ajout au panier sans rechargement. Le formulaire est envoyé tel

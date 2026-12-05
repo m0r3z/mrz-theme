@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: MRZ Theme Experience 0.2.0\n"
-"Report-Msgid-Bugs-To: https://github.com/m0r3z/mrz-theme-exp/issues\n"
+"Project-Id-Version: MRZ Theme 0.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/m0r3z/mrz-theme/issues\n"
 "Last-Translator: Morez\n"
 "Language-Team: Français\n"
 "MIME-Version: 1.0\n"
@@ -12,16 +12,16 @@ msgstr ""
 "Language: fr_FR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: mrz-theme-exp\n"
+"X-Domain: mrz-theme\n"
 
 #. Theme Name of the theme
 #: style.css
-msgid "MRZ Theme Experience"
+msgid "MRZ Theme"
 msgstr ""
 
 #. Theme URI of the theme
 #: style.css
-msgid "https://github.com/m0r3z/mrz-theme-exp"
+msgid "https://github.com/m0r3z/mrz-theme"
 msgstr ""
 
 #. Description of the theme
@@ -207,8 +207,8 @@ msgid "Global section"
 msgstr "Section globale"
 
 #: inc/builder.php:23
-msgid "MRZ Theme Experience requires Advanced Custom Fields Pro. Without it, pages only display their classic content."
-msgstr "MRZ Theme Experience a besoin d'Advanced Custom Fields Pro. Sans lui, les pages n'affichent que leur contenu classique."
+msgid "MRZ Theme requires Advanced Custom Fields Pro. Without it, pages only display their classic content."
+msgstr "MRZ Theme a besoin d'Advanced Custom Fields Pro. Sans lui, les pages n'affichent que leur contenu classique."
 
 #: inc/customizer.php:296
 #: inc/page-options.php:97

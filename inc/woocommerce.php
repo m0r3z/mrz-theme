@@ -2,7 +2,7 @@
 /**
  * Intégration WooCommerce : uniquement hooks et CSS, aucune surcharge de template.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -58,7 +58,7 @@ add_filter( 'woocommerce_output_related_products_args', 'mrz_theme_related_produ
  */
 function mrz_theme_shop_has_sections() {
 	return function_exists( 'is_shop' ) && is_shop() && ! is_paged() && ! is_search()
-		&& wc_get_page_id( 'shop' ) > 0 && mrz_theme_has_builder( wc_get_page_id( 'shop' ) );
+		&& wc_get_page_id( 'shop' ) > 0 && mrz_theme_has_content( wc_get_page_id( 'shop' ) );
 }
 
 /**
@@ -82,7 +82,7 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'mrz_shop',
 		array(
-			'title' => __( 'Shop', 'mrz-theme-exp' ),
+			'title' => __( 'Shop', 'mrz-theme' ),
 			'panel' => 'mrz_theme',
 		)
 	);
@@ -91,12 +91,12 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_cart_behavior',
 		array(
-			'label'   => __( 'Cart icon', 'mrz-theme-exp' ),
+			'label'   => __( 'Cart icon', 'mrz-theme' ),
 			'section' => 'mrz_shop',
 			'type'    => 'radio',
 			'choices' => array(
-				'drawer' => __( 'Opens a cart panel on the right', 'mrz-theme-exp' ),
-				'page'   => __( 'Goes to the cart page', 'mrz-theme-exp' ),
+				'drawer' => __( 'Opens a cart panel on the right', 'mrz-theme' ),
+				'page'   => __( 'Goes to the cart page', 'mrz-theme' ),
 			),
 		)
 	);
@@ -105,8 +105,8 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_ajax_single',
 		array(
-			'label'       => __( 'Add to cart without reloading the product page', 'mrz-theme-exp' ),
-			'description' => __( 'The product lists follow the WooCommerce setting (Settings > Products).', 'mrz-theme-exp' ),
+			'label'       => __( 'Add to cart without reloading the product page', 'mrz-theme' ),
+			'description' => __( 'The product lists follow the WooCommerce setting (Settings > Products).', 'mrz-theme' ),
 			'section'     => 'mrz_shop',
 			'type'        => 'checkbox',
 		)
@@ -116,13 +116,13 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_product_details',
 		array(
-			'label'       => __( 'Description, additional information and reviews', 'mrz-theme-exp' ),
-			'description' => __( 'Shown as accordions instead of tabs.', 'mrz-theme-exp' ),
+			'label'       => __( 'Description, additional information and reviews', 'mrz-theme' ),
+			'description' => __( 'Shown as accordions instead of tabs.', 'mrz-theme' ),
 			'section'     => 'mrz_shop',
 			'type'        => 'radio',
 			'choices'     => array(
-				'summary' => __( 'Next to the images, under the add to cart button', 'mrz-theme-exp' ),
-				'below'   => __( 'Under the images, full width', 'mrz-theme-exp' ),
+				'summary' => __( 'Next to the images, under the add to cart button', 'mrz-theme' ),
+				'below'   => __( 'Under the images, full width', 'mrz-theme' ),
 			),
 		)
 	);
@@ -131,16 +131,16 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_gallery_layout',
 		array(
-			'label'       => __( 'Product images', 'mrz-theme-exp' ),
-			'description' => __( 'Stacked: every image one under the other, the product details stay on screen while scrolling. On mobile, stacked images are swiped sideways, and side thumbnails go under the image.', 'mrz-theme-exp' ),
+			'label'       => __( 'Product images', 'mrz-theme' ),
+			'description' => __( 'Stacked: every image one under the other, the product details stay on screen while scrolling. On mobile, stacked images are swiped sideways, and side thumbnails go under the image.', 'mrz-theme' ),
 			'section'     => 'mrz_shop',
 			'type'        => 'radio',
 			'choices'     => array(
-				'below'         => __( 'Slideshow, thumbnails below', 'mrz-theme-exp' ),
-				'left'          => __( 'Slideshow, thumbnails on the left', 'mrz-theme-exp' ),
-				'right'         => __( 'Slideshow, thumbnails on the right', 'mrz-theme-exp' ),
-				'stacked-left'  => __( 'Stacked images, thumbnails on the left', 'mrz-theme-exp' ),
-				'stacked-right' => __( 'Stacked images, thumbnails on the right', 'mrz-theme-exp' ),
+				'below'         => __( 'Slideshow, thumbnails below', 'mrz-theme' ),
+				'left'          => __( 'Slideshow, thumbnails on the left', 'mrz-theme' ),
+				'right'         => __( 'Slideshow, thumbnails on the right', 'mrz-theme' ),
+				'stacked-left'  => __( 'Stacked images, thumbnails on the left', 'mrz-theme' ),
+				'stacked-right' => __( 'Stacked images, thumbnails on the right', 'mrz-theme' ),
 			),
 		)
 	);
@@ -149,8 +149,8 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_gallery_zoom',
 		array(
-			'label'       => __( 'Zoom on the product image', 'mrz-theme-exp' ),
-			'description' => __( 'Enlarges the image under the mouse; the magnifier button opens it in full screen. Without zoom, a click on the image opens it in full screen.', 'mrz-theme-exp' ),
+			'label'       => __( 'Zoom on the product image', 'mrz-theme' ),
+			'description' => __( 'Enlarges the image under the mouse; the magnifier button opens it in full screen. Without zoom, a click on the image opens it in full screen.', 'mrz-theme' ),
 			'section'     => 'mrz_shop',
 			'type'        => 'checkbox',
 		)
@@ -160,8 +160,8 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_columns',
 		array(
-			'label'       => __( 'Products per row', 'mrz-theme-exp' ),
-			'description' => __( 'Shop and categories. The [products] shortcode keeps its own columns.', 'mrz-theme-exp' ),
+			'label'       => __( 'Products per row', 'mrz-theme' ),
+			'description' => __( 'Shop and categories. The [products] shortcode keeps its own columns.', 'mrz-theme' ),
 			'section'     => 'mrz_shop',
 			'type'        => 'number',
 			'input_attrs' => array(
@@ -175,7 +175,7 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_columns_mobile',
 		array(
-			'label'   => __( 'Products per row on mobile', 'mrz-theme-exp' ),
+			'label'   => __( 'Products per row on mobile', 'mrz-theme' ),
 			'section' => 'mrz_shop',
 			'type'    => 'radio',
 			'choices' => array(
@@ -189,7 +189,7 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_per_page',
 		array(
-			'label'       => __( 'Products per page', 'mrz-theme-exp' ),
+			'label'       => __( 'Products per page', 'mrz-theme' ),
 			'section'     => 'mrz_shop',
 			'type'        => 'number',
 			'input_attrs' => array(
@@ -203,8 +203,8 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_related_count',
 		array(
-			'label'       => __( 'Related products', 'mrz-theme-exp' ),
-			'description' => __( 'Number shown under the product page, on one row. 0: none.', 'mrz-theme-exp' ),
+			'label'       => __( 'Related products', 'mrz-theme' ),
+			'description' => __( 'Number shown under the product page, on one row. 0: none.', 'mrz-theme' ),
 			'section'     => 'mrz_shop',
 			'type'        => 'number',
 			'input_attrs' => array(
@@ -218,8 +218,8 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_breadcrumb',
 		array(
-			'label'       => __( 'Breadcrumb', 'mrz-theme-exp' ),
-			'description' => __( 'On product pages, categories and tags.', 'mrz-theme-exp' ),
+			'label'       => __( 'Breadcrumb', 'mrz-theme' ),
+			'description' => __( 'On product pages, categories and tags.', 'mrz-theme' ),
 			'section'     => 'mrz_shop',
 			'type'        => 'checkbox',
 		)
@@ -229,7 +229,7 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_sorting',
 		array(
-			'label'   => __( 'Sorting menu', 'mrz-theme-exp' ),
+			'label'   => __( 'Sorting menu', 'mrz-theme' ),
 			'section' => 'mrz_shop',
 			'type'    => 'checkbox',
 		)
@@ -239,7 +239,7 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_result_count',
 		array(
-			'label'   => __( 'Number of results', 'mrz-theme-exp' ),
+			'label'   => __( 'Number of results', 'mrz-theme' ),
 			'section' => 'mrz_shop',
 			'type'    => 'checkbox',
 		)
@@ -249,13 +249,13 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_sale_badge',
 		array(
-			'label'   => __( 'Sale badge', 'mrz-theme-exp' ),
+			'label'   => __( 'Sale badge', 'mrz-theme' ),
 			'section' => 'mrz_shop',
 			'type'    => 'radio',
 			'choices' => array(
-				'text'    => __( 'Text ("Sale!")', 'mrz-theme-exp' ),
-				'percent' => __( 'Discount ("-20%")', 'mrz-theme-exp' ),
-				'none'    => __( 'None', 'mrz-theme-exp' ),
+				'text'    => __( 'Text ("Sale!")', 'mrz-theme' ),
+				'percent' => __( 'Discount ("-20%")', 'mrz-theme' ),
+				'none'    => __( 'None', 'mrz-theme' ),
 			),
 		)
 	);
@@ -264,7 +264,7 @@ function mrz_theme_shop_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'mrz_shop_quantity_buttons',
 		array(
-			'label'   => __( 'Plus and minus buttons around the quantity', 'mrz-theme-exp' ),
+			'label'   => __( 'Plus and minus buttons around the quantity', 'mrz-theme' ),
 			'section' => 'mrz_shop',
 			'type'    => 'checkbox',
 		)
@@ -313,7 +313,7 @@ function mrz_theme_shop_breadcrumb() {
 	}
 	woocommerce_breadcrumb(
 		array(
-			'wrap_before' => '<nav class="woocommerce-breadcrumb mrz-breadcrumb" aria-label="' . esc_attr__( 'Breadcrumb', 'mrz-theme-exp' ) . '"><ol>',
+			'wrap_before' => '<nav class="woocommerce-breadcrumb mrz-breadcrumb" aria-label="' . esc_attr__( 'Breadcrumb', 'mrz-theme' ) . '"><ol>',
 			'wrap_after'  => '</ol></nav>',
 			'before'      => '<li>',
 			'after'       => '</li>',
@@ -363,7 +363,7 @@ function mrz_theme_sale_flash( $html, $post, $product ) {
 	}
 
 	/* translators: %d: réduction en pourcentage. */
-	return '<span class="onsale">' . esc_html( sprintf( __( '-%d%%', 'mrz-theme-exp' ), $percent ) ) . '</span>';
+	return '<span class="onsale">' . esc_html( sprintf( __( '-%d%%', 'mrz-theme' ), $percent ) ) . '</span>';
 }
 add_filter( 'woocommerce_sale_flash', 'mrz_theme_sale_flash', 10, 3 );
 
@@ -518,7 +518,7 @@ function mrz_theme_product_gallery_thumbs() {
 		return;
 	}
 
-	echo '<nav class="mrz-product-thumbs" aria-label="' . esc_attr__( 'Product images', 'mrz-theme-exp' ) . '">';
+	echo '<nav class="mrz-product-thumbs" aria-label="' . esc_attr__( 'Product images', 'mrz-theme' ) . '">';
 	foreach ( $images as $index => $image_id ) {
 		printf(
 			'<a href="#mrz-product-image-%1$d">%2$s</a>',
@@ -529,7 +529,7 @@ function mrz_theme_product_gallery_thumbs() {
 				false,
 				array(
 					/* translators: %d: image number. */
-					'alt'     => sprintf( __( 'Image %d', 'mrz-theme-exp' ), (int) $index + 1 ),
+					'alt'     => sprintf( __( 'Image %d', 'mrz-theme' ), (int) $index + 1 ),
 					'loading' => 'lazy',
 				)
 			)
@@ -642,13 +642,13 @@ function mrz_theme_shop_enqueue() {
 				'ajaxSingle'      => is_product() && mrz_theme_option( 'shop_ajax_single' ) && 'yes' !== get_option( 'woocommerce_cart_redirect_after_add' ),
 				'quantityButtons' => (bool) mrz_theme_option( 'shop_quantity_buttons' ),
 				'i18n'            => array(
-					'close'       => __( 'Close', 'mrz-theme-exp' ),
-					'outOfStock'  => __( 'out of stock', 'mrz-theme-exp' ),
+					'close'       => __( 'Close', 'mrz-theme' ),
+					'outOfStock'  => __( 'out of stock', 'mrz-theme' ),
 					/* translators: %s: couleur choisie, après le libellé de l'attribut (« Couleur : Moutarde »). */
-					'swatchValue' => __( ': %s', 'mrz-theme-exp' ),
-					'decrease'    => __( 'Decrease quantity', 'mrz-theme-exp' ),
-					'increase'    => __( 'Increase quantity', 'mrz-theme-exp' ),
-					'error'       => __( 'The product could not be added to the cart. Please try again.', 'mrz-theme-exp' ),
+					'swatchValue' => __( ': %s', 'mrz-theme' ),
+					'decrease'    => __( 'Decrease quantity', 'mrz-theme' ),
+					'increase'    => __( 'Increase quantity', 'mrz-theme' ),
+					'error'       => __( 'The product could not be added to the cart. Please try again.', 'mrz-theme' ),
 				),
 			)
 		) . ';',
@@ -672,10 +672,10 @@ function mrz_theme_shop_footer() {
 		<dialog class="mrz-minicart woocommerce" id="mrz-minicart" aria-labelledby="mrz-minicart-title">
 			<?php mrz_theme_topbar( 'cart' ); // Sections globales « Top bar » : même bandeau qu'au-dessus du header. ?>
 			<div class="mrz-minicart__header">
-				<h2 class="mrz-minicart__title" id="mrz-minicart-title"><?php esc_html_e( 'Cart', 'mrz-theme-exp' ); ?></h2>
+				<h2 class="mrz-minicart__title" id="mrz-minicart-title"><?php esc_html_e( 'Cart', 'mrz-theme' ); ?></h2>
 				<button type="button" class="mrz-minicart__close" data-mrz-minicart-close>
 					<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-					<span class="screen-reader-text"><?php esc_html_e( 'Close the cart', 'mrz-theme-exp' ); ?></span>
+					<span class="screen-reader-text"><?php esc_html_e( 'Close the cart', 'mrz-theme' ); ?></span>
 				</button>
 			</div>
 			<div class="widget_shopping_cart_content"></div>
@@ -693,7 +693,7 @@ function mrz_theme_mini_cart_empty_button() {
 		printf(
 			'<p class="mrz-minicart__continue"><a class="button" href="%s">%s</a></p>',
 			esc_url( wc_get_page_permalink( 'shop' ) ),
-			esc_html__( 'Continue shopping', 'mrz-theme-exp' )
+			esc_html__( 'Continue shopping', 'mrz-theme' )
 		);
 	}
 }
@@ -778,12 +778,12 @@ function mrz_theme_mini_cart_item_quantity( $html, $cart_item, $cart_item_key ) 
 		'<span class="mrz-minicart__row">%1$s<span class="quantity mrz-qty" data-mrz-cart-item="%2$s"><button type="button" class="mrz-qty__button mrz-qty__button--decrease"><span aria-hidden="true">−</span><span class="screen-reader-text">%3$s</span></button><input type="number" class="qty" value="%4$d" min="0" step="1"%5$s aria-label="%6$s" inputmode="numeric"><button type="button" class="mrz-qty__button mrz-qty__button--increase"><span aria-hidden="true">+</span><span class="screen-reader-text">%7$s</span></button></span></span>',
 		$price,
 		esc_attr( $cart_item_key ),
-		esc_html__( 'Decrease quantity', 'mrz-theme-exp' ),
+		esc_html__( 'Decrease quantity', 'mrz-theme' ),
 		$quantity,
 		$max > 0 ? ' max="' . (int) $max . '"' : '',
 		/* translators: %s: nom du produit. */
-		esc_attr( sprintf( __( 'Quantity of %s', 'mrz-theme-exp' ), $name ) ),
-		esc_html__( 'Increase quantity', 'mrz-theme-exp' )
+		esc_attr( sprintf( __( 'Quantity of %s', 'mrz-theme' ), $name ) ),
+		esc_html__( 'Increase quantity', 'mrz-theme' )
 	);
 }
 add_filter( 'woocommerce_widget_cart_item_quantity', 'mrz_theme_mini_cart_item_quantity', 10, 3 );
@@ -928,9 +928,9 @@ function mrz_theme_account_register_link() {
 	}
 	printf(
 		'<p class="mrz-account-switch">%1$s <a href="%2$s">%3$s</a></p>',
-		esc_html__( 'Don’t have an account yet?', 'mrz-theme-exp' ),
+		esc_html__( 'Don’t have an account yet?', 'mrz-theme' ),
 		esc_url( add_query_arg( 'action', 'register', wc_get_page_permalink( 'myaccount' ) ) ),
-		esc_html__( 'Sign up', 'mrz-theme-exp' )
+		esc_html__( 'Sign up', 'mrz-theme' )
 	);
 }
 add_action( 'woocommerce_login_form_end', 'mrz_theme_account_register_link' );
@@ -941,9 +941,9 @@ add_action( 'woocommerce_login_form_end', 'mrz_theme_account_register_link' );
 function mrz_theme_account_login_link() {
 	printf(
 		'<p class="mrz-account-switch">%1$s <a href="%2$s">%3$s</a></p>',
-		esc_html__( 'Already have an account?', 'mrz-theme-exp' ),
+		esc_html__( 'Already have an account?', 'mrz-theme' ),
 		esc_url( wc_get_page_permalink( 'myaccount' ) ),
-		esc_html__( 'Log in', 'mrz-theme-exp' )
+		esc_html__( 'Log in', 'mrz-theme' )
 	);
 }
 add_action( 'woocommerce_register_form_end', 'mrz_theme_account_login_link' );
@@ -959,7 +959,7 @@ function mrz_theme_lost_password_back_link() {
 	printf(
 		'<p class="mrz-account-switch"><a href="%1$s">%2$s</a></p>',
 		esc_url( wc_get_page_permalink( 'myaccount' ) ),
-		esc_html__( 'Back to log in', 'mrz-theme-exp' )
+		esc_html__( 'Back to log in', 'mrz-theme' )
 	);
 }
 add_action( 'woocommerce_after_lost_password_form', 'mrz_theme_lost_password_back_link' );

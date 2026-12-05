@@ -5,7 +5,7 @@
  * Chaque site voit « Mise à jour disponible » dans son admin et dans ManageWP
  * dès qu'une release GitHub porte une version supérieure à celle de style.css.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -26,9 +26,9 @@ function mrz_theme_updater() {
 	require_once MRZ_THEME_DIR . '/lib/plugin-update-checker/plugin-update-checker.php';
 
 	$update_checker = PucFactory::buildUpdateChecker(
-		'https://github.com/m0r3z/mrz-theme-exp/',
+		'https://github.com/m0r3z/mrz-theme/',
 		MRZ_THEME_DIR . '/functions.php',
-		'mrz-theme-exp'
+		'mrz-theme'
 	);
 
 	// Branche « main » : PUC lit d'abord la dernière release, puis le tag le plus haut.

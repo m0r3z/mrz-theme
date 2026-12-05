@@ -1,4 +1,6 @@
-# MRZ Theme Experience : règles pour l'IA
+> **En cours de réécriture (0.1.0, passage à Gutenberg).** Tout ce qui parle du constructeur ACF, des sections `mrz_*`, de `sections.json` ou de `update_field()` ne vaut plus. Plan : `_AI/projets/mrz-theme/PLAN.md`.
+
+# MRZ Theme : règles pour l'IA
 
 Thème WordPress classique de l'Agence Double A. Le guide d'utilisation est dans `README.md`.
 
@@ -169,7 +171,7 @@ Un site doit avoir **un seul** style de bouton, de champ, de titre et de texte, 
 Ne jamais modifier le parent installé sur un site, même pour le dépanner : la prochaine mise à jour l'écrase. Contourner le moins possible dans l'enfant, et lister le manque dans le compte rendu (« Manques du parent ») : il sera corrigé dans le dépôt du parent.
 
 ## Code
-- Préfixe `mrz_theme_` (fonctions), `mrz_` (theme_mods, CSS), textdomain `mrz-theme-exp`, chaînes source en anglais. Toute chaîne ajoutée ou modifiée : mettre à jour `languages/mrz-theme-exp.pot`, `fr_FR.po` et recompiler `fr_FR.mo` (commandes dans le README).
+- Préfixe `mrz_theme_` (fonctions), `mrz_` (theme_mods, CSS), textdomain `mrz-theme`, chaînes source en anglais. Toute chaîne ajoutée ou modifiée : mettre à jour `languages/mrz-theme.pot`, `fr_FR.po` et recompiler `fr_FR.mo` (commandes dans le README).
 - Conventions WordPress, échappement de toutes les sorties, `wp_enqueue_*` pour tous les assets.
 - JS vanilla, sans jQuery, dans `assets/js/` (pas de build JS).
 - Icônes SVG dans `assets/icons/`, affichées avec `mrz_theme_icon( 'nom' )` (en ligne, `fill="currentColor"`). L'enfant remplace une icône par un fichier du même nom dans son `assets/icons/`.

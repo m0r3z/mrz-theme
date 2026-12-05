@@ -3,7 +3,7 @@
  * Petits scripts des sections (sous-menu d'ancres, bandeau défilant, compteur) :
  * déclarés ici, chargés seulement par la section qui s'en sert (wp_enqueue_script).
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -18,8 +18,8 @@ function mrz_theme_register_module_scripts() {
 			'assets/js/marquee.js',
 			'mrzMarquee',
 			array(
-				'pause' => __( 'Pause the scrolling band', 'mrz-theme-exp' ),
-				'play'  => __( 'Play the scrolling band', 'mrz-theme-exp' ),
+				'pause' => __( 'Pause the scrolling band', 'mrz-theme' ),
+				'play'  => __( 'Play the scrolling band', 'mrz-theme' ),
 			),
 		),
 		'mrz-counter' => array( 'assets/js/counter.js', '', array() ),

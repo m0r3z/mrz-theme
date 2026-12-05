@@ -2,7 +2,7 @@
 /**
  * Header classique : logo à gauche, menu à droite.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;

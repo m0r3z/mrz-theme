@@ -1,7 +1,7 @@
 {
-  "name": "mrz-theme-exp",
+  "name": "mrz-theme",
   "private": true,
-  "description": "Build CSS du thème MRZ Theme Experience",
+  "description": "Build CSS du thème MRZ Theme",
   "scripts": {
     "build": "tailwindcss -i ./src/css/main.css -o ./dist/main.css --minify",
     "watch": "tailwindcss -i ./src/css/main.css -o ./dist/main.css --watch"

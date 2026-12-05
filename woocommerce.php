@@ -2,16 +2,16 @@
 /**
  * Boutique, catégories et fiches produit WooCommerce.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-// Page Boutique : ses sections (constructeur) au-dessus des produits, h1 compris.
+// Page Boutique : son contenu au-dessus des produits, h1 compris.
 if ( mrz_theme_shop_has_sections() ) {
-	mrz_theme_render_builder( wc_get_page_id( 'shop' ) );
+	mrz_theme_render_content( wc_get_page_id( 'shop' ) );
 }
 ?>
 <div class="mrz-container py-12">

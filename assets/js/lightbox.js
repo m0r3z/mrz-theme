@@ -1,5 +1,5 @@
 /**
- * MRZ Theme Experience : lightbox (vanilla, sans dépendance, <dialog> natif).
+ * MRZ Theme : lightbox (vanilla, sans dépendance, <dialog> natif).
  *
  * S'ouvre sur : les images de la section Galerie (data-mrz-lightbox), les liens vers une
  * image, une vidéo YouTube ou un fichier vidéo du site dans un texte (.mrz-prose), les galeries natives.

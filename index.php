@@ -1,10 +1,10 @@
 <?php
 /**
  * Liste d'articles : blog, archives, recherche, CPT.
- * Page des articles avec des sections (constructeur) : elles passent au-dessus de la
- * liste et portent le h1 (inc/blog.php).
+ * Page des articles avec un contenu : il passe au-dessus de la liste et porte le h1
+ * (inc/blog.php).
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,7 +13,7 @@ get_header();
 
 $mrz_theme_sections_page = mrz_theme_blog_sections_page();
 if ( $mrz_theme_sections_page ) {
-	mrz_theme_render_builder( $mrz_theme_sections_page );
+	mrz_theme_render_content( $mrz_theme_sections_page );
 }
 ?>
 <div class="<?php echo esc_attr( $mrz_theme_sections_page ? 'mrz-container mrz-blog-list--after-sections pb-16' : 'mrz-container py-16' ); ?>">
@@ -41,8 +41,8 @@ if ( $mrz_theme_sections_page ) {
 		the_posts_pagination(
 			array(
 				'class'     => 'mrz-pagination',
-				'prev_text' => __( 'Previous', 'mrz-theme-exp' ),
-				'next_text' => __( 'Next', 'mrz-theme-exp' ),
+				'prev_text' => __( 'Previous', 'mrz-theme' ),
+				'next_text' => __( 'Next', 'mrz-theme' ),
 			)
 		);
 		?>

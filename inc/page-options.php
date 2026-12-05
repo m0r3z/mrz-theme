@@ -10,7 +10,7 @@
  * Meta box WordPress classique, sans ACF : les réglages tiennent même si ACF
  * est désactivé.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -59,7 +59,7 @@ function mrz_theme_page_option( $key ) {
 function mrz_theme_add_page_options_box() {
 	add_meta_box(
 		'mrz-theme-page-options',
-		__( 'MRZ Theme', 'mrz-theme-exp' ),
+		__( 'MRZ Theme', 'mrz-theme' ),
 		'mrz_theme_render_page_options_box',
 		mrz_theme_page_option_post_types(),
 		'side',
@@ -77,7 +77,7 @@ function mrz_theme_render_page_options_box( $post ) {
 	wp_nonce_field( 'mrz_theme_page_options', 'mrz_theme_page_options_nonce' );
 
 	$checkboxes = array(
-		'_mrz_hide_header' => __( 'Hide the header', 'mrz-theme-exp' ),
+		'_mrz_hide_header' => __( 'Hide the header', 'mrz-theme' ),
 	);
 	foreach ( $checkboxes as $key => $label ) {
 		printf(
@@ -90,11 +90,11 @@ function mrz_theme_render_page_options_box( $post ) {
 
 	$transparent = (string) get_post_meta( $post->ID, '_mrz_transparent_header', true );
 	$choices     = array(
-		''    => __( 'Default (theme setting)', 'mrz-theme-exp' ),
-		'on'  => __( 'Transparent', 'mrz-theme-exp' ),
-		'off' => __( 'Not transparent', 'mrz-theme-exp' ),
+		''    => __( 'Default (theme setting)', 'mrz-theme' ),
+		'on'  => __( 'Transparent', 'mrz-theme' ),
+		'off' => __( 'Not transparent', 'mrz-theme' ),
 	);
-	echo '<p><label for="mrz-transparent-header">' . esc_html__( 'Header', 'mrz-theme-exp' ) . '</label><br>';
+	echo '<p><label for="mrz-transparent-header">' . esc_html__( 'Header', 'mrz-theme' ) . '</label><br>';
 	echo '<select id="mrz-transparent-header" name="_mrz_transparent_header" class="widefat">';
 	foreach ( $choices as $value => $label ) {
 		printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $value ), selected( $transparent, $value, false ), esc_html( $label ) );

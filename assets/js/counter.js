@@ -1,5 +1,5 @@
 /**
- * MRZ Theme Experience : compteur des chiffres clés (vanilla).
+ * MRZ Theme : compteur des chiffres clés (vanilla).
  * La valeur finale est déjà dans la page ; ce script la fait monter de 0 quand la carte
  * arrive à l'écran. Il garde le reste du texte (« 13 M€ », « +50 », « 98 % ») et le
  * séparateur des milliers. Rien si le visiteur limite les animations.

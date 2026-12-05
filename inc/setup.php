@@ -2,7 +2,7 @@
 /**
  * Supports du thème, menus, zones de widgets, éditeur classique.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
  * Déclare les fonctionnalités du thème.
  */
 function mrz_theme_setup() {
-	load_theme_textdomain( 'mrz-theme-exp', MRZ_THEME_DIR . '/languages' );
+	load_theme_textdomain( 'mrz-theme', MRZ_THEME_DIR . '/languages' );
 
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'automatic-feed-links' );
@@ -52,9 +52,9 @@ function mrz_theme_setup() {
 
 	register_nav_menus(
 		array(
-			'primary'   => __( 'Primary menu', 'mrz-theme-exp' ),
-			'secondary' => __( 'Secondary menu (header, right)', 'mrz-theme-exp' ),
-			'mobile'    => __( 'Mobile menu (falls back to primary)', 'mrz-theme-exp' ),
+			'primary'   => __( 'Primary menu', 'mrz-theme' ),
+			'secondary' => __( 'Secondary menu (header, right)', 'mrz-theme' ),
+			'mobile'    => __( 'Mobile menu (falls back to primary)', 'mrz-theme' ),
 		)
 	);
 }
@@ -121,8 +121,7 @@ add_filter( 'body_class', 'mrz_theme_body_classes' );
 
 /**
  * Header transparent : seulement si l'option est active et que la page commence par
- * une section avec une image ou une vidéo de fond (comme le « when applicable » de Salient).
- * Une première section dont le nom contient « hero » compte aussi (compatibilité).
+ * une Couverture (image ou vidéo de fond).
  * Un article en bannière (Customizer > Blog) l'est toujours.
  *
  * @return bool
@@ -147,16 +146,10 @@ function mrz_theme_is_transparent_header() {
 		return false;
 	}
 
-	// ACF stocke la liste des layouts dans la meta du champ flexible, et les réglages de chaque rangée à part.
-	$post_id = get_queried_object_id();
-	$layouts = get_post_meta( $post_id, 'mrz_builder', true );
-	if ( ! is_array( $layouts ) || ! isset( $layouts[0] ) ) {
-		return false;
-	}
+	// La page commence par une Couverture (image ou vidéo de fond).
+	$first = mrz_theme_first_block( get_queried_object_id() );
 
-	return str_contains( (string) $layouts[0], 'hero' )
-		|| get_post_meta( $post_id, 'mrz_builder_0_settings_background_image', true )
-		|| get_post_meta( $post_id, 'mrz_builder_0_settings_background_video', true );
+	return $first && 'core/cover' === $first['blockName'];
 }
 
 /**

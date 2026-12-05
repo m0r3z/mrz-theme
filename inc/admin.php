@@ -5,7 +5,7 @@
  * Les réglages restent dans le Customizer natif (aperçu en direct) : le menu
  * ouvre directement son panneau MRZ Theme.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -39,8 +39,8 @@ function mrz_theme_admin_menu_icon() {
  */
 function mrz_theme_admin_menu() {
 	add_menu_page(
-		__( 'MRZ Theme', 'mrz-theme-exp' ),
-		__( 'MRZ Theme', 'mrz-theme-exp' ),
+		__( 'MRZ Theme', 'mrz-theme' ),
+		__( 'MRZ Theme', 'mrz-theme' ),
 		'edit_theme_options',
 		mrz_theme_admin_menu_slug(),
 		'',
@@ -50,8 +50,8 @@ function mrz_theme_admin_menu() {
 
 	add_submenu_page(
 		mrz_theme_admin_menu_slug(),
-		__( 'Theme options', 'mrz-theme-exp' ),
-		__( 'Theme options', 'mrz-theme-exp' ),
+		__( 'Theme options', 'mrz-theme' ),
+		__( 'Theme options', 'mrz-theme' ),
 		'edit_theme_options',
 		mrz_theme_admin_menu_slug()
 	);

@@ -14,7 +14,7 @@
  * Le nombre de cartes visibles se règle en CSS (--mrz-carousel-per-view, décimales
  * acceptées). Le script ne se charge que sur les pages qui ont un carrousel.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -38,11 +38,11 @@ function mrz_theme_register_carousel_script() {
 		'window.mrzCarousel = ' . wp_json_encode(
 			array(
 				/* translators: 1: number of the first visible item, 2: total number of items. */
-				'position' => __( 'Item %1$s of %2$s', 'mrz-theme-exp' ),
+				'position' => __( 'Item %1$s of %2$s', 'mrz-theme' ),
 				/* translators: 1: page number, 2: number of pages. */
-				'page'     => __( 'Page %1$s of %2$s', 'mrz-theme-exp' ),
-				'pause'    => __( 'Pause the carousel', 'mrz-theme-exp' ),
-				'play'     => __( 'Play the carousel', 'mrz-theme-exp' ),
+				'page'     => __( 'Page %1$s of %2$s', 'mrz-theme' ),
+				'pause'    => __( 'Pause the carousel', 'mrz-theme' ),
+				'play'     => __( 'Play the carousel', 'mrz-theme' ),
 			)
 		) . ';',
 		'before'
@@ -77,7 +77,7 @@ function mrz_theme_carousel_open( $args = array() ) {
 
 	// Région nommée seulement avec un libellé : une région sans nom est une faute (RGAA, axe).
 	$region = $args['label']
-		? sprintf( ' role="region" aria-roledescription="%1$s" aria-label="%2$s"', esc_attr__( 'carousel', 'mrz-theme-exp' ), esc_attr( $args['label'] ) )
+		? sprintf( ' role="region" aria-roledescription="%1$s" aria-label="%2$s"', esc_attr__( 'carousel', 'mrz-theme' ), esc_attr( $args['label'] ) )
 		: '';
 
 	printf(
@@ -102,14 +102,14 @@ function mrz_theme_carousel_close() {
 	if ( ! empty( $args['autoplay'] ) ) {
 		printf(
 			'<button type="button" class="mrz-carousel__button mrz-carousel__pause" data-mrz-carousel-pause aria-label="%1$s">%2$s</button>',
-			esc_attr__( 'Pause the carousel', 'mrz-theme-exp' ),
+			esc_attr__( 'Pause the carousel', 'mrz-theme' ),
 			'<svg class="mrz-carousel__icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg class="mrz-carousel__icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>'
 		);
 	}
 
 	printf(
 		'<button type="button" class="mrz-carousel__button mrz-carousel__prev" data-mrz-carousel-prev aria-label="%1$s"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>',
-		esc_attr__( 'Previous', 'mrz-theme-exp' )
+		esc_attr__( 'Previous', 'mrz-theme' )
 	);
 
 	if ( ! isset( $args['dots'] ) || $args['dots'] ) {
@@ -118,7 +118,7 @@ function mrz_theme_carousel_close() {
 
 	printf(
 		'<button type="button" class="mrz-carousel__button mrz-carousel__next" data-mrz-carousel-next aria-label="%1$s"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>',
-		esc_attr__( 'Next', 'mrz-theme-exp' )
+		esc_attr__( 'Next', 'mrz-theme' )
 	);
 
 	echo '</div>';

@@ -2,7 +2,7 @@
 /**
  * Commentaires.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -16,7 +16,7 @@ if ( post_password_required() ) {
 		<h2 class="mb-6 text-2xl font-title">
 			<?php
 			/* translators: %d: number of comments. */
-			echo esc_html( sprintf( _n( '%d comment', '%d comments', get_comments_number(), 'mrz-theme-exp' ), get_comments_number() ) );
+			echo esc_html( sprintf( _n( '%d comment', '%d comments', get_comments_number(), 'mrz-theme' ), get_comments_number() ) );
 			?>
 		</h2>
 		<ol class="mrz-comment-list">
@@ -34,7 +34,7 @@ if ( post_password_required() ) {
 	<?php endif; ?>
 
 	<?php if ( ! comments_open() && get_comments_number() ) : ?>
-		<p class="text-muted"><?php esc_html_e( 'Comments are closed.', 'mrz-theme-exp' ); ?></p>
+		<p class="text-muted"><?php esc_html_e( 'Comments are closed.', 'mrz-theme' ); ?></p>
 	<?php endif; ?>
 
 	<?php comment_form(); ?>

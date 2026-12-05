@@ -1,4 +1,6 @@
-# MRZ Theme Experience
+> **En cours de réécriture (0.1.0, passage à Gutenberg).** Tout ce qui parle du constructeur ACF, des sections `mrz_*`, de `sections.json` ou de `update_field()` ne vaut plus. Plan : `_AI/projets/mrz-theme/PLAN.md`.
+
+# MRZ Theme
 
 Thème WordPress classique et léger de l'Agence Double A. Il remplace Salient + WPBakery sur les nouveaux projets.
 
@@ -39,7 +41,7 @@ Aucun Node n'est nécessaire sur le serveur : le CSS compilé (`dist/main.css`) 
 
 ## Démarrer un site
 
-1. Installer le thème parent `mrz-theme-exp` (zip de la dernière release) et un thème enfant copié du modèle privé [`mrz-theme-exp-child`](https://github.com/m0r3z/mrz-theme-exp-child). Activer **l'enfant**, jamais le parent seul.
+1. Installer le thème parent `mrz-theme` (zip de la dernière release) et un thème enfant copié du modèle privé [`mrz-theme-child`](https://github.com/m0r3z/mrz-theme-child). Activer **l'enfant**, jamais le parent seul.
 2. Activer ACF Pro. Les groupes de champs se chargent tout seuls depuis `acf-json/` (parent et enfant) : rien à importer. Le thème enfant doit contenir `acf-json/group_mrzchild_builder.json` (fourni dans le modèle).
 3. **Apparence > Menus** : affecter les emplacements.
 
@@ -348,7 +350,7 @@ npm run build
 - **Recompiler avant chaque commit** qui touche un template PHP ou `src/css/` : Tailwind ne garde que les classes trouvées dans les fichiers. `dist/main.css` est commité.
 - Une classe Tailwind s'écrit en entier dans le code (pas `'md:grid-cols-' . $n`), sinon Tailwind ne la voit pas.
 - Le JS (`assets/js/`) et `assets/css/woocommerce.css` ne passent par aucun build.
-- **Traductions** : chaînes source en anglais, traduction française dans `languages/fr_FR.po` et `fr_FR.mo`. Après un ajout ou une modification de chaîne : régénérer le `.pot` (`wp i18n make-pot . languages/mrz-theme-exp.pot --exclude=node_modules,lib,dist,src --skip-js`), compléter `fr_FR.po`, puis `wp i18n make-mo languages/fr_FR.po languages/`.
+- **Traductions** : chaînes source en anglais, traduction française dans `languages/fr_FR.po` et `fr_FR.mo`. Après un ajout ou une modification de chaîne : régénérer le `.pot` (`wp i18n make-pot . languages/mrz-theme.pot --exclude=node_modules,lib,dist,src --skip-js`), compléter `fr_FR.po`, puis `wp i18n make-mo languages/fr_FR.po languages/`.
 - **Champs ACF** : sur le site de développement, définir `define( 'MRZ_THEME_DEV', true );` dans `wp-config.php`. Les modifications des groupes du parent (`group_mrz_*`) s'enregistrent alors dans `acf-json/` du thème. Sans cette constante (sites clients), elles ne s'écrivent jamais dans le parent.
 - **Version** : `Version:` dans `style.css` et `MRZ_THEME_VERSION` dans `functions.php`, toujours identiques.
 ### Publier une mise à jour
@@ -385,7 +387,7 @@ Les sites se mettent à jour depuis les releases GitHub du dépôt, grâce à [P
 ### Organisation des fichiers
 
 ```
-mrz-theme-exp/
+mrz-theme/
 ├── functions.php        chargeur, aucune logique
 ├── inc/                 options, setup, assets, admin, customizer, template-tags,
 │                        builder (moteur), builder-sections (sections du parent),

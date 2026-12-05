@@ -2,7 +2,7 @@
 /**
  * Fonctions d'affichage utilisées par les templates.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -78,7 +78,7 @@ function mrz_theme_primary_nav( $extra_class = '' ) {
 		return;
 	}
 
-	echo '<nav class="mrz-nav mrz-desktop-only ' . esc_attr( $extra_class ) . '" aria-label="' . esc_attr__( 'Main menu', 'mrz-theme-exp' ) . '">';
+	echo '<nav class="mrz-nav mrz-desktop-only ' . esc_attr( $extra_class ) . '" aria-label="' . esc_attr__( 'Main menu', 'mrz-theme' ) . '">';
 	wp_nav_menu(
 		array(
 			'theme_location' => 'primary',
@@ -99,7 +99,7 @@ function mrz_theme_secondary_nav() {
 		return;
 	}
 
-	echo '<nav class="mrz-nav mrz-nav--secondary mrz-desktop-only" aria-label="' . esc_attr__( 'Secondary menu', 'mrz-theme-exp' ) . '">';
+	echo '<nav class="mrz-nav mrz-nav--secondary mrz-desktop-only" aria-label="' . esc_attr__( 'Secondary menu', 'mrz-theme' ) . '">';
 	wp_nav_menu(
 		array(
 			'theme_location' => 'secondary',
@@ -149,9 +149,9 @@ function mrz_theme_menu_button( $always = false ) {
 		<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
 		<?php if ( mrz_theme_option( 'menu_button_label' ) ) : ?>
 			<?php // Libellé visible : il sert aussi de nom au bouton (RGAA 11.9, l'état vient d'aria-expanded). ?>
-			<span class="mrz-burger__label"><?php echo esc_html_x( 'Menu', 'menu button', 'mrz-theme-exp' ); ?></span>
+			<span class="mrz-burger__label"><?php echo esc_html_x( 'Menu', 'menu button', 'mrz-theme' ); ?></span>
 		<?php else : ?>
-			<span class="screen-reader-text"><?php esc_html_e( 'Open menu', 'mrz-theme-exp' ); ?></span>
+			<span class="screen-reader-text"><?php esc_html_e( 'Open menu', 'mrz-theme' ); ?></span>
 		<?php endif; ?>
 	</button>
 	<?php
@@ -250,7 +250,7 @@ function mrz_theme_header_search() {
 	<details class="mrz-header-search">
 		<summary class="mrz-header-search__toggle">
 			<?php mrz_theme_icon( 'search' ); ?>
-			<span class="screen-reader-text"><?php esc_html_e( 'Search', 'mrz-theme-exp' ); ?></span>
+			<span class="screen-reader-text"><?php esc_html_e( 'Search', 'mrz-theme' ); ?></span>
 		</summary>
 		<div class="mrz-header-search__panel"><?php get_search_form(); ?></div>
 	</details>
@@ -267,7 +267,7 @@ function mrz_theme_account_link() {
 	?>
 	<a class="mrz-account" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">
 		<?php mrz_theme_icon( 'account' ); ?>
-		<span class="screen-reader-text"><?php esc_html_e( 'My account', 'mrz-theme-exp' ); ?></span>
+		<span class="screen-reader-text"><?php esc_html_e( 'My account', 'mrz-theme' ); ?></span>
 	</a>
 	<?php
 }
@@ -283,7 +283,7 @@ function mrz_theme_cart_link() {
 	<?php // Panneau du panier : le lien reste, pour les visiteurs sans JavaScript. ?>
 	<a class="mrz-cart" href="<?php echo esc_url( wc_get_cart_url() ); ?>"<?php echo function_exists( 'mrz_theme_cart_drawer_enabled' ) && mrz_theme_cart_drawer_enabled() ? ' aria-haspopup="dialog" aria-controls="mrz-minicart"' : ''; ?>>
 		<?php mrz_theme_icon( 'cart' ); ?>
-		<span class="screen-reader-text"><?php esc_html_e( 'Cart', 'mrz-theme-exp' ); ?></span>
+		<span class="screen-reader-text"><?php esc_html_e( 'Cart', 'mrz-theme' ); ?></span>
 		<?php echo mrz_theme_cart_count(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML échappé dans la fonction. ?>
 	</a>
 	<?php
@@ -329,13 +329,13 @@ function mrz_theme_listing_title() {
 	}
 	if ( is_search() ) {
 		/* translators: %s: search query. */
-		return sprintf( __( 'Search results for "%s"', 'mrz-theme-exp' ), get_search_query() );
+		return sprintf( __( 'Search results for "%s"', 'mrz-theme' ), get_search_query() );
 	}
 	if ( is_archive() ) {
 		return wp_strip_all_tags( get_the_archive_title() );
 	}
 
-	return __( 'Latest articles', 'mrz-theme-exp' );
+	return __( 'Latest articles', 'mrz-theme' );
 }
 
 /**

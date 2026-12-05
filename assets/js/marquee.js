@@ -1,5 +1,5 @@
 /**
- * MRZ Theme Experience : bandeau défilant (vanilla). Le défilement est en CSS ;
+ * MRZ Theme : bandeau défilant (vanilla). Le défilement est en CSS ;
  * ce script ne gère que le bouton pause (RGAA 13.8). Chargé seulement par mrz_marquee.
  */
 ( function () {

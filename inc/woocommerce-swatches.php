@@ -13,7 +13,7 @@
  * Thème changé : WooCommerce revient au menu déroulant, les couleurs restent sur les termes.
  * Le type natif « Couleur / image » de WooCommerce (wc-visual) est réservé aux thèmes en blocs.
  *
- * @package mrz-theme-exp
+ * @package mrz-theme
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -25,8 +25,8 @@ defined( 'ABSPATH' ) || exit;
  */
 function mrz_theme_swatch_types() {
 	return array(
-		'mrz_buttons' => __( 'Buttons', 'mrz-theme-exp' ),
-		'mrz_colors'  => __( 'Colors', 'mrz-theme-exp' ),
+		'mrz_buttons' => __( 'Buttons', 'mrz-theme' ),
+		'mrz_colors'  => __( 'Colors', 'mrz-theme' ),
 	);
 }
 
@@ -39,7 +39,7 @@ function mrz_theme_swatch_types() {
 function mrz_theme_attribute_types( $types ) {
 	// Le type natif s'appelle « Texte » en français : c'est le menu déroulant.
 	if ( isset( $types['select'] ) ) {
-		$types['select'] = __( 'Drop-down menu', 'mrz-theme-exp' );
+		$types['select'] = __( 'Drop-down menu', 'mrz-theme' );
 	}
 
 	return $types + mrz_theme_swatch_types();
@@ -129,14 +129,14 @@ add_action( 'admin_init', 'mrz_theme_term_color_hooks' );
 function mrz_theme_term_color_input( $value ) {
 	wp_nonce_field( 'mrz_term_color', 'mrz_term_color_nonce' );
 	printf( '<input type="text" name="mrz_color" id="mrz_color" class="mrz-term-color" value="%s">', esc_attr( $value ) );
-	echo '<p class="description">' . esc_html__( 'Shown as a round swatch on the product page. Empty: the name is shown instead.', 'mrz-theme-exp' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Shown as a round swatch on the product page. Empty: the name is shown instead.', 'mrz-theme' ) . '</p>';
 }
 
 /**
  * Écran « Ajouter un terme ».
  */
 function mrz_theme_term_color_add_field() {
-	echo '<div class="form-field"><label for="mrz_color">' . esc_html__( 'Color', 'mrz-theme-exp' ) . '</label>';
+	echo '<div class="form-field"><label for="mrz_color">' . esc_html__( 'Color', 'mrz-theme' ) . '</label>';
 	mrz_theme_term_color_input( '' );
 	echo '</div>';
 }
@@ -147,7 +147,7 @@ function mrz_theme_term_color_add_field() {
  * @param WP_Term $term Terme.
  */
 function mrz_theme_term_color_edit_field( $term ) {
-	echo '<tr class="form-field"><th scope="row"><label for="mrz_color">' . esc_html__( 'Color', 'mrz-theme-exp' ) . '</label></th><td>';
+	echo '<tr class="form-field"><th scope="row"><label for="mrz_color">' . esc_html__( 'Color', 'mrz-theme' ) . '</label></th><td>';
 	mrz_theme_term_color_input( mrz_theme_term_color( $term->term_id ) );
 	echo '</td></tr>';
 }
@@ -179,7 +179,7 @@ function mrz_theme_term_color_save( $term_id ) {
 function mrz_theme_term_color_column( $columns ) {
 	$first = array_slice( $columns, 0, 2, true );
 
-	return $first + array( 'mrz_color' => __( 'Color', 'mrz-theme-exp' ) ) + $columns;
+	return $first + array( 'mrz_color' => __( 'Color', 'mrz-theme' ) ) + $columns;
 }
 
 /**

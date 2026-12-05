@@ -1,5 +1,5 @@
 /**
- * MRZ Theme Experience : animations au défilement (vanilla).
+ * MRZ Theme : animations au défilement (vanilla).
  * Ajoute .is-inview à chaque élément à animer quand il entre à l'écran : la transition
  * CSS se joue alors en entier, sans dépendre de la vitesse de défilement.
  * Par défaut, l'animation se joue à l'envers quand on remonte et que l'élément repasse
