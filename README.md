@@ -299,7 +299,7 @@ npm run build
 - **Recompiler avant chaque commit** qui touche un template PHP ou `src/css/` : Tailwind ne garde que les classes trouvées dans les fichiers. `dist/main.css` est commité.
 - Une classe Tailwind s'écrit en entier dans le code (pas `'md:grid-cols-' . $n`), sinon Tailwind ne la voit pas.
 - Le JS (`assets/js/`, l'éditeur et les blocs compris) et `assets/css/woocommerce.css` ne passent par aucun build.
-- **Valider un balisage de blocs** : `npm run validate -- fichier.html` (`tools/validate-blocks.cjs`, paquets officiels de l'éditeur ; outil de développement, exclu des releases).
+- **Valider un balisage de blocs** : `npm run validate -- fichier.html` (`tools/validate-blocks.cjs`, avec les scripts de l'éditeur du WordPress du site : blocs invalides et blocs à l'ancien format ; outil de développement, exclu des releases).
 - **Compositions** : WordPress garde leur liste en cache jusqu'au changement de version du thème. Après l'ajout d'une composition sur MRZ-Dev : `wp eval 'wp_get_theme( get_template() )->delete_pattern_cache();'`.
 - **Traductions** : chaînes source en anglais, traduction française dans `languages/fr_FR.po` et `fr_FR.mo`. Après un ajout ou une modification de chaîne : régénérer le `.pot` (`wp i18n make-pot . languages/mrz-theme.pot --exclude=node_modules,lib,dist,src,tools`), compléter `fr_FR.po`, puis `wp i18n make-mo languages/fr_FR.po languages/` et `wp i18n make-json languages/fr_FR.po --no-purge` (traductions des scripts de l'éditeur et des blocs).
 - **Version** : `Version:` dans `style.css` et `MRZ_THEME_VERSION` dans `functions.php`, toujours identiques.

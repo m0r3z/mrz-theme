@@ -110,4 +110,6 @@ Le balisage enregistré doit être exactement celui que produit l'éditeur. Exem
 - Formulaire, liste MRZ Display Post, carte MRZ Maps : bloc Code court (`<!-- wp:shortcode -->[gravityform id="1" title="false" description="false"]<!-- /wp:shortcode -->`).
 
 ## Valider avant d'enregistrer
-`npm run validate -- page.html` (dans le dépôt du parent, après `npm install`) valide le balisage avec les paquets officiels de l'éditeur (`tools/validate-blocks.cjs`) : il signale chaque bloc invalide, avec le HTML attendu et le HTML trouvé. Les blocs et réglages du thème y sont déclarés. Ensuite, vérifier le rendu de la page.
+`npm run validate -- page.html` (dans le dépôt du parent, après `npm install`) charge **les scripts de l'éditeur fournis par le WordPress du site** (`wp-includes/js/dist`, même version que l'éditeur) et signale chaque bloc invalide, avec le HTML attendu et le HTML trouvé, ainsi que chaque bloc enregistré dans un **ancien format** (accepté, mais réécrit par l'éditeur à l'ouverture). Les blocs et réglages du thème y sont déclarés. WordPress est cherché quatre dossiers au-dessus de `tools/`, sinon dans `WP_PATH`. Ensuite, vérifier le rendu de la page.
+
+Le balisage attendu change avec les versions de WordPress (en 7.1, l'image ou la vidéo d'une Couverture passe avant son voile, et la vidéo porte `data-object-fit="cover"`) : toujours valider contre le WordPress du site, jamais de mémoire.

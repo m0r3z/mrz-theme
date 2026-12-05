@@ -15,5 +15,5 @@ Premier état de MRZ Theme, issu de MRZ Theme Experience 0.20.1 (historique Git 
 - Sections globales en blocs ; titres d'un mega menu ou du bandeau du haut rendus en paragraphe ; leurs images ne prennent jamais la priorité de chargement.
 - Allègement : préréglages par défaut de WordPress retirés des styles globaux (15 Ko → 8 Ko), CSS des icônes sociales remplacé (12 Ko → quelques lignes), CSS, fonctions et variables des anciennes sections retirés.
 - Header mobile : plus de débordement horizontal (logo qui rétrécit, écarts resserrés, libellé « Menu » masqué sous 480 px mais lu par les lecteurs d'écran).
-- Outil `npm run validate` : validation du balisage de blocs avec les paquets officiels de l'éditeur.
+- Outil `npm run validate` : validation du balisage de blocs avec les scripts de l'éditeur du WordPress du site (blocs invalides et blocs à l'ancien format).
 - Documentation pour l'IA réécrite (`AGENTS.md`, `docs/ia/blocs.md`), traductions françaises de l'éditeur et des blocs.
