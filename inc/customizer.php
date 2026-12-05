@@ -742,6 +742,8 @@ function mrz_theme_customizer_css() {
 	$css .= '@media (max-width:' . $breakpoint . 'px){';
 	$css .= '.mrz-desktop-only{display:none}';
 	$css .= '.mrz-header .mrz-logo img{height:var(--mrz-logo-height-mobile)}';
+	// Le logo peut rétrécir (proportions gardées) et les écarts se resserrent : jamais de débordement horizontal.
+	$css .= '.mrz-header .mrz-logo{flex-shrink:1;min-width:0}.mrz-header__bar{gap:var(--mrz-space-md)}';
 	// Logo centré : sur mobile, le menu est dans le burger, le logo repasse à gauche (pas la place de le centrer).
 	$css .= '.mrz-header--split .mrz-header__bar{grid-template-columns:auto 1fr}.mrz-header--split .mrz-header__start{display:none}';
 	$css .= '.mrz-mobile-static:not(.mrz-header-transparent) .mrz-header{position:relative}';
