@@ -79,7 +79,7 @@ function mrz_theme_section_background_image( $image_id ) {
 
 /**
  * Animations au défilement : charge assets/js/motion.js et pose la classe mrz-motion-js
- * sur <html> avant le premier élément animé. Le CSS ne cache les éléments à animer
+ * sur <html>, dans <head> (inc/blocks.php, inc/setup.php). Le CSS ne cache les éléments à animer
  * qu'avec cette classe : sans JavaScript, tout s'affiche normalement. Si motion.js ne
  * démarre pas dans les 4 s, la classe est retirée.
  */

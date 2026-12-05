@@ -25,7 +25,7 @@ foreach ( $block->inner_blocks as $mrz_inner ) {
 		);
 	} elseif ( 'core/paragraph' === $mrz_inner->name && '' !== trim( wp_strip_all_tags( $mrz_html ) ) ) {
 		$mrz_items[] = array(
-			'text' => trim( wp_strip_all_tags( $mrz_html ) ),
+			'text' => trim( html_entity_decode( wp_strip_all_tags( $mrz_html ), ENT_QUOTES, 'UTF-8' ) ),
 			'link' => $mrz_link,
 		);
 	}

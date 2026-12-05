@@ -160,8 +160,9 @@ function mrz_theme_add_block_classes( $html, $classes ) {
 }
 
 /**
- * Animation au défilement et parallaxe : classes du thème (src/css/blocks.css) et motion.js.
- * La première section de la page n'est jamais animée (image principale, LCP) : règle CSS.
+ * Animation au défilement et parallaxe : classes du thème (src/css/blocks.css). motion.js est
+ * chargé dans <head> par mrz_theme_block_motion() ; sans lui, rien n'est caché ni animé.
+ * La première section de la page n'est jamais animée (image principale, LCP).
  *
  * @param string $html  Rendu du bloc.
  * @param array  $block Bloc analysé.
@@ -174,7 +175,6 @@ function mrz_theme_render_motion( $html, $block ) {
 
 	if ( in_array( $motion, array( 'fade-up', 'fade', 'zoom', 'cascade' ), true ) && empty( $GLOBALS['mrz_theme_in_menu'] ) ) {
 		$classes[] = 'mrz-motion--' . $motion;
-		mrz_theme_motion_init();
 	}
 	if ( in_array( $parallax, array( 'light', 'medium' ), true ) ) {
 		$classes[] = 'mrz-parallax--' . $parallax;
@@ -236,10 +236,8 @@ function mrz_theme_render_cover_video( $html, $block ) {
 
 	$html = (string) preg_replace( '#<video\b[^>]*class="wp-block-cover__video-background[^>]*>(\s*</video>)?#', $image . $video, $html, 1 );
 
-	// Le bouton est un enfant direct de la Couverture (video.js le cherche là).
-	$end = strrpos( $html, '</div>' );
-
-	return false === $end ? $html : substr_replace( $html, $button . '</div>', $end, 6 );
+	// Le bouton est un enfant direct de la Couverture (video.js le cherche là), quelle que soit sa balise.
+	return (string) preg_replace( '#(</[a-z]+>)\s*$#', $button . '$1', $html, 1 );
 }
 add_filter( 'render_block_core/cover', 'mrz_theme_render_cover_video', 10, 2 );
 
@@ -366,7 +364,7 @@ function mrz_theme_anchor_items( $post_id ) {
 			$named[ $match[1] ] = $name;
 		}
 		if ( preg_match( '#<h[1-6]\b[^>]*>(.*?)</h[1-6]>#is', serialize_block( $block ), $heading ) && '' !== trim( wp_strip_all_tags( $heading[1] ) ) ) {
-			$all[ $match[1] ] = trim( wp_strip_all_tags( $heading[1] ) );
+			$all[ $match[1] ] = trim( html_entity_decode( wp_strip_all_tags( $heading[1] ), ENT_QUOTES, 'UTF-8' ) );
 		}
 	}
 
@@ -392,3 +390,39 @@ function mrz_theme_menu_image_loading( $attributes ) {
 	return $attributes;
 }
 add_filter( 'wp_get_loading_optimization_attributes', 'mrz_theme_menu_image_loading' );
+
+/**
+ * Animations au défilement : motion.js et la classe mrz-motion-js sont posés dans <head>, avant
+ * le contenu, si la page affichée ou une section globale publiée contient un bloc animé.
+ * Jamais pendant le rendu du contenu (extraits, flux).
+ */
+function mrz_theme_block_motion() {
+	$ids = array();
+	if ( is_singular() ) {
+		$ids[] = get_queried_object_id();
+	} elseif ( is_home() ) {
+		$ids[] = (int) get_option( 'page_for_posts' );
+	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
+		$ids[] = (int) wc_get_page_id( 'shop' );
+	} elseif ( is_404() ) {
+		$ids[] = (int) mrz_theme_translated_id( mrz_theme_option( 'page_404' ) );
+	}
+
+	$sections = get_posts(
+		array(
+			'post_type'      => 'mrz_section',
+			'post_status'    => 'publish',
+			'posts_per_page' => 50,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		)
+	);
+
+	foreach ( array_filter( array_merge( $ids, $sections ) ) as $post_id ) {
+		if ( str_contains( (string) get_post_field( 'post_content', $post_id ), '"mrzMotion":"' ) ) {
+			mrz_theme_motion_init();
+			return;
+		}
+	}
+}
+add_action( 'wp_head', 'mrz_theme_block_motion', 1 );
