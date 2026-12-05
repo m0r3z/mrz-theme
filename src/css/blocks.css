@@ -318,20 +318,21 @@
 /*
  * Accordéon : blocs Détails (natif, sans JavaScript), séparés par un trait. Un Groupe en
  * style « Accordéon » n'en laisse qu'un ouvert à la fois (attribut name, inc/blocks.php).
+ * Mêmes règles pour les accordéons écrits en PHP (.mrz-accordion__item : fiche produit).
  */
-.wp-block-details {
+:is(.wp-block-details, .mrz-accordion__item) {
 	border-bottom: var(--mrz-accordion-border);
 }
 
-:where(.wp-block-details) + .wp-block-details {
+:where(.wp-block-details, .mrz-accordion__item) + :is(.wp-block-details, .mrz-accordion__item) {
 	margin-block-start: var(--mrz-accordion-gap);
 }
 
-.wp-block-details:not(.wp-block-details + .wp-block-details) {
+:is(.wp-block-details, .mrz-accordion__item):not(:is(.wp-block-details, .mrz-accordion__item) + :is(.wp-block-details, .mrz-accordion__item)) {
 	border-top: var(--mrz-accordion-border);
 }
 
-.wp-block-details > summary {
+:is(.wp-block-details, .mrz-accordion__item) > summary {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -346,11 +347,11 @@
 	list-style: none;
 }
 
-.wp-block-details > summary::-webkit-details-marker {
+:is(.wp-block-details, .mrz-accordion__item) > summary::-webkit-details-marker {
 	display: none;
 }
 
-.wp-block-details > summary::after {
+:is(.wp-block-details, .mrz-accordion__item) > summary::after {
 	content: "";
 	flex-shrink: 0;
 	width: var(--mrz-accordion-icon-size);
@@ -360,26 +361,26 @@
 	transition: transform 0.2s var(--mrz-ease);
 }
 
-.wp-block-details[open] > summary::after {
+:is(.wp-block-details, .mrz-accordion__item)[open] > summary::after {
 	transform: rotate(45deg);
 }
 
 /* Réponse : écart sous la question et sous le dernier bloc (passe devant le :last-child de WordPress, marge à 0). */
-.wp-block-details > :not(summary) {
+:is(.wp-block-details, .mrz-accordion__item) > :not(summary) {
 	margin-block: 0 var(--mrz-space-md);
 }
 
-.wp-block-details > :not(summary):last-child {
+:is(.wp-block-details, .mrz-accordion__item) > :not(summary):last-child {
 	margin-block-end: var(--mrz-space-lg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
 	@supports selector(::details-content) {
-		.wp-block-details {
+		:is(.wp-block-details, .mrz-accordion__item) {
 			interpolate-size: allow-keywords;
 		}
 
-		.wp-block-details::details-content {
+		:is(.wp-block-details, .mrz-accordion__item)::details-content {
 			block-size: 0;
 			overflow: hidden;
 			transition:
@@ -387,14 +388,14 @@
 				content-visibility var(--mrz-accordion-duration) allow-discrete;
 		}
 
-		.wp-block-details[open]::details-content {
+		:is(.wp-block-details, .mrz-accordion__item)[open]::details-content {
 			block-size: auto;
 		}
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.wp-block-details > summary::after {
+	:is(.wp-block-details, .mrz-accordion__item) > summary::after {
 		transition: none;
 	}
 }
