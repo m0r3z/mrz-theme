@@ -1,6 +1,7 @@
 <?php
 /**
- * Contenu en blocs : affichage d'un contenu hors de la boucle, rang des sections et images de section.
+ * Contenu en blocs : affichage d'un contenu hors de la boucle, premier bloc, image de fond
+ * de la bannière d'article et animations au défilement.
  *
  * @package mrz-theme
  */
@@ -59,20 +60,6 @@ function mrz_theme_section_image_loading() {
 }
 
 /**
- * Format réel d'une image en variable CSS (--mrz-img-ratio) : la place de l'image
- * est réservée avant son chargement (pas de décalage, CLS).
- *
- * @param int    $image_id ID de l'image.
- * @param string $size     Taille affichée.
- * @return string Déclaration CSS ('' si dimensions inconnues).
- */
-function mrz_theme_image_ratio_style( $image_id, $size ) {
-	$source = wp_get_attachment_image_src( $image_id, $size );
-
-	return $source && $source[1] && $source[2] ? '--mrz-img-ratio:' . (int) $source[1] . ' / ' . (int) $source[2] . ';' : '';
-}
-
-/**
  * Image de fond d'une section : une vraie <img> décorative, recadrée sur toute la section.
  *
  * @param int $image_id ID de l'image.
@@ -87,34 +74,6 @@ function mrz_theme_section_background_image( $image_id ) {
 			'alt'   => '',
 			'sizes' => '100vw',
 		) + mrz_theme_section_image_loading()
-	);
-}
-
-/**
- * Balise d'un titre : celle demandée, ou un paragraphe dans un mega menu ou le bandeau
- * du haut (ils passent avant le h1 de la page, RGAA 9.1).
- *
- * @param string $tag Balise voulue (h1 à h6).
- * @return string
- */
-function mrz_theme_heading_tag( $tag ) {
-	return empty( $GLOBALS['mrz_theme_in_menu'] ) ? $tag : 'p';
-}
-
-/**
- * Texte d'un titre : seuls <em> (mot en couleur), <strong> et <br> passent.
- *
- * @param string $title Titre saisi.
- * @return string HTML sûr.
- */
-function mrz_theme_title_html( $title ) {
-	return wp_kses(
-		(string) $title,
-		array(
-			'em'     => array(),
-			'strong' => array(),
-			'br'     => array(),
-		)
 	);
 }
 

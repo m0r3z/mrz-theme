@@ -52,7 +52,7 @@ add_action( 'wp', 'mrz_theme_related_products_display' );
 add_filter( 'woocommerce_output_related_products_args', 'mrz_theme_related_products_args' );
 
 /**
- * Page Boutique avec des sections dans le constructeur (première page de la liste seulement).
+ * Page Boutique avec un contenu en blocs (première page de la liste seulement).
  *
  * @return bool
  */

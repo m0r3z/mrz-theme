@@ -7,8 +7,7 @@
  * contenu porte son propre h1), un article l'affiche toujours. Le footer non
  * plus : c'est une section globale, ses conditions décident où il s'affiche.
  *
- * Meta box WordPress classique, sans ACF : les réglages tiennent même si ACF
- * est désactivé.
+ * Meta box WordPress classique, sans extension.
  *
  * @package mrz-theme
  */

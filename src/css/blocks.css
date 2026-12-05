@@ -684,3 +684,22 @@
 	height: auto;
 	object-fit: initial;
 }
+
+/*
+ * Surlignage du mot en couleur (Customizer) : statique sans JavaScript. Avec motion.js, il se
+ * trace quand le titre entre à l'écran (.is-inview), et se rejoue ou non comme les animations.
+ */
+.mrz-highlight-animated :is(h1, h2, h3, h4, h5, h6, [data-mrz-heading]) em {
+	background: linear-gradient(var(--mrz-highlight-mark), var(--mrz-highlight-mark)) no-repeat 0 88% / 100% var(--mrz-highlight-height);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.mrz-motion-js .mrz-highlight-animated :is(h1, h2, h3, h4, h5, h6, [data-mrz-heading]) em {
+		background-size: 0% var(--mrz-highlight-height);
+		transition: background-size var(--mrz-highlight-duration) var(--mrz-motion-easing) var(--mrz-highlight-delay);
+	}
+
+	.mrz-motion-js .mrz-highlight-animated :is(h1, h2, h3, h4, h5, h6, [data-mrz-heading]) em.is-inview {
+		background-size: 100% var(--mrz-highlight-height);
+	}
+}

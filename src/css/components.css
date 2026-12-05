@@ -410,10 +410,6 @@
 	 * styles et prend toute la largeur de sa colonne. Ses espacements viennent de ses réglages.
 	 */
 	.mrz-megamenu__section {
-		/* Une colonne est étroite : une carte par ligne. */
-		--mrz-cards-per-view: 1;
-		--mrz-cards-per-view-md: 1;
-		--mrz-cards-per-view-lg: 1;
 		font-family: var(--font-body);
 		font-size: var(--mrz-text-sm);
 		font-weight: 400;
@@ -883,7 +879,7 @@
 		width: 100%;
 	}
 
-	/* Sections du constructeur */
+	/* Section à image de fond (bannière d'article) : rang, espacement, hauteur */
 	.mrz-section {
 		position: relative;
 	}
@@ -899,16 +895,6 @@
 	.mrz-space--large {
 		padding-block: var(--spacing-section-lg);
 	}
-
-	/* Espace du haut ou du bas réglé à part (après l'espacement général, qu'il remplace). */
-	.mrz-space-top--none { padding-top: 0; }
-	.mrz-space-top--compact { padding-top: var(--spacing-section-sm); }
-	.mrz-space-top--normal { padding-top: var(--spacing-section); }
-	.mrz-space-top--large { padding-top: var(--spacing-section-lg); }
-	.mrz-space-bottom--none { padding-bottom: 0; }
-	.mrz-space-bottom--compact { padding-bottom: var(--spacing-section-sm); }
-	.mrz-space-bottom--normal { padding-bottom: var(--spacing-section); }
-	.mrz-space-bottom--large { padding-bottom: var(--spacing-section-lg); }
 
 	/* Hauteur : grande ou plein écran, contenu centré verticalement. */
 	.mrz-height--large,
@@ -929,11 +915,6 @@
 	/* Sous un header transparent, la première section passe sous le header : tout l'écran. */
 	.mrz-header-transparent .mrz-main > .mrz-height--screen:first-child {
 		min-height: 100svh;
-	}
-
-	/* Dégradé : de la couleur de fond de la section vers --mrz-gradient-to (écrit par le réglage). */
-	.mrz-gradient {
-		background-image: linear-gradient(var(--mrz-gradient-direction, to bottom), var(--color-background), var(--mrz-gradient-to, var(--color-dark)));
 	}
 
 	/*
@@ -995,71 +976,6 @@
 		--mrz-button-color: var(--color-primary);
 	}
 
-	/*
-	 * Réglages de section « Couleur des boutons » et « Couleur du surlignage » : une couleur de
-	 * la palette pour les boutons pleins et pour le mot en couleur des titres (et son surlignage).
-	 * Après les fonds : le choix l'emporte sur l'inversion des boutons d'un fond principal.
-	 */
-	.mrz-buttons--light {
-		--mrz-button-bg: var(--color-light);
-		--mrz-button-color: var(--color-light-contrast);
-	}
-
-	.mrz-buttons--dark {
-		--mrz-button-bg: var(--color-dark);
-		--mrz-button-color: var(--color-dark-contrast);
-	}
-
-	.mrz-buttons--primary {
-		--mrz-button-bg: var(--color-primary);
-		--mrz-button-color: var(--color-primary-contrast);
-	}
-
-	.mrz-buttons--secondary {
-		--mrz-button-bg: var(--color-secondary);
-		--mrz-button-color: var(--color-secondary-contrast);
-	}
-
-	.mrz-buttons--tertiary {
-		--mrz-button-bg: var(--color-tertiary);
-		--mrz-button-color: var(--color-tertiary-contrast);
-	}
-
-	.mrz-buttons--quaternary {
-		--mrz-button-bg: var(--color-quaternary);
-		--mrz-button-color: var(--color-quaternary-contrast);
-	}
-
-	.mrz-highlight--light {
-		--mrz-title-highlight-color: var(--mrz-highlight-word-color, var(--color-light));
-		--mrz-highlight-mark: color-mix(in srgb, var(--color-light) var(--mrz-highlight-mark-amount), transparent);
-	}
-
-	.mrz-highlight--dark {
-		--mrz-title-highlight-color: var(--mrz-highlight-word-color, var(--color-dark));
-		--mrz-highlight-mark: color-mix(in srgb, var(--color-dark) var(--mrz-highlight-mark-amount), transparent);
-	}
-
-	.mrz-highlight--primary {
-		--mrz-title-highlight-color: var(--mrz-highlight-word-color, var(--color-primary));
-		--mrz-highlight-mark: color-mix(in srgb, var(--color-primary) var(--mrz-highlight-mark-amount), transparent);
-	}
-
-	.mrz-highlight--secondary {
-		--mrz-title-highlight-color: var(--mrz-highlight-word-color, var(--color-secondary));
-		--mrz-highlight-mark: color-mix(in srgb, var(--color-secondary) var(--mrz-highlight-mark-amount), transparent);
-	}
-
-	.mrz-highlight--tertiary {
-		--mrz-title-highlight-color: var(--mrz-highlight-word-color, var(--color-tertiary));
-		--mrz-highlight-mark: color-mix(in srgb, var(--color-tertiary) var(--mrz-highlight-mark-amount), transparent);
-	}
-
-	.mrz-highlight--quaternary {
-		--mrz-title-highlight-color: var(--mrz-highlight-word-color, var(--color-quaternary));
-		--mrz-highlight-mark: color-mix(in srgb, var(--color-quaternary) var(--mrz-highlight-mark-amount), transparent);
-	}
-
 	/* Voile sombre sur les images de fond : le texte prend Clair. */
 	.mrz-has-image {
 		--mrz-title-color: currentColor;
@@ -1078,109 +994,17 @@
 		background: var(--mrz-image-overlay);
 	}
 
-	.mrz-overlay--light::before {
-		background: var(--mrz-image-overlay-light);
-	}
-
 	.mrz-has-image > * {
 		position: relative;
 	}
 
-	/*
-	 * Animations au défilement (réglage « Animation » des sections, inc/builder.php) :
-	 * assets/js/motion.js ajoute .is-inview quand l'élément entre à l'écran, et
-	 * l'animation se joue alors en entier (--mrz-motion-duration). En remontant, elle se
-	 * rejoue ou non selon le Customizer. Sans JavaScript (pas de .mrz-motion-js sur <html>)
-	 * ou si le visiteur limite les animations : tout s'affiche normalement.
-	 * La parallaxe reste liée au défilement (animation-timeline). Le surlignage du mot en
-	 * couleur suit les mêmes règles que ces animations (voir plus bas).
-	 */
-	/* Cascade : réponses d'accordéon exclues par :where(), sans poids, pour que la règle .is-inview plus bas l'emporte toujours. */
-	@media (prefers-reduced-motion: no-preference) {
-		.mrz-motion-js :is(.mrz-motion--fade-up, .mrz-motion--fade, .mrz-motion--zoom) > .mrz-container,
-		.mrz-motion-js .mrz-motion--cascade :is(.mrz-cards__item, .mrz-gallery__item, .mrz-split__grid > *, .mrz-prose:not(:where(.mrz-accordion__answer)) > *) {
-			opacity: 0;
-			transform: translateY(var(--mrz-motion-distance));
-			transition:
-				opacity var(--mrz-motion-duration) var(--mrz-motion-easing),
-				transform var(--mrz-motion-duration) var(--mrz-motion-easing);
-		}
-
-		.mrz-motion-js .mrz-motion--fade > .mrz-container {
-			transform: none;
-		}
-
-		.mrz-motion-js .mrz-motion--zoom > .mrz-container {
-			transform: scale(var(--mrz-motion-scale));
-		}
-
-		.mrz-motion-js :is(.mrz-motion--fade-up, .mrz-motion--fade, .mrz-motion--zoom) > .mrz-container.is-inview,
-		.mrz-motion-js .mrz-motion--cascade .is-inview {
-			opacity: 1;
-			transform: none;
-		}
-
-		/* Cascade : sur une même ligne, chaque élément démarre un peu après le précédent. */
-		.mrz-motion-js .mrz-motion--cascade :is(.mrz-cards__item, .mrz-gallery__item, .mrz-split__grid > *):nth-child(3n + 2) {
-			transition-delay: var(--mrz-motion-stagger);
-		}
-
-		.mrz-motion-js .mrz-motion--cascade :is(.mrz-cards__item, .mrz-gallery__item, .mrz-split__grid > *):nth-child(3n + 3) {
-			transition-delay: calc(2 * var(--mrz-motion-stagger));
-		}
-	}
+	/* Parallaxe des Couvertures (règles dans src/css/blocks.css). */
 	@keyframes mrz-parallax {
 		from {
 			transform: translateY(calc(-1 * var(--mrz-parallax)));
 		}
 		to {
 			transform: translateY(var(--mrz-parallax));
-		}
-	}
-
-	/*
-	 * Surlignage du mot en couleur (Customizer) : statique sans JavaScript. Avec motion.js,
-	 * il se trace en entier quand le titre entre à l'écran (.is-inview), et se rejoue ou
-	 * non comme les animations au défilement (réglage « une seule fois »).
-	 */
-	.mrz-highlight-animated :is(h1, h2, h3, h4, h5, h6, .mrz-section__title) em {
-		background: linear-gradient(var(--mrz-highlight-mark), var(--mrz-highlight-mark)) no-repeat 0 88% / 100% var(--mrz-highlight-height);
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.mrz-motion-js .mrz-highlight-animated :is(h1, h2, h3, h4, h5, h6, .mrz-section__title) em {
-			background-size: 0% var(--mrz-highlight-height);
-			transition: background-size var(--mrz-highlight-duration) var(--mrz-motion-easing) var(--mrz-highlight-delay);
-		}
-
-		.mrz-motion-js .mrz-highlight-animated :is(h1, h2, h3, h4, h5, h6, .mrz-section__title) em.is-inview {
-			background-size: 100% var(--mrz-highlight-height);
-		}
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		@supports (animation-timeline: view()) {
-			/* Parallaxe : l'image dépasse de la section et glisse moins vite que la page. */
-			.mrz-parallax--light {
-				--mrz-parallax: var(--mrz-parallax-light);
-			}
-
-			.mrz-parallax--medium {
-				--mrz-parallax: var(--mrz-parallax-medium);
-			}
-
-			.mrz-parallax--light,
-			.mrz-parallax--medium {
-				overflow: clip;
-			}
-
-			.mrz-parallax--light > .mrz-section__bg,
-			.mrz-parallax--medium > .mrz-section__bg {
-				inset: calc(-1 * var(--mrz-parallax)) 0;
-				height: calc(100% + 2 * var(--mrz-parallax));
-				animation: mrz-parallax linear both;
-				animation-timeline: view();
-			}
 		}
 	}
 
@@ -1256,22 +1080,6 @@
 		.mrz-section__video {
 			transition: none;
 		}
-	}
-
-	.mrz-section__heading {
-		max-width: 48rem;
-		margin: 0 auto var(--mrz-space-2xl);
-		text-align: center;
-	}
-
-	.mrz-section__title {
-		font-size: var(--mrz-h2);
-	}
-
-	.mrz-section__intro {
-		margin-top: var(--mrz-space-md);
-		font-size: 1.125rem;
-		opacity: 0.85;
 	}
 
 	/*
@@ -1404,253 +1212,6 @@
 		.mrz-carousel__track {
 			scroll-behavior: auto;
 		}
-	}
-
-	/* Section Cartes (mrz_cards) : grille ou carrousel, même nombre de cartes par ligne. */
-	.mrz-section--mrz-cards {
-		--mrz-carousel-per-view: var(--mrz-cards-per-view);
-	}
-
-	@media (min-width: 640px) {
-		.mrz-section--mrz-cards {
-			--mrz-carousel-per-view: var(--mrz-cards-per-view-md);
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.mrz-section--mrz-cards {
-			--mrz-carousel-per-view: var(--mrz-cards-per-view-lg);
-		}
-	}
-
-	.mrz-cards__grid {
-		display: grid;
-		grid-template-columns: repeat(var(--mrz-carousel-per-view), minmax(0, 1fr));
-		gap: var(--mrz-carousel-gap);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.mrz-cards__item {
-		display: flex;
-	}
-
-	/* Le fond vient des classes .mrz-bg-- : texte, liens, focus et bouton suivent. */
-	.mrz-cards__card {
-		display: flex;
-		flex-direction: column;
-		gap: var(--mrz-card-gap);
-		width: 100%;
-		padding: var(--mrz-card-padding);
-		border-radius: var(--mrz-card-radius);
-		box-shadow: var(--mrz-card-shadow);
-	}
-
-	.mrz-cards__card.mrz-bg--none {
-		border: var(--mrz-card-border);
-	}
-
-	.mrz-cards__icon {
-		display: block;
-		width: var(--mrz-card-icon-size);
-		height: var(--mrz-card-icon-size);
-		background: currentColor;
-		mask: var(--mrz-card-icon) left center / contain no-repeat;
-	}
-
-	.mrz-cards__media img {
-		display: block;
-		width: auto;
-		max-width: 100%;
-		height: auto;
-		/* Format réel de l'image (--mrz-img-ratio, posé par le template) sauf format imposé : place réservée, pas de CLS. */
-		aspect-ratio: var(--mrz-card-media-ratio, var(--mrz-img-ratio, auto));
-		object-fit: cover;
-	}
-
-	/* Style de titre posé ici aussi : dans un mega menu, le titre est un paragraphe. */
-	.mrz-cards__title {
-		margin: 0;
-		color: var(--mrz-title-color, inherit);
-		font-family: var(--font-title);
-		font-size: var(--mrz-card-title-size);
-		font-weight: var(--mrz-title-weight);
-		line-height: var(--mrz-title-line-height);
-	}
-
-	/* Cartes par ligne propres à la section (grand écran ; deux en tablette). */
-	.mrz-cards--per-row-2 { --mrz-cards-per-view-lg: 2; }
-	.mrz-cards--per-row-3 { --mrz-cards-per-view-lg: 3; }
-	.mrz-cards--per-row-4 { --mrz-cards-per-view-lg: 4; }
-
-	/* Chiffres clés : le titre de la carte est le chiffre, en grand. */
-	.mrz-cards--figures .mrz-cards__title {
-		font-size: var(--mrz-card-figure-size);
-		line-height: 1;
-	}
-
-	/* Section Texte et média (mrz_split) : empilée sur mobile, texte en premier. */
-	.mrz-split__grid {
-		display: grid;
-		gap: var(--mrz-split-gap);
-		align-items: center;
-	}
-
-	.mrz-split--top .mrz-split__grid {
-		align-items: start;
-	}
-
-	.mrz-split__image {
-		display: block;
-		width: 100%;
-		height: auto;
-		aspect-ratio: var(--mrz-split-image-ratio, var(--mrz-img-ratio, auto));
-		object-fit: cover;
-		border-radius: var(--mrz-split-radius);
-	}
-
-	.mrz-split__box {
-		padding: var(--mrz-split-box-padding);
-		border-radius: var(--mrz-split-radius);
-	}
-
-	@media (min-width: 768px) {
-		.mrz-split__grid {
-			grid-template-columns: 1fr 1fr;
-		}
-
-		.mrz-split--text-wide .mrz-split__grid {
-			grid-template-columns: 2fr 1fr;
-		}
-
-		.mrz-split--media-wide .mrz-split__grid {
-			grid-template-columns: 1fr 2fr;
-		}
-
-		/* Média à gauche : on inverse les colonnes, pas l'ordre du HTML (lecture et tabulation inchangées). */
-		.mrz-split--media-left .mrz-split__media {
-			grid-row: 1;
-			grid-column: 1;
-		}
-
-		.mrz-split--media-left .mrz-split__text {
-			grid-column: 2;
-		}
-
-		.mrz-split--media-left.mrz-split--text-wide .mrz-split__grid {
-			grid-template-columns: 1fr 2fr;
-		}
-
-		.mrz-split--media-left.mrz-split--media-wide .mrz-split__grid {
-			grid-template-columns: 2fr 1fr;
-		}
-
-		/* Colonne collante : elle reste sous le header pendant que l'autre défile. */
-		.mrz-split--sticky-media .mrz-split__grid,
-		.mrz-split--sticky-text .mrz-split__grid {
-			align-items: start;
-		}
-
-		.mrz-split--sticky-media .mrz-split__media,
-		.mrz-split--sticky-text .mrz-split__text {
-			position: sticky;
-			/* Sous la barre d'admin, le header et la barre d'ancres collante s'il y en a une. */
-			top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--mrz-header-offset) + var(--mrz-anchors-height, 0px) + 1.5rem);
-		}
-
-		/* Dans une colonne de mega menu : texte et média l'un sous l'autre. */
-		.mrz-megamenu__section .mrz-split .mrz-split__grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.mrz-megamenu__section .mrz-split :is(.mrz-split__media, .mrz-split__text) {
-			grid-row: auto;
-			grid-column: auto;
-		}
-	}
-
-	/* Section Galerie (mrz_gallery) : grille ou carrousel, même nombre d'images par ligne. */
-	.mrz-section--mrz-gallery {
-		--mrz-carousel-per-view: var(--mrz-gallery-per-view);
-		--mrz-carousel-gap: var(--mrz-gallery-gap);
-	}
-
-	@media (min-width: 640px) {
-		.mrz-section--mrz-gallery {
-			--mrz-carousel-per-view: var(--mrz-gallery-per-view-md);
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.mrz-section--mrz-gallery {
-			--mrz-carousel-per-view: var(--mrz-gallery-per-view-lg);
-		}
-	}
-
-	.mrz-gallery--per-row-2 { --mrz-gallery-per-view-lg: 2; }
-	.mrz-gallery--per-row-3 { --mrz-gallery-per-view-lg: 3; }
-	.mrz-gallery--per-row-4 { --mrz-gallery-per-view-lg: 4; }
-	.mrz-gallery--per-row-5 { --mrz-gallery-per-view-lg: 5; }
-
-	.mrz-gallery--ratio-square { --mrz-gallery-ratio: 1; }
-	.mrz-gallery--ratio-4-3 { --mrz-gallery-ratio: 4 / 3; }
-	.mrz-gallery--ratio-16-9 { --mrz-gallery-ratio: 16 / 9; }
-
-	.mrz-gallery__grid {
-		display: grid;
-		grid-template-columns: repeat(var(--mrz-carousel-per-view), minmax(0, 1fr));
-		gap: var(--mrz-gallery-gap);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	/* Mosaïque : colonnes CSS (sans JavaScript), images à leur format d'origine. */
-	.mrz-gallery__grid--masonry {
-		display: block;
-		columns: var(--mrz-carousel-per-view);
-		column-gap: var(--mrz-gallery-gap);
-	}
-
-	.mrz-gallery__grid--masonry .mrz-gallery__item {
-		margin-bottom: var(--mrz-gallery-gap);
-		break-inside: avoid;
-	}
-
-	.mrz-gallery__grid--masonry .mrz-gallery__image {
-		aspect-ratio: var(--mrz-img-ratio, auto);
-	}
-
-	.mrz-gallery__figure {
-		margin: 0;
-	}
-
-	.mrz-gallery__link {
-		display: block;
-		border-radius: var(--mrz-gallery-radius);
-	}
-
-	/* Format imposé, ou format réel de l'image (place réservée avant chargement). */
-	.mrz-gallery__image {
-		display: block;
-		width: 100%;
-		height: auto;
-		aspect-ratio: var(--mrz-gallery-ratio, var(--mrz-img-ratio, auto));
-		object-fit: cover;
-		border-radius: var(--mrz-gallery-radius);
-		transition: opacity 0.2s var(--mrz-ease);
-	}
-
-	.mrz-gallery__link:hover .mrz-gallery__image {
-		opacity: 0.85;
-	}
-
-	.mrz-gallery__caption {
-		margin-top: var(--mrz-space-xs);
-		overflow-wrap: anywhere;
-		color: var(--color-muted);
-		font-size: var(--mrz-text-sm);
 	}
 
 	/* Galeries natives [gallery] dans un texte : grille selon le nombre de colonnes choisi. */
@@ -1879,12 +1440,6 @@
 		}
 	}
 
-	/* Sous-menu d'ancres (mrz_anchors) : barre de liens, collée sous le header en option. */
-	.mrz-section--mrz-anchors {
-		padding-block: var(--mrz-anchors-padding);
-		background-color: var(--color-background);
-	}
-
 	.mrz-anchors--sticky {
 		position: sticky;
 		top: var(--wp-admin--admin-bar--height, 0px);
@@ -2046,90 +1601,6 @@
 		}
 	}
 
-	/* Section Accordéon (mrz_accordion) : <details> natif, sans JS. */
-	.mrz-accordion {
-		display: grid;
-		gap: var(--mrz-accordion-gap);
-	}
-
-	.mrz-accordion__item {
-		border-bottom: var(--mrz-accordion-border);
-	}
-
-	.mrz-accordion__item:first-child {
-		border-top: var(--mrz-accordion-border);
-	}
-
-	.mrz-accordion__question {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--mrz-space-md);
-		padding: var(--mrz-accordion-padding);
-		font-family: var(--mrz-accordion-question-font-family, var(--font-title));
-		font-size: var(--mrz-accordion-question-size);
-		text-transform: var(--mrz-accordion-question-text-transform, none);
-		font-weight: var(--mrz-title-weight);
-		line-height: var(--mrz-title-line-height);
-		cursor: pointer;
-		list-style: none;
-	}
-
-	.mrz-accordion__question::-webkit-details-marker {
-		display: none;
-	}
-
-	/* Icône en masque, à la couleur du texte ; pivote à l'ouverture (plus devient croix). */
-	.mrz-accordion__question::after {
-		content: "";
-		flex-shrink: 0;
-		width: var(--mrz-accordion-icon-size);
-		height: var(--mrz-accordion-icon-size);
-		background: currentColor;
-		mask: var(--mrz-accordion-icon) center / contain no-repeat;
-		transition: transform 0.2s var(--mrz-ease);
-	}
-
-	.mrz-accordion__item[open] > .mrz-accordion__question::after {
-		transform: rotate(45deg);
-	}
-
-	.mrz-accordion__answer {
-		padding-bottom: var(--mrz-space-lg);
-	}
-
-	/*
-	 * Ouverture et fermeture en douceur, l'autre élément se refermant de même (« un seul
-	 * ouvert à la fois », attribut name natif). En CSS seul : la réponse déroule sa hauteur
-	 * (::details-content). Navigateur sans ce support : ouverture immédiate, comme avant.
-	 * Aucune animation au défilement dans un accordéon (voir la cascade plus haut).
-	 */
-	@media (prefers-reduced-motion: no-preference) {
-		@supports selector(::details-content) {
-			.mrz-accordion__item {
-				interpolate-size: allow-keywords;
-			}
-
-			.mrz-accordion__item::details-content {
-				block-size: 0;
-				overflow: hidden;
-				transition:
-					block-size var(--mrz-accordion-duration) var(--mrz-ease),
-					content-visibility var(--mrz-accordion-duration) allow-discrete;
-			}
-
-			.mrz-accordion__item[open]::details-content {
-				block-size: auto;
-			}
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.mrz-accordion__question::after {
-			transition: none;
-		}
-	}
-
 	/* Texte libre : surtitre, alignement, boutons. */
 	.mrz-eyebrow {
 		margin: 0 0 var(--mrz-space-sm);
@@ -2139,146 +1610,6 @@
 		font-weight: var(--mrz-eyebrow-weight);
 		letter-spacing: var(--mrz-eyebrow-letter-spacing);
 		text-transform: var(--mrz-eyebrow-text-transform);
-	}
-
-	.mrz-text--center {
-		margin-inline: auto;
-		text-align: center;
-	}
-
-	/* Un formulaire dans un texte centré garde ses étiquettes et ses champs alignés à gauche. */
-	.mrz-text--center form {
-		text-align: start;
-	}
-
-	.mrz-text__actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--mrz-space-md);
-	}
-
-	.mrz-text--center .mrz-text__actions {
-		justify-content: center;
-	}
-
-	.mrz-prose .mrz-text__actions .mrz-btn {
-		margin-top: 0;
-	}
-
-	/* Le lien reste en bas de la carte, quelle que soit la longueur du texte. */
-	.mrz-cards__link {
-		margin-top: auto;
-	}
-
-	/* Section Footer (mrz_footer) : couleurs tirées du texte de la section, sur n'importe quel fond. */
-	.mrz-section--mrz-footer a:not(.mrz-btn) {
-		color: var(--mrz-footer-link-color, inherit);
-		text-decoration: none;
-	}
-
-	.mrz-section--mrz-footer a:not(.mrz-btn):hover {
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
-	.mrz-footer__logo {
-		display: flex;
-		justify-content: center;
-		margin-bottom: var(--mrz-footer-logo-space);
-	}
-
-	.mrz-footer__logo img {
-		width: auto;
-		max-width: 100%;
-		height: var(--mrz-footer-logo-height);
-		object-fit: contain;
-	}
-
-	.mrz-footer__main {
-		display: grid;
-		gap: var(--mrz-footer-gap);
-	}
-
-	@media (min-width: 1024px) {
-		.mrz-footer__main {
-			grid-template-columns: 1fr auto;
-			align-items: start;
-		}
-	}
-
-	.mrz-footer__title {
-		margin: 0 0 var(--mrz-space-xl);
-		font-family: var(--font-title);
-		font-size: var(--mrz-footer-title-size);
-		font-weight: var(--mrz-title-weight);
-		line-height: var(--mrz-title-line-height);
-		text-transform: var(--mrz-title-text-transform);
-		color: var(--mrz-title-color, inherit);
-	}
-
-	.mrz-footer__socials {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--mrz-space-md);
-		margin: var(--mrz-space-xl) 0 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.mrz-footer__socials a {
-		display: block;
-	}
-
-	.mrz-footer__social-icon {
-		display: block;
-		width: var(--mrz-footer-social-size);
-		height: var(--mrz-footer-social-size);
-		background: currentColor;
-		mask: var(--mrz-footer-social-icon) center / contain no-repeat;
-	}
-
-	.mrz-footer__columns {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--mrz-footer-columns-gap);
-	}
-
-	/* Colonne libre (texte, formulaire d'inscription) : plus large qu'une liste de liens. */
-	.mrz-footer__column--free {
-		flex: 0 1 var(--mrz-footer-free-width);
-	}
-
-	.mrz-footer__heading {
-		margin-bottom: var(--mrz-space-xl);
-		font-size: var(--mrz-footer-heading-size);
-	}
-
-	.mrz-footer__column ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-
-	.mrz-footer__column li + li {
-		margin-top: var(--mrz-footer-link-space);
-	}
-
-	.mrz-footer__column a {
-		font-size: var(--mrz-footer-link-size);
-	}
-
-	.mrz-footer__bottom {
-		margin-top: var(--mrz-footer-bottom-space);
-		padding-top: var(--mrz-space-xl);
-		border-top: var(--mrz-footer-bottom-border);
-		font-size: var(--mrz-footer-bottom-size);
-	}
-
-	.mrz-footer__bottom p {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--mrz-space-xs) var(--mrz-space-lg);
-		margin: 0;
 	}
 
 	/* Cartes des articles */
@@ -2316,7 +1647,6 @@
 		z-index: 1;
 	}
 
-
 	/* Texte riche (contenu de l'éditeur classique et des champs WYSIWYG) */
 	.mrz-prose > * + * {
 		margin-top: var(--mrz-prose-space);
@@ -2325,10 +1655,6 @@
 	/* Le titre colle à son surtitre ; les boutons du Texte libre prennent un peu d'air. */
 	.mrz-prose > .mrz-eyebrow + * {
 		margin-top: 0;
-	}
-
-	.mrz-prose > .mrz-text__actions {
-		margin-top: var(--mrz-space-xl);
 	}
 
 	.mrz-prose h2 {

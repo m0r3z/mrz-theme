@@ -339,43 +339,6 @@ function mrz_theme_listing_title() {
 }
 
 /**
- * Bouton à partir d'un champ ACF « lien ».
- *
- * @param array|null $link  Tableau url, title, target.
- * @param string     $style primary, outline ou link (lien souligné suivi d'une flèche).
- */
-function mrz_theme_button( $link, $style = 'primary' ) {
-	if ( empty( $link['url'] ) ) {
-		return;
-	}
-
-	$target = ! empty( $link['target'] ) ? $link['target'] : '_self';
-
-	printf(
-		'<a class="mrz-btn mrz-btn--%1$s" href="%2$s" target="%3$s"%4$s>%5$s</a>',
-		esc_attr( in_array( $style, array( 'outline', 'link' ), true ) ? $style : 'primary' ),
-		esc_url( $link['url'] ),
-		esc_attr( $target ),
-		'_blank' === $target ? ' rel="noopener"' : '',
-		esc_html( $link['title'] ? $link['title'] : $link['url'] )
-	);
-}
-
-/**
- * Remplace les balises {year} et {site} dans un texte (copyright d'un footer…).
- *
- * @param string $text Texte.
- * @return string
- */
-function mrz_theme_text_tags( $text ) {
-	return str_replace(
-		array( '{year}', '{site}' ),
-		array( wp_date( 'Y' ), get_bloginfo( 'name' ) ),
-		(string) $text
-	);
-}
-
-/**
  * Bandeau au-dessus du header (livraison offerte, annonce) : les sections globales
  * placées à l'emplacement « mrz_topbar ». Rien n'est imprimé sans section.
  *
