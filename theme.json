@@ -80,6 +80,9 @@
 			"sticky": false
 		},
 		"blocks": {
+			"core/image": {
+				"lightbox": { "enabled": false, "allowEditing": false }
+			},
 			"core/button": {
 				"color": { "text": false, "background": false }
 			},

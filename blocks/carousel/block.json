@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mrz/carousel",
+	"title": "Carousel",
+	"category": "mrz-theme",
+	"icon": "slides",
+	"description": "Each block inside is a slide (card, image, testimonial). Native scrolling, keyboard and touch, pause button with autoplay.",
+	"keywords": [ "carousel", "slider", "carrousel" ],
+	"textdomain": "mrz-theme",
+	"attributes": {
+		"label": { "type": "string", "default": "" },
+		"perView": { "type": "number", "default": 3 },
+		"autoplay": { "type": "number", "default": 0 },
+		"dots": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

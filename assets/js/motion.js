@@ -5,7 +5,7 @@
  * Par défaut, l'animation se joue à l'envers quand on remonte et que l'élément repasse
  * sous la ligne de disparition (plus haute que celle d'apparition), puis de nouveau en
  * redescendant. Réglage « Une seule fois » (window.mrzMotion.once) : une fois apparu, il reste.
- * Chargé seulement si une section a une animation (inc/builder.php), ou sur tout le site
+ * Chargé seulement si un bloc a une animation (inc/blocks.php), ou sur tout le site
  * quand le surlignage animé est activé (inc/setup.php).
  */
 ( function () {
@@ -14,16 +14,34 @@
 	window.mrzMotionReady = true;
 
 	var replay = ! ( window.mrzMotion && window.mrzMotion.once );
-	// Cascade : jamais dans un accordéon (éléments et réponses), qui a sa propre animation d'ouverture.
+	// Contenu des blocs animés (inc/blocks.php), jamais la première section de la page (LCP),
+	// jamais l'image, le voile ni la vidéo d'une Couverture.
+	var background = '.wp-block-cover__background, .wp-block-cover__image-background, .mrz-cover__poster, .mrz-section__video, .mrz-section__video-toggle';
+	var containers = '.is-layout-grid, .wp-block-columns, .wp-block-gallery, .wp-block-cover__inner-container, .mrz-carousel';
+	var notFirst = ':not(.mrz-blocks > :first-child)';
 	var selector = [
-		'.mrz-motion--fade-up > .mrz-container',
-		'.mrz-motion--fade > .mrz-container',
-		'.mrz-motion--zoom > .mrz-container',
-		'.mrz-motion--cascade :is(.mrz-cards__item, .mrz-gallery__item, .mrz-split__grid > *, .mrz-prose:not(:where(.mrz-accordion__answer)) > *)',
+		':is(.mrz-motion--fade-up, .mrz-motion--fade, .mrz-motion--zoom)' + notFirst + ' > :not(' + background + ')',
+		'.mrz-motion--cascade' + notFirst + ' > :not(' + background + ', ' + containers + ')',
+		'.mrz-motion--cascade' + notFirst + ' > :is(' + containers + ') > *',
+		'.mrz-motion--cascade' + notFirst + ' > .mrz-carousel > .mrz-carousel__track > *',
 		// Surlignage animé du mot en couleur des titres (Customizer).
-		'.mrz-highlight-animated :is(h1, h2, h3, h4, h5, h6, .mrz-section__title) em',
+		'.mrz-highlight-animated :is(h1, h2, h3, h4, h5, h6, [data-mrz-heading]) em',
 	].join( ',' );
 	var targets = document.querySelectorAll( selector );
+
+	// Éléments des blocs : marqués pour le CSS ; en cascade, rang dans la ligne (0, 1, 2).
+	Array.prototype.forEach.call( targets, function ( target ) {
+		if ( target.matches( 'em' ) ) {
+			return;
+		}
+		target.classList.add( 'is-motion-item' );
+		if ( target.closest( '.mrz-motion--cascade' ) ) {
+			var siblings = Array.prototype.filter.call( target.parentElement.children, function ( child ) {
+				return Array.prototype.indexOf.call( targets, child ) > -1;
+			} );
+			target.style.setProperty( '--mrz-motion-index', siblings.indexOf( target ) % 3 );
+		}
+	} );
 
 	if ( ! targets.length ) {
 		return;

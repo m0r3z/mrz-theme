@@ -1,8 +1,9 @@
 /**
  * MRZ Theme : lightbox (vanilla, sans dépendance, <dialog> natif).
  *
- * S'ouvre sur : les images de la section Galerie (data-mrz-lightbox), les liens vers une
- * image, une vidéo YouTube ou un fichier vidéo du site dans un texte (.mrz-prose), les galeries natives.
+ * S'ouvre sur : les liens vers une image, une vidéo YouTube ou un fichier vidéo du site
+ * dans un contenu en blocs (.mrz-blocks) ou un texte (.mrz-prose), les galeries (une par groupe),
+ * et tout lien marqué data-mrz-lightbox.
  * Image : affichée en entier ; si elle est plus grande que l'écran, un clic (ou le bouton
  * loupe) la montre en taille réelle, on s'y déplace en faisant défiler.
  * Vidéo : lecteur YouTube chargé seulement à l'ouverture (youtube-nocookie),
@@ -34,7 +35,7 @@
 	var groups = {};
 	var links = [];
 
-	document.querySelectorAll( '[data-mrz-lightbox], .mrz-prose a[href], .gallery a[href]' ).forEach( function ( link ) {
+	document.querySelectorAll( '[data-mrz-lightbox], .mrz-prose a[href], .mrz-blocks a[href], .gallery a[href]' ).forEach( function ( link ) {
 		if ( links.indexOf( link ) > -1 ) {
 			return;
 		}
@@ -45,8 +46,9 @@
 		if ( ! link.hasAttribute( 'data-mrz-lightbox' ) && ! isImage && ! embed && ! isVideoFile ) {
 			return;
 		}
-		var container = link.closest( '.gallery, .mrz-prose' );
-		var group = link.getAttribute( 'data-mrz-lightbox' ) || ( container ? 'group-' + Array.prototype.indexOf.call( document.querySelectorAll( '.gallery, .mrz-prose' ), container ) : 'single' );
+		var containers = '.wp-block-gallery, .mrz-carousel, .gallery, .mrz-prose, .mrz-blocks';
+		var container = link.closest( containers );
+		var group = link.getAttribute( 'data-mrz-lightbox' ) || ( container ? 'group-' + Array.prototype.indexOf.call( document.querySelectorAll( containers ), container ) : 'single' );
 		var image = link.querySelector( 'img' );
 		var figure = link.closest( 'figure' );
 		var caption = link.getAttribute( 'data-caption' ) || ( figure && figure.querySelector( 'figcaption' ) ? figure.querySelector( 'figcaption' ).textContent.trim() : '' );

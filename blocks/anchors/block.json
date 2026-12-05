@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mrz/anchors",
+	"title": "Anchor menu",
+	"category": "mrz-theme",
+	"icon": "menu-alt",
+	"description": "Links to the sections of the page that have an HTML anchor. Only renamed blocks (List View, Rename) are listed, with their name; if none is renamed, every anchored section with its first heading.",
+	"keywords": [ "anchor", "menu", "ancre" ],
+	"textdomain": "mrz-theme",
+	"attributes": {
+		"sticky": { "type": "boolean", "default": true },
+		"position": { "type": "string", "default": "center" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [ "full" ],
+		"color": { "background": true, "text": true }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

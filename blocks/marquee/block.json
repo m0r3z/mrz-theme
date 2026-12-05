@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mrz/marquee",
+	"title": "Scrolling band",
+	"category": "mrz-theme",
+	"icon": "leftright",
+	"description": "Texts or logos scrolling in a loop, with a pause button. Each paragraph or image is an item.",
+	"keywords": [ "marquee", "logos", "bandeau" ],
+	"textdomain": "mrz-theme",
+	"attributes": {
+		"speed": { "type": "string", "default": "normal" },
+		"direction": { "type": "string", "default": "left" },
+		"separator": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": { "background": true, "text": true },
+		"spacing": { "padding": true }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

@@ -47,10 +47,32 @@ function mrz_theme_editor_palette( $theme_json ) {
 		);
 	}
 
+	// Dégradés : quelques paires de la palette, en diagonale ou vers le bas (pas de dégradé libre).
+	$hex       = wp_list_pluck( $palette, 'color', 'slug' );
+	$pairs     = array(
+		array( 'primary', 'dark', '135deg', __( 'Primary to Dark (diagonal)', 'mrz-theme' ) ),
+		array( 'primary', 'secondary', '135deg', __( 'Primary to Secondary (diagonal)', 'mrz-theme' ) ),
+		array( 'background', 'light', 'to bottom', __( 'Background to Light', 'mrz-theme' ) ),
+		array( 'dark', 'secondary', 'to bottom', __( 'Dark to Secondary', 'mrz-theme' ) ),
+	);
+	$gradients = array();
+	foreach ( $pairs as $pair ) {
+		$gradients[] = array(
+			'slug'     => $pair[0] . '-' . $pair[1],
+			'name'     => $pair[3],
+			'gradient' => 'linear-gradient(' . $pair[2] . ',' . $hex[ $pair[0] ] . ',' . $hex[ $pair[1] ] . ')',
+		);
+	}
+
 	return $theme_json->update_with(
 		array(
 			'version'  => 3,
-			'settings' => array( 'color' => array( 'palette' => $palette ) ),
+			'settings' => array(
+				'color' => array(
+					'palette'   => $palette,
+					'gradients' => $gradients,
+				),
+			),
 		)
 	);
 }
@@ -83,7 +105,8 @@ function mrz_theme_editor_styles() {
 add_action( 'enqueue_block_assets', 'mrz_theme_editor_styles' );
 
 /**
- * Blocs du cœur écartés : ceux qui font doublon avec le thème (navigation, listes de
+ * Blocs du cœur écartés : ceux qui font doublon avec le thème (navigation, accordéon
+ * remplacé par les blocs Détails sans JavaScript, listes de
  * contenus remplacées par MRZ Display Post, recherche du header), ceux du full site
  * editing, et ceux qui ne servent pas sur un site vitrine. Les blocs des extensions
  * (WooCommerce, Gravity Forms, MRZ) restent proposés.
@@ -112,6 +135,10 @@ function mrz_theme_disallowed_blocks() {
 		'core/home-link',
 		'core/latest-comments',
 		'core/latest-posts',
+		'core/accordion',
+		'core/accordion-heading',
+		'core/accordion-item',
+		'core/accordion-panel',
 		'core/loginout',
 		'core/more',
 		'core/navigation',
@@ -170,16 +197,3 @@ add_filter( 'allowed_block_types_all', 'mrz_theme_allowed_blocks' );
 // Pas de compositions téléchargées depuis wordpress.org : seulement celles du thème et du site.
 add_filter( 'should_load_remote_block_patterns', '__return_false' );
 
-/**
- * Style de bouton « Lien fléché » (texte souligné suivi d'une flèche), comme le lien fléché du thème.
- */
-function mrz_theme_register_block_styles() {
-	register_block_style(
-		'core/button',
-		array(
-			'name'  => 'mrz-link',
-			'label' => __( 'Arrow link', 'mrz-theme' ),
-		)
-	);
-}
-add_action( 'init', 'mrz_theme_register_block_styles' );

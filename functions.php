@@ -27,6 +27,7 @@ $mrz_theme_includes = array(
 	'modules',
 	'content',
 	'editor',
+	'blocks',
 	'global-sections',
 	'blog',
 	'search',

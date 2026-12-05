@@ -93,7 +93,7 @@
 }
 
 /* Texte : liens soulignés de la couleur des liens, listes, citation. */
-:is(.mrz-blocks, .editor-styles-wrapper) :where(p, li, td, th, figcaption, .wp-block-details) a:not(.mrz-btn, .wp-block-button__link) {
+:is(.mrz-blocks, .editor-styles-wrapper) :where(p, li, td, th, figcaption, .wp-block-details) a:not(.mrz-btn, .wp-block-button__link, .mrz-anchors__link, .mrz-marquee__item a) {
 	color: var(--mrz-link-color);
 	font-weight: var(--mrz-link-weight, inherit);
 	text-decoration: underline;
@@ -179,4 +179,508 @@
 
 .wp-block-buttons {
 	gap: var(--mrz-space-sm);
+}
+
+/* Surtitre (style de paragraphe) : petite ligne au-dessus d'un titre, collée à lui. */
+.is-style-mrz-eyebrow {
+	color: var(--mrz-eyebrow-color, var(--mrz-link-color));
+	font-family: var(--mrz-eyebrow-font-family, inherit);
+	font-size: var(--mrz-eyebrow-size);
+	font-weight: var(--mrz-eyebrow-weight);
+	letter-spacing: var(--mrz-eyebrow-letter-spacing);
+	text-transform: var(--mrz-eyebrow-text-transform);
+}
+
+:is(.mrz-blocks, .editor-styles-wrapper) :where(.is-layout-flow, .is-layout-constrained) > .is-style-mrz-eyebrow + :where(h1, h2, h3, h4, h5, h6) {
+	margin-block-start: var(--mrz-space-sm);
+}
+
+/* Chiffre clé (style de titre) : le chiffre en grand ; « compteur » le fait monter depuis 0 (counter.js). */
+:is(.is-style-mrz-figure, .is-style-mrz-figure-count) {
+	font-size: var(--mrz-card-figure-size);
+	line-height: 1;
+}
+
+/*
+ * Carte (style de Groupe) : bloc libre (icône ou image, titre, texte, lien), sur le fond de
+ * son choix. Plusieurs cartes : un Groupe en grille autour. Le lien reste en bas de la carte.
+ */
+.wp-block-group.is-style-mrz-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mrz-card-gap);
+	padding: var(--mrz-card-padding);
+	border-radius: var(--mrz-card-radius);
+	box-shadow: var(--mrz-card-shadow);
+}
+
+.wp-block-group.is-style-mrz-card > * {
+	margin-block: 0;
+}
+
+.wp-block-group.is-style-mrz-card:not(.has-background) {
+	border: var(--mrz-card-border);
+}
+
+.wp-block-group.is-style-mrz-card > :where(h2, h3, h4, h5, h6):not(.is-style-mrz-figure, .is-style-mrz-figure-count) {
+	font-size: var(--mrz-card-title-size);
+}
+
+.wp-block-group.is-style-mrz-card > .wp-block-buttons:last-child {
+	margin-top: auto;
+}
+
+.wp-block-group.is-style-mrz-card .wp-block-image img {
+	aspect-ratio: var(--mrz-card-media-ratio, auto);
+	object-fit: cover;
+}
+
+/* Grille de cartes : même hauteur pour toutes les cartes d'une ligne. */
+.is-layout-grid > .wp-block-group.is-style-mrz-card {
+	height: 100%;
+}
+
+/* Icône (style d'image) : SVG en masque, à la couleur du texte (inc/blocks.php). */
+.mrz-block-icon {
+	display: block;
+	width: var(--mrz-card-icon-size);
+	height: var(--mrz-card-icon-size);
+	background: currentColor;
+	mask: var(--mrz-block-icon) left center / contain no-repeat;
+}
+
+.wp-block-image.is-style-mrz-icon.aligncenter .mrz-block-icon {
+	margin-inline: auto;
+	mask-position: center;
+}
+
+/* Images : coins du thème. */
+.wp-block-image img,
+.wp-block-media-text__media img,
+.wp-block-gallery img {
+	border-radius: var(--radius-base);
+}
+
+.wp-block-image figcaption,
+.wp-block-gallery figcaption {
+	color: var(--color-muted);
+	font-size: var(--mrz-text-sm);
+}
+
+/* Galerie : légende sous l'image (pas posée dessus), écart du thème. */
+.wp-block-gallery.has-nested-images {
+	gap: var(--mrz-gallery-gap);
+}
+
+.wp-block-gallery.has-nested-images figure.wp-block-image:has(figcaption) {
+	flex-direction: column;
+}
+
+.wp-block-gallery.has-nested-images figure.wp-block-image figcaption {
+	position: static;
+	max-height: none;
+	margin-top: var(--mrz-space-xs);
+	padding: 0;
+	background: none;
+	color: var(--color-muted);
+	text-align: left;
+	text-shadow: none;
+}
+
+.wp-block-gallery.has-nested-images figure.wp-block-image figcaption::before {
+	content: none;
+}
+
+/* Mosaïque (style de Galerie) : colonnes CSS, images à leur format d'origine, sans JavaScript. */
+.wp-block-gallery.has-nested-images.is-style-mrz-masonry {
+	display: block;
+	columns: 2;
+	column-gap: var(--mrz-gallery-gap);
+}
+
+@media (min-width: 640px) {
+	.wp-block-gallery.has-nested-images.is-style-mrz-masonry {
+		columns: 3;
+	}
+
+	.wp-block-gallery.has-nested-images.is-style-mrz-masonry.columns-2 { columns: 2; }
+	.wp-block-gallery.has-nested-images.is-style-mrz-masonry.columns-4 { columns: 4; }
+	.wp-block-gallery.has-nested-images.is-style-mrz-masonry.columns-5 { columns: 5; }
+}
+
+.wp-block-gallery.has-nested-images.is-style-mrz-masonry figure.wp-block-image:not(#individual-image) {
+	width: 100%;
+	margin: 0 0 var(--mrz-gallery-gap);
+	break-inside: avoid;
+}
+
+/* Liens d'une galerie ou d'une image : léger fondu au survol. */
+:is(.wp-block-gallery, .wp-block-image) a:hover img {
+	opacity: 0.85;
+	transition: opacity 0.2s var(--mrz-ease);
+}
+
+/*
+ * Accordéon : blocs Détails (natif, sans JavaScript), séparés par un trait. Un Groupe en
+ * style « Accordéon » n'en laisse qu'un ouvert à la fois (attribut name, inc/blocks.php).
+ */
+.wp-block-details {
+	border-bottom: var(--mrz-accordion-border);
+}
+
+:where(.wp-block-details) + .wp-block-details {
+	margin-block-start: var(--mrz-accordion-gap);
+}
+
+.wp-block-details:not(.wp-block-details + .wp-block-details) {
+	border-top: var(--mrz-accordion-border);
+}
+
+.wp-block-details > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--mrz-space-md);
+	padding: var(--mrz-accordion-padding);
+	font-family: var(--mrz-accordion-question-font-family, var(--font-title));
+	font-size: var(--mrz-accordion-question-size);
+	text-transform: var(--mrz-accordion-question-text-transform, none);
+	font-weight: var(--mrz-title-weight);
+	line-height: var(--mrz-title-line-height);
+	cursor: pointer;
+	list-style: none;
+}
+
+.wp-block-details > summary::-webkit-details-marker {
+	display: none;
+}
+
+.wp-block-details > summary::after {
+	content: "";
+	flex-shrink: 0;
+	width: var(--mrz-accordion-icon-size);
+	height: var(--mrz-accordion-icon-size);
+	background: currentColor;
+	mask: var(--mrz-accordion-icon) center / contain no-repeat;
+	transition: transform 0.2s var(--mrz-ease);
+}
+
+.wp-block-details[open] > summary::after {
+	transform: rotate(45deg);
+}
+
+.wp-block-details > :not(summary) {
+	margin-block: 0 var(--mrz-space-lg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports selector(::details-content) {
+		.wp-block-details {
+			interpolate-size: allow-keywords;
+		}
+
+		.wp-block-details::details-content {
+			block-size: 0;
+			overflow: hidden;
+			transition:
+				block-size var(--mrz-accordion-duration) var(--mrz-ease),
+				content-visibility var(--mrz-accordion-duration) allow-discrete;
+		}
+
+		.wp-block-details[open]::details-content {
+			block-size: auto;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-details > summary::after {
+		transition: none;
+	}
+}
+
+/* Liste de liens (style de liste) : sans puces, liens sans soulignement (footer, colonnes de liens). */
+:is(.mrz-blocks, .editor-styles-wrapper) ul.wp-block-list.is-style-mrz-links {
+	padding-left: 0;
+	list-style: none;
+}
+
+:is(.mrz-blocks, .editor-styles-wrapper) .wp-block-list.is-style-mrz-links li + li {
+	margin-top: var(--mrz-footer-link-space);
+}
+
+:is(.mrz-blocks, .editor-styles-wrapper) .wp-block-list.is-style-mrz-links a {
+	color: inherit;
+	text-decoration: none;
+}
+
+:is(.mrz-blocks, .editor-styles-wrapper) .wp-block-list.is-style-mrz-links a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* Média et texte : écart du thème entre le média et le texte. */
+.wp-block-media-text {
+	gap: var(--mrz-split-gap);
+}
+
+.wp-block-media-text > .wp-block-media-text__content {
+	padding: 0;
+}
+
+.wp-block-media-text.alignfull > .wp-block-media-text__content {
+	padding-inline: var(--mrz-gutter);
+}
+
+/* Colonnes « première colonne collante » : elle reste sous le header pendant que l'autre défile. */
+@media (min-width: 782px) {
+	.wp-block-columns.is-style-mrz-split-sticky {
+		align-items: flex-start;
+	}
+
+	.wp-block-columns.is-style-mrz-split-sticky > .wp-block-column:first-child {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--mrz-header-offset) + var(--mrz-anchors-height, 0px) + 1.5rem);
+	}
+}
+
+/* Colonne avec un fond : un encadré, coins du thème. */
+.wp-block-column.has-background {
+	border-radius: var(--mrz-split-radius);
+}
+
+/* Tableaux : en-tête teinté, une ligne sur deux teintée, défilement horizontal sur petit écran. */
+.wp-block-table {
+	overflow-x: auto;
+	border: var(--mrz-table-border);
+	border-radius: var(--mrz-table-radius);
+}
+
+.wp-block-table table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--mrz-table-font-size);
+}
+
+.wp-block-table :is(th, td) {
+	padding: var(--mrz-table-padding);
+	border: 0;
+	border-bottom: var(--mrz-table-border);
+	text-align: left;
+	vertical-align: top;
+}
+
+.wp-block-table thead {
+	border-bottom: 0;
+}
+
+.wp-block-table thead th {
+	background: var(--mrz-table-head-bg);
+	font-weight: 600;
+}
+
+.wp-block-table tbody tr:nth-child(even) {
+	background: var(--mrz-table-stripe-bg);
+}
+
+.wp-block-table tbody:last-child tr:last-child > * {
+	border-bottom: 0;
+}
+
+/* Séparateur : trait fin tiré de la couleur du texte, visible sur tous les fonds. */
+.wp-block-separator {
+	border: 0;
+	border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	opacity: 1;
+}
+
+/* Icônes sociales : à la couleur du texte. */
+.wp-block-social-links.is-style-logos-only .wp-social-link {
+	color: inherit;
+}
+
+/* Sous-menu d'ancres (bloc mrz/anchors). */
+.mrz-anchors-bar {
+	padding-block: var(--mrz-anchors-padding);
+	background-color: var(--color-background);
+}
+
+/* Carrousel (bloc mrz/carousel) : 1 diapositive sur mobile, 2 en tablette, le réglage du bloc sur grand écran. */
+.wp-block-mrz-carousel {
+	--mrz-carousel-per-view: 1;
+}
+
+@media (min-width: 640px) {
+	.wp-block-mrz-carousel {
+		--mrz-carousel-per-view: min(2, var(--mrz-carousel-per-view-lg, 3));
+	}
+}
+
+@media (min-width: 1024px) {
+	.wp-block-mrz-carousel {
+		--mrz-carousel-per-view: var(--mrz-carousel-per-view-lg, 3);
+	}
+}
+
+.mrz-carousel__slide > * {
+	height: 100%;
+	margin: 0;
+}
+
+/* Éditeur : diapositives en grille, bandeau à la suite, note d'aide. */
+.mrz-carousel-editor {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(100% / var(--mrz-carousel-per-view, 3) - var(--mrz-carousel-gap))), 1fr));
+	gap: var(--mrz-carousel-gap);
+}
+
+.mrz-marquee-editor {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mrz-space-md) var(--mrz-marquee-gap);
+	align-items: center;
+}
+
+.mrz-editor-note {
+	color: var(--color-muted);
+	font-size: var(--mrz-text-sm);
+}
+
+/* Couverture avec une vidéo de fond (inc/blocks.php) : l'image d'attente reste dessous. */
+.wp-block-cover > .mrz-section__video {
+	z-index: 0;
+}
+
+/* Titre devenu paragraphe dans un mega menu ou le bandeau du haut : il garde son apparence. */
+[data-mrz-heading] {
+	color: var(--mrz-title-color, inherit);
+	font-family: var(--font-title);
+	font-weight: var(--mrz-title-weight);
+	line-height: var(--mrz-title-line-height);
+}
+
+.mrz-heading--h2 { font-size: var(--mrz-h2); }
+.mrz-heading--h3 { font-size: var(--mrz-h3); }
+.mrz-heading--h4 { font-size: var(--mrz-h4); }
+.mrz-heading--h5 { font-size: var(--mrz-h5); }
+.mrz-heading--h6 { font-size: var(--mrz-h6); }
+
+/* Sections globales en blocs dans le bandeau du haut et le mega menu : sans marges du site. */
+:is(.mrz-topbar, .mrz-megamenu__section) .mrz-blocks {
+	padding-inline: 0;
+}
+
+:is(.mrz-topbar, .mrz-megamenu__section) .mrz-blocks > .alignfull {
+	margin-inline: 0;
+}
+
+.mrz-topbar .mrz-blocks > *,
+.mrz-topbar .wp-block-group > * {
+	margin-block: 0;
+}
+
+.mrz-megamenu__section .mrz-blocks > * {
+	max-width: none;
+}
+
+/* Footer : liens de la couleur du texte, soulignés au survol. */
+.mrz-footer .mrz-blocks a:not(.wp-block-button__link) {
+	color: var(--mrz-footer-link-color, inherit);
+	text-decoration: none;
+}
+
+.mrz-footer .mrz-blocks a:not(.wp-block-button__link):hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/*
+ * Animations au défilement (réglage « Animation » des blocs, inc/blocks.php) : motion.js
+ * ajoute .is-inview à l'entrée à l'écran. Jamais sur la première section de la page (LCP).
+ * Sans JavaScript ou si le visiteur limite les animations : tout s'affiche normalement.
+ * Éléments animés : marqués .is-motion-item par motion.js (contenu du bloc, jamais l'image ni
+ * le voile d'une Couverture ; en cascade, les éléments de sa grille, de ses colonnes ou de sa galerie).
+ */
+@media (prefers-reduced-motion: no-preference) {
+	.mrz-motion-js .is-motion-item {
+		opacity: 0;
+		transform: translateY(var(--mrz-motion-distance));
+		transition:
+			opacity var(--mrz-motion-duration) var(--mrz-motion-easing),
+			transform var(--mrz-motion-duration) var(--mrz-motion-easing);
+		/* Cascade : sur une même ligne, chaque élément démarre un peu après le précédent (index posé par motion.js). */
+		transition-delay: calc(var(--mrz-motion-index, 0) * var(--mrz-motion-stagger));
+	}
+
+	.mrz-motion-js .mrz-motion--fade > .is-motion-item {
+		transform: none;
+	}
+
+	.mrz-motion-js .mrz-motion--zoom > .is-motion-item {
+		transform: scale(var(--mrz-motion-scale));
+	}
+
+	.mrz-motion-js .is-motion-item.is-inview {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Parallaxe (réglage des Couvertures) : l'image dépasse et glisse moins vite que la page. */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.wp-block-cover.mrz-parallax--light { --mrz-parallax: var(--mrz-parallax-light); }
+		.wp-block-cover.mrz-parallax--medium { --mrz-parallax: var(--mrz-parallax-medium); }
+
+		.wp-block-cover:is(.mrz-parallax--light, .mrz-parallax--medium) > :is(.wp-block-cover__image-background, .mrz-cover__poster) {
+			inset: calc(-1 * var(--mrz-parallax)) 0;
+			height: calc(100% + 2 * var(--mrz-parallax));
+			animation: mrz-parallax linear both;
+			animation-timeline: view();
+		}
+	}
+}
+
+/* Couleur de texte choisie dans l'éditeur : titres, liens et mot en couleur la suivent. */
+.has-text-color {
+	--mrz-title-color: currentColor;
+	--mrz-link-color: currentColor;
+	--mrz-title-highlight-color: currentColor;
+}
+
+/*
+ * Couverture : sur une image sombre (voile), texte clair et titres, liens, focus de la même
+ * couleur ; sans voile (image claire), les couleurs du thème au lieu du noir de WordPress.
+ */
+.wp-block-cover.is-dark {
+	--mrz-title-color: currentColor;
+	--mrz-link-color: currentColor;
+	--mrz-focus-color: currentColor;
+	--mrz-title-highlight-color: var(--mrz-title-highlight-color-on-image, currentColor);
+}
+
+.wp-block-cover.is-light:not(.has-text-color) {
+	color: var(--color-text);
+}
+
+/* Galerie en grille avec un format imposé : toutes les images à la même hauteur, légende dessous. */
+.wp-block-gallery.has-nested-images {
+	align-items: flex-start;
+}
+
+.wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image) img[style*="aspect-ratio"] {
+	flex: none;
+	height: auto;
+}
+
+/* Mosaïque : chaque image garde son format d'origine (pas de recadrage). */
+.wp-block-gallery.has-nested-images.is-style-mrz-masonry figure.wp-block-image:not(#individual-image) {
+	display: block;
+}
+
+.wp-block-gallery.has-nested-images.is-style-mrz-masonry figure.wp-block-image:not(#individual-image) img {
+	flex: none;
+	width: 100%;
+	height: auto;
+	object-fit: initial;
 }
