@@ -1,13 +1,19 @@
 {
   "name": "mrz-theme",
   "private": true,
-  "description": "Build CSS du thème MRZ Theme",
+  "description": "Build CSS et outils de développement du thème MRZ Theme",
   "scripts": {
     "build": "tailwindcss -i ./src/css/main.css -o ./dist/main.css --minify",
-    "watch": "tailwindcss -i ./src/css/main.css -o ./dist/main.css --watch"
+    "watch": "tailwindcss -i ./src/css/main.css -o ./dist/main.css --watch",
+    "validate": "node tools/validate-blocks.cjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.0",
-    "tailwindcss": "^4.1.0"
+    "tailwindcss": "^4.1.0",
+    "@wordpress/block-editor": "^20.2.0",
+    "@wordpress/block-library": "^12.3.0",
+    "@wordpress/blocks": "^17.3.0",
+    "@wordpress/element": "^10.3.0",
+    "jsdom": "^31.0.1"
   }
 }

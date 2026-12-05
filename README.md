@@ -1,12 +1,11 @@
-> **En cours de réécriture (0.1.0, passage à Gutenberg).** Tout ce qui parle du constructeur ACF, des sections `mrz_*`, de `sections.json` ou de `update_field()` ne vaut plus. Plan : `_AI/projets/mrz-theme/PLAN.md`.
-
 # MRZ Theme
 
-Thème WordPress classique et léger de l'Agence Double A. Il remplace Salient + WPBakery sur les nouveaux projets.
+Thème WordPress classique et léger de l'Agence Double A. Il remplace Salient + WPBakery sur les nouveaux projets, et succède à MRZ Theme Experience (constructeur ACF), gelé pour les sites déjà construits avec lui.
 
-- **Éditeur classique** partout (Gutenberg désactivé, CSS de blocs retirés du front).
-- **Pages construites avec ACF Pro** : un constructeur (Flexible Content `mrz_builder`) dont les sections sont faites sur mesure pour chaque site, dans le thème enfant.
-- **Un seul CSS compilé** (Tailwind v4, 66 ko, 13 ko compressé), JS vanilla sans jQuery, en petits modules chargés seulement là où ils servent.
+- **Éditeur de blocs (Gutenberg) verrouillé** : blocs du cœur aux couleurs du site, palette du Customizer, pas de couleur ni de taille libre. Le contenu reste du HTML dans `post_content` : il survit à un changement de thème ou de prestataire.
+- **Trois blocs sur mesure** (sous-menu d'ancres, bandeau défilant, carrousel), des styles de bloc (carte, chiffre clé, surtitre, icône, mosaïque, accordéon…) et des compositions prêtes à l'emploi, dont des modèles de page.
+- **Aucune extension requise** pour construire une page. ACF ne sert qu'aux données d'un site (types de contenu et champs).
+- **Un seul CSS compilé** (Tailwind v4), CSS des blocs chargé bloc par bloc, JS vanilla sans jQuery, en petits modules chargés seulement là où ils servent.
 - **Retouches sans compiler** : le thème enfant redéfinit des variables CSS et ajoute du CSS classique.
 
 Ce guide s'adresse à la personne qui installe ou retouche un site. Les règles détaillées pour l'IA sont dans [AGENTS.md](AGENTS.md).
@@ -31,19 +30,16 @@ Ce guide s'adresse à la personne qui installe ou retouche un site. Les règles 
 | --- | --- |
 | WordPress | 6.6 ou plus (testé jusqu'à 7.1) |
 | PHP | 8.1 ou plus |
-| ACF Pro | Obligatoire, à jour (testé en 6.8) : les plugins MRZ déclarent `Requires Plugins: advanced-custom-fields`, que la 6.1 ne satisfait pas |
-| Safe SVG | Requis pour les icônes des Cartes et des réseaux du Footer, et pour un logo en SVG : WordPress refuse les SVG sans lui, et il les nettoie |
-| Rank Math | Titre et meta description de chaque page (le contenu des pages est dans ACF : écrire la description page par page) |
+| Safe SVG | Requis pour les icônes en SVG (style d'image « Icône ») et un logo en SVG : WordPress refuse les SVG sans lui, et il les nettoie |
+| Rank Math | Titre et meta description de chaque page |
+| ACF Pro | Seulement si le site a des types de contenu ou des champs à lui (fiches) : jamais pour la mise en page |
 
-Sans ACF Pro, le thème affiche une alerte dans l'admin et les pages montrent seulement leur contenu classique. Rien ne plante.
-
-Aucun Node n'est nécessaire sur le serveur : le CSS compilé (`dist/main.css`) est livré avec le thème.
+Aucun Node n'est nécessaire sur le serveur : le CSS compilé (`dist/main.css`) et les blocs (JavaScript sans build) sont livrés avec le thème.
 
 ## Démarrer un site
 
-1. Installer le thème parent `mrz-theme` (zip de la dernière release) et un thème enfant copié du modèle privé [`mrz-theme-child`](https://github.com/m0r3z/mrz-theme-child). Activer **l'enfant**, jamais le parent seul.
-2. Activer ACF Pro. Les groupes de champs se chargent tout seuls depuis `acf-json/` (parent et enfant) : rien à importer. Le thème enfant doit contenir `acf-json/group_mrzchild_builder.json` (fourni dans le modèle).
-3. **Apparence > Menus** : affecter les emplacements.
+1. Installer le thème parent `mrz-theme` (zip de la dernière release) et un thème enfant copié du modèle privé `mrz-theme-child`. Activer **l'enfant**, jamais le parent seul.
+2. **Apparence > Menus** : affecter les emplacements.
 
    | Emplacement | Rôle |
    | --- | --- |
@@ -51,77 +47,47 @@ Aucun Node n'est nécessaire sur le serveur : le CSS compilé (`dist/main.css`) 
    | Secondary menu | Menu secondaire à droite du header, avant la recherche, le compte et le panier (2 niveaux) ; repris sous le menu principal dans le menu mobile. Vide = rien ne s'affiche |
    | Mobile menu | Menu mobile ; s'il est vide, le menu principal est repris |
 
-4. **MRZ Theme** (menu de l'admin) : couleurs, logo, header, menu mobile, 404 (voir [Menu MRZ Theme](#menu-mrz-theme)).
-5. **Le footer** : le thème n'en affiche aucun par défaut. Créer une section globale placée à l'emplacement « Footer » (voir [Sections globales](#sections-globales)). Sans elle, le site n'a pas de pied de page.
-6. Dans le `style.css` de l'enfant : couleurs et polices du client (voir [Retoucher un site à la main](#retoucher-un-site-à-la-main)).
+3. **MRZ Theme** (menu de l'admin) : couleurs, logo, header, menu mobile, 404 (voir [Menu MRZ Theme](#menu-mrz-theme)). Les couleurs réglées ici forment la palette de l'éditeur de blocs.
+4. **Le footer** : le thème n'en affiche aucun par défaut. Créer une section globale placée à l'emplacement « Footer », à partir de la composition « Footer » (voir [Sections globales](#sections-globales)). Sans elle, le site n'a pas de pied de page.
+5. Dans le `style.css` de l'enfant : polices et variables du client (voir [Retoucher un site à la main](#retoucher-un-site-à-la-main)).
 
 ## Construire une page
 
-Le constructeur apparaît sous le titre des **pages** et des **sections globales**. Les articles et les CPT gardent l'éditeur classique.
+Les pages, les articles et les sections globales s'éditent avec l'éditeur de blocs. Une nouvelle page propose les modèles du thème (« Page de présentation », « Page contact ») ; l'inserteur propose les compositions de la catégorie **MRZ Theme** (bannière, texte, cartes, chiffres clés, texte et média, appel à l'action, FAQ, carrousel de cartes, footer).
 
-- Une page avec au moins une section affiche le constructeur, et lui seul : le contenu de l'éditeur classique est alors ignoré.
-- Une page sans section affiche son titre et son contenu classique.
-- Repliée, une section affiche son type et son titre (ou le début de son texte) : la page se lit d'un coup d'œil.
+- **Une section** = un Groupe pleine largeur. Fond : une couleur de la palette (le texte, les liens et les boutons suivent) ou un dégradé de la palette. Espacement : celui des sections par défaut, ou réglé en haut et en bas (compact, normal, grand, aucun).
+- **Une bannière** = une Couverture pleine largeur avec le titre en H1 (image ou vidéo de fond, voile, hauteur). Si l'option est cochée, le header devient transparent sur toute page qui commence par une Couverture.
+- **Un seul H1 par page**, dans le premier bloc : la page n'affiche jamais son titre.
+- **Mot en couleur dans un titre** : le mettre en italique (bouton *I*).
 
-### Les sections
+### Ce que le thème ajoute à l'éditeur
 
-Le menu « Ajouter une section » réunit deux sources :
-
-- **les sections du site**, faites sur mesure à partir de la maquette (une par rangée : bannière, services, témoignages…). Elles vivent dans le thème enfant et n'existent que sur ce site ;
-- **les sections du parent**, présentes sur tous les sites et mises à jour avec le thème :
-
-| Section | Contenu | À savoir |
+| Élément | Où | Effet |
 | --- | --- | --- |
-| Free text (Texte libre) | Titre, texte de l'éditeur classique | Pour un formulaire, une liste MRZ Display Post ou une carte MRZ Maps : y coller le shortcode |
-| Raw HTML (HTML brut) | Code HTML | Affiché tel quel, scripts compris. Visible seulement pour les administrateurs |
-| Cards (Cartes) | Titre, cartes (image ou icône, titre, texte, lien, fond), en grille ou en carrousel | Une icône SVG prend la couleur du texte de la carte. Lien des cartes en lien fléché, bouton à contour ou bouton plein |
-| Text and media (Texte et média) | Texte (surtitre, titre, texte, deux boutons) d'un côté ; image, second texte ou encadré coloré de l'autre | Côté, largeur des colonnes (égales ou 2/3), alignement vertical, colonne collante. Empilées sur mobile, texte en premier |
-| Gallery (Galerie) | Titre, introduction, images ; grille, mosaïque (formats d'origine, en colonnes) ou carrousel, images par ligne, format, légendes | Ouvre les images dans la lightbox du thème |
-| Anchor menu (Sous-menu d'ancres) | Liens vers les sections de la page | Collé sous le header en option, lien de la section affichée mis en évidence |
-| Scrolling band (Bandeau défilant) | Textes ou logos qui défilent en continu | Bouton pause, arrêt au survol, rien ne bouge si le visiteur limite les animations |
-| Accordion (Accordéon) | Titre, introduction, éléments à déplier (question, réponse) | Sans JavaScript (`<details>`). Premier élément ouvert, un seul ouvert à la fois en option. Ouverture et fermeture en douceur (`--mrz-accordion-duration`, 0,35 s) ; jamais d'animation au défilement sur ses éléments, même en cascade |
-| Footer | Logo, phrase, bouton, colonnes de liens, réseaux sociaux, ligne du bas | Proposée seulement dans les sections globales, à l'emplacement « Footer » |
-| Global section | Une section globale existante | Pour réutiliser un bloc à un endroit précis |
+| Lien fléché | Style du bloc Bouton | Texte souligné suivi d'une flèche (« Voir tout », « Télécharger ») |
+| Surtitre | Style du bloc Paragraphe | Petite ligne au-dessus d'un titre |
+| Chiffre clé, avec ou sans compteur | Style du bloc Titre | Chiffre en grand ; le compteur le fait monter depuis 0 à l'écran |
+| Carte | Style du bloc Groupe | Bloc encadré (icône ou image, titre, texte, lien en bas). Plusieurs cartes : un Groupe en grille autour |
+| Accordéon | Style du bloc Groupe | Ses blocs Détails (questions) ne restent ouverts qu'un à la fois. Sans JavaScript |
+| Icône | Style du bloc Image | Un SVG prend la couleur du texte |
+| Mosaïque | Style du bloc Galerie | Images à leur format d'origine, en colonnes |
+| Liste de liens | Style du bloc Liste | Sans puces ni soulignement (footer) |
+| Première colonne collante | Style du bloc Colonnes | La première colonne reste à l'écran pendant que l'autre défile |
+| Animation au défilement | Panneau « MRZ Theme » des Groupe, Colonnes, Couverture, Média et texte, Galerie, Détails, Carrousel | Apparition vers le haut, fondu, zoom, cascade. Jamais sur le premier bloc, coupée si le visiteur limite les animations |
+| Parallaxe | Panneau « MRZ Theme » de la Couverture | L'image de fond défile moins vite que la page |
+| Vidéo sur mobile | Panneau « MRZ Theme » d'une Couverture vidéo | Par défaut, la vidéo ne se lit pas sur mobile : l'image de prévisualisation reste seule |
+| Sous-menu d'ancres | Bloc | Liens vers les sections ancrées (seulement celles renommées dans la Vue en liste, si l'une l'est), collé sous le header en option |
+| Bandeau défilant | Bloc | Textes (paragraphes) ou logos (images) qui défilent, avec bouton pause |
+| Carrousel | Bloc | Chaque bloc intérieur est une diapositive ; défilement automatique en option, avec bouton pause |
 
-Si l'option est cochée, le header est transparent sur toute page dont la première section a une image ou une vidéo de fond (une section sur mesure dont le nom contient `hero` compte aussi).
+- **Vidéo de fond** : une Couverture vidéo avec une **image de prévisualisation** (réglage de la Couverture). L'image s'affiche d'abord et reste seule sur mobile (sauf réglage), si le visiteur limite les animations ou économise ses données ; la vidéo se lit ensuite, avec un bouton pause.
+- **Lightbox** : une image ou une galerie liée à son fichier (« Lien vers : fichier média ») s'ouvre dans la lightbox du thème, comme les liens vers une image, une vidéo YouTube ou un fichier MP4 dans le texte.
+- **Formulaire, liste MRZ Display Post, carte MRZ Maps** : leur shortcode dans un bloc Code court.
+- Les couleurs, tailles de texte, espacements et dégradés proposés sont ceux du site : pas de couleur ni de taille libre, pour garder le contraste et l'unité du site.
 
-### Réglages communs
+### Ajouter un bloc ou une composition sur mesure
 
-Le Texte libre et les sections sur mesure qui les reprennent ont un groupe de réglages :
-
-| Réglage | Choix |
-| --- | --- |
-| Fond | Aucun, clair, sombre, l'une des quatre couleurs de la marque |
-| Espacement | Normal, compact, large, aucun |
-| Espace en haut, en bas | Comme l'espacement, ou réglé à part (aucun, compact, normal, large) |
-| Largeur | Conteneur, étroite (largeur de lecture : mentions légales, article), large, pleine largeur |
-| Ancre | Identifiant pour un lien `#ancre` dans un menu |
-| Hauteur | Automatique, grande (70 % de l'écran), plein écran ; contenu centré verticalement |
-| Image de fond | Vraie image derrière le contenu. Celle de la première section de la page se charge en priorité (image principale, LCP) |
-| Voile sur l'image | Sombre (texte clair), léger (texte clair, vérifier le contraste), sans voile (la section garde ses couleurs : image composée, motif) |
-| Dégradé | De la couleur de fond vers une seconde couleur de la palette, vers le bas, la droite ou en diagonale |
-| Animation au défilement | Aucune, apparition vers le haut, fondu, zoom, en cascade (éléments un par un, sauf dans un accordéon). Déclenchée quand l'élément entre à l'écran, puis jouée en entier ; jouée à l'envers en remontant, ou une seule fois (MRZ Theme > General) ; jamais sur la première section ; coupée si le visiteur limite les animations |
-| Parallaxe | Aucune, légère, moyenne : l'image de fond défile moins vite que la page |
-| Couleur des boutons | Celle du thème, ou une couleur de la palette pour les boutons pleins de la section (vérifier le contraste avec le fond) |
-| Couleur du surlignage | Celle du thème, ou une couleur de la palette pour le mot entre `<em>` des titres de la section et son surlignage |
-| Vidéo de fond | MP4 ou WebM, sans son, en boucle, avec bouton pause. L'image de fond s'affiche d'abord et reste seule sur mobile (sauf « Vidéo sur mobile »), si le visiteur limite les animations ou économise ses données |
-
-**Bannière de page** : un Texte libre en tête de page, titre en H1, image de fond, hauteur grande ou plein écran. Le header transparent suit tout seul.
-
-Les couleurs des fonds sont celles de MRZ Theme > Couleurs. Le texte posé sur une couleur de la marque prend Sombre ou Clair selon la couleur, automatiquement ; quand la charte en décide autrement, le réglage « Texte sur … » de la couleur l'impose.
-
-Le Texte libre a aussi :
-- un niveau de titre : H2 par défaut, H1 quand il ouvre la page (bannière, mentions légales) ;
-- un surtitre (petite ligne au-dessus du titre) et un alignement à gauche ou centré ;
-- deux boutons facultatifs, plein et à contour, sous le texte.
-
-Dans les titres des sections du parent, `<em>mot</em>` met un mot en couleur, `<strong>` le met en gras et `<br>` force un retour à la ligne.
-
-Les Cartes ont un nombre de cartes par ligne propre à la section (automatique, 2, 3, 4) et un style « chiffres clés » : le titre de la carte est le chiffre, affiché en grand, le texte sert de libellé. En option, les chiffres montent depuis 0 quand les cartes arrivent à l'écran (compteur).
-
-### Ajouter une section sur mesure
-
-Une section du site = un layout dans `acf-json/group_mrzchild_builder.json` de l'enfant (préfixe `mrzchild_`), son template `layouts/mrzchild-<nom>.php` et son CSS dans `css/<partie>.css` de l'enfant. La recette détaillée est dans [AGENTS.md](AGENTS.md). Une mise à jour du parent ne touche jamais ces sections.
+Une rangée de maquette faite de blocs du cœur devient une composition de l'enfant (`patterns/<nom>.php`). Seulement si aucun assemblage ne convient, un bloc de l'enfant (`blocks/<nom>/` : `block.json`, `render.php`, `index.js`), enregistré tout seul par le parent. La recette est dans [AGENTS.md](AGENTS.md). Une mise à jour du parent ne touche jamais les blocs ni les compositions de l'enfant.
 
 ## Réglages par page
 
@@ -132,35 +98,33 @@ Chaque page, article ou CPT a, dans la colonne de droite de son édition, une bo
 | Masquer le header | Masque le header et le menu mobile (landing page). Le body reçoit `mrz-no-header` |
 | Header | Défaut (réglage du Customizer), transparent ou non transparent, pour cette page seulement |
 
-- **Titre** : une page n'affiche jamais son titre, son contenu porte son propre `<h1>` (en général la première section). Un article affiche toujours le sien. Les pages faites d'un seul bloc ou shortcode (panier, commande, compte, mentions légales) ont donc besoin d'un `<h1>` dans leur contenu.
+- **Titre** : une page n'affiche jamais son titre, son contenu porte son propre `<h1>` (en général le premier bloc). Un article affiche toujours le sien. Les pages faites d'un seul bloc ou shortcode (panier, commande, compte, mentions légales) ont donc besoin d'un `<h1>` dans leur contenu.
 - **Footer** : c'est une section globale. Pour le retirer d'une page, l'exclure dans les conditions de la section (« Partout sauf sur… »).
 
 ## Sections globales
 
-**MRZ Theme > Global sections.** Une section globale se construit comme une page (même constructeur) et s'affiche :
-
-- **automatiquement sur tout le site**, à l'emplacement choisi (c'est ainsi qu'on fait le footer), ou
-- **à la main**, avec la section « Global section » dans une page (choisir alors « Manual insertion only »).
+**MRZ Theme > Global sections.** Une section globale se construit comme une page (éditeur de blocs) et s'affiche automatiquement à l'emplacement choisi (c'est ainsi qu'on fait le footer et le bandeau du haut), ou forme une colonne de mega menu (aucun emplacement). Un même bloc répété à la main dans quelques pages : une **composition synchronisée** de WordPress, pas une section globale.
 
 | Emplacement | Position |
 | --- | --- |
-| Top bar (above the header, hidden on scroll) | **Bandeau au-dessus du header** (« Livraison offerte dès… ») : il défile avec la page, le header sticky reste seul en haut ; sous un header transparent, le header descend sous le bandeau puis remonte. Immobile pendant les transitions de page, comme le header. Les mêmes sections s'affichent en haut du panneau du panier. Espacement réduit et texte plus petit d'office ; fond par le réglage Fond de la section (Texte libre ou Bandeau défilant). Rien ne s'affiche sans section |
+| Top bar (above the header, hidden on scroll) | **Bandeau au-dessus du header** (« Livraison offerte dès… ») : il défile avec la page, le header sticky reste seul en haut ; sous un header transparent, le header descend sous le bandeau puis remonte. Immobile pendant les transitions de page, comme le header. Les mêmes sections s'affichent en haut du panneau du panier. Espacement réduit et texte plus petit d'office ; fond par un Groupe de la couleur voulue. Rien ne s'affiche sans section |
 | Before the header / After the header | Autour du header |
 | Before the content / After the content | Au début ou à la fin du contenu principal |
 | Footer (the site footer) | **Le footer du site**, dans la balise `<footer>`. Le thème n'a pas d'autre footer |
 | Before the footer / After the footer | Avant ou après le footer |
+| Mobile menu: below the links | En bas du menu mobile |
 | WooCommerce: before the product list | Au-dessus de la liste des produits |
 | WooCommerce: after a product | Sous la fiche produit |
 
-**Où l'afficher** (pour une section placée à un emplacement) :
+**Où l'afficher** (boîte « Location and conditions », colonne de droite) :
 
 | Choix | Effet |
 | --- | --- |
 | Sur tout le site | Partout (par défaut) |
-| Seulement sur… | Uniquement sur les types de contenus et les pages choisis |
-| Partout sauf sur… | Partout, sauf sur les types de contenus et les pages choisis |
+| Seulement sur… | Uniquement sur les types de contenus et les contenus choisis |
+| Partout sauf sur… | Partout, sauf sur les types de contenus et les contenus choisis |
 
-Un type de contenu couvre ses contenus et ses pages de liste : « Articles » inclut le blog, les catégories et les étiquettes ; « Produits » inclut la boutique et les catégories de produits. « Pages précises » permet de viser une page, la page du blog ou la boutique.
+Un type de contenu couvre ses contenus et ses pages de liste : « Articles » inclut le blog, les catégories et les étiquettes ; « Produits » inclut la boutique et les catégories de produits. « Contenus précis » vise des pages par leur ID (séparés par des virgules) : une page, la page du blog, la boutique.
 
 La **priorité** ordonne plusieurs sections au même emplacement (10 par défaut, plus petit = plus haut). La colonne « Where it shows » de la liste résume où chaque section apparaît. Seules les sections publiées s'affichent.
 
@@ -186,7 +150,7 @@ Les écrans Compositions et Polices de Gutenberg sont retirés d'Apparence.
 | | Mot « Menu » écrit à côté de l'icône du bouton Menu | non |
 | | Header sticky | oui |
 | | Cacher le header en descendant : il glisse hors de l'écran, revient en remontant et en bas de la page (rend le header collant même si « Header sticky » est décoché ; reste visible quand il a le focus, qu'une recherche est ouverte ou que le menu mobile est ouvert) | non |
-| | Header transparent quand applicable (pages dont la première section a une image ou une vidéo de fond) | non |
+| | Header transparent quand applicable (pages qui commencent par une Couverture) | non |
 | | Recherche : icône qui déplie le formulaire de recherche (Échap ou clic ailleurs pour fermer) | non |
 | | Chercher dans : tout le site, les articles, les pages ou les produits (WooCommerce actif ; résultats affichés comme une page boutique), pour tous les formulaires de recherche et une recherche tapée dans l'adresse (`?s=`) | tout le site |
 | | Lien vers le compte : icône vers la page « Mon compte » de WooCommerce, à côté du panier | non |
@@ -272,7 +236,6 @@ Copier le fichier du parent dans l'enfant, au même chemin, puis le modifier :
 
 | Pour changer | Copier |
 | --- | --- |
-| Une section du parent | `layouts/mrz-<nom>.php` (ex. `mrz-text.php`) |
 | Le header | `parts/header/header-classic.php` ou `header-centered.php` |
 | Le menu mobile | `parts/mobile-menu/offcanvas.php` |
 | La carte d'un article dans les listes | `parts/content/content.php`, ou `content-{post_type}.php` pour un seul type |
@@ -304,37 +267,23 @@ Les icônes du header sont dans `assets/icons/` du parent : `cart.svg` (panier),
 ## Blog, CPT et plugins
 
 - **Blog et archives** : grille de cartes avec image, date et catégories, extrait, pagination, titres d'archive sans préfixe (« Actualités » plutôt que « Catégorie : Actualités »). Réglages dans MRZ Theme > Blog : articles par ligne sur ordinateur (2 ou 3, un seul sur mobile), extrait affiché ou non. Sur la page des articles et les catégories, les catégories s'affichent en cartouches entre le titre et les articles : « Tous » puis chaque catégorie qui a des articles, celle de la page en plein. Ce sont des liens vers les pages de catégorie, pas un filtre. Rien sous deux catégories. Variables `--mrz-blog-category-radius`, `--mrz-blog-categories-space`.
-- **Page des articles** (Réglages > Lecture) : si elle a des sections dans le constructeur, elles s'affichent au-dessus de la liste et portent le `h1` (comme la page Boutique), sur la première page de la liste seulement. Sans sections, son titre s'affiche en `h1`.
+- **Page des articles** (Réglages > Lecture) : si elle a un contenu en blocs, il s'affiche au-dessus de la liste et porte le `h1` (comme la page Boutique), sur la première page de la liste seulement. Sans contenu, son titre s'affiche en `h1`.
 - **Article seul** : date et catégories, titre, image à la une, contenu, étiquettes, navigation entre articles, commentaires. MRZ Theme > Blog > « Disposition de l'article seul » : classique (titre, puis image) ou bannière (l'image à la une en fond du haut de l'article, titre posé dessus avec le voile des images de section, header transparent par-dessus, même si le header transparent n'est pas activé). Un article sans image à la une reste en classique, les CPT aussi. Les liens vers les articles précédent et suivant se retirent dans MRZ Theme > Blog.
 - **CPT** : affichés comme les articles. Pour un rendu propre à un CPT, créer `parts/content/single-{post_type}.php` (et `content-{post_type}.php` pour sa carte) dans l'enfant.
 - **WooCommerce** : aucun template surchargé, donc rien à mettre à jour quand WooCommerce évolue. Les styles suivent les variables du thème. Icône du panier dans le header, avec le nombre d'articles, qui ouvre le panneau du panier ; icône du compte en option (MRZ Theme > Header). Réglages de la boutique dans MRZ Theme > Shop. Les pages Panier et Commande gardent les **blocs** de WooCommerce (pages créées ainsi à l'installation) : leur mise en page vient de WooCommerce, leurs boutons du thème (`.wp-element-button`, dans `assets/css/woocommerce.css`). Ne pas les remplacer par les anciens shortcodes. **Variations** : sur chaque attribut (Produits > Attributs > Modifier), champ « Type » : Menu déroulant (WooCommerce), Pastilles (texte, pour les tailles) ou Couleurs (ronds, pour les teintes ; une couleur par terme dans Configurer les termes). Les attributs propres à un seul produit restent en menu déroulant. Mon compte, visiteur : connexion seule, et inscription sur `?action=register` quand elle est ouverte (WooCommerce > Réglages > Comptes et confidentialité, « Autoriser les clients à créer un compte sur la page Mon compte »). Panier vide : le thème ne garde que le message et le lien vers la boutique (filtre `render_block_data`). Les boutons + et − du thème ne concernent que le panier en shortcode : le bloc Panier a les siens.
 - **Polylang** : sélecteur de langue dans le header et le menu mobile, dès que Polylang est actif.
-- **Gravity Forms**, **MRZ Display Post**, **MRZ Maps** : leurs shortcodes (`[gravityform]`, `[mrzdpe]`, `[mrzme]`), dans un Texte libre, un champ de section ou un widget.
+- **Gravity Forms**, **MRZ Display Post**, **MRZ Maps** : leurs shortcodes (`[gravityform]`, `[mrzdpe]`, `[mrzme]`), dans un bloc Code court ou un widget.
+- **Types de contenu et champs d'un site** : ACF, en JSON local dans `acf-json/` de l'enfant (règles dans `docs/ia/integrations.md`). ACF ne sert jamais à construire une page.
 
 ## Pour l'IA
 
-L'IA construit chaque site à partir de sa maquette : une section sur mesure par rangée (champs ACF, template, CSS) dans le thème enfant, puis les pages en remplissant le constructeur, jamais en HTML :
+L'IA construit chaque site à partir de sa maquette : les compositions du parent et, pour une rangée qu'elles ne couvrent pas, une composition ou un bloc de l'enfant ; puis les pages, en écrivant leur balisage de blocs dans `post_content` (comme l'éditeur l'enregistre), validé avant enregistrement :
 
-```php
-update_field(
-	'field_mrz_builder',
-	array(
-		array(
-			'acf_fc_layout' => 'mrz_text',
-			'title'         => 'Titre de la page',
-			'title_tag'     => 'h1',
-			'settings'      => array( 'background_image' => 123, 'height' => 'large' ),
-		),
-		array(
-			'acf_fc_layout' => 'mrz_text',
-			'content'       => '<p>Texte libre.</p>',
-		),
-	),
-	$post_id
-);
+```bash
+npm run validate -- page.html
 ```
 
-La recette d'une section, les noms des champs et les règles du constructeur sont dans [AGENTS.md](AGENTS.md). Tout ce que l'IA construit reste visible et modifiable dans l'admin.
+Blocs, styles, réglages, compositions et balisage de référence : [docs/ia/blocs.md](docs/ia/blocs.md). Règles : [AGENTS.md](AGENTS.md). Tout ce que l'IA construit reste visible et modifiable dans l'éditeur.
 
 ## Faire évoluer le thème parent
 
@@ -349,24 +298,26 @@ npm run build
 
 - **Recompiler avant chaque commit** qui touche un template PHP ou `src/css/` : Tailwind ne garde que les classes trouvées dans les fichiers. `dist/main.css` est commité.
 - Une classe Tailwind s'écrit en entier dans le code (pas `'md:grid-cols-' . $n`), sinon Tailwind ne la voit pas.
-- Le JS (`assets/js/`) et `assets/css/woocommerce.css` ne passent par aucun build.
-- **Traductions** : chaînes source en anglais, traduction française dans `languages/fr_FR.po` et `fr_FR.mo`. Après un ajout ou une modification de chaîne : régénérer le `.pot` (`wp i18n make-pot . languages/mrz-theme.pot --exclude=node_modules,lib,dist,src --skip-js`), compléter `fr_FR.po`, puis `wp i18n make-mo languages/fr_FR.po languages/`.
-- **Champs ACF** : sur le site de développement, définir `define( 'MRZ_THEME_DEV', true );` dans `wp-config.php`. Les modifications des groupes du parent (`group_mrz_*`) s'enregistrent alors dans `acf-json/` du thème. Sans cette constante (sites clients), elles ne s'écrivent jamais dans le parent.
+- Le JS (`assets/js/`, l'éditeur et les blocs compris) et `assets/css/woocommerce.css` ne passent par aucun build.
+- **Valider un balisage de blocs** : `npm run validate -- fichier.html` (`tools/validate-blocks.cjs`, paquets officiels de l'éditeur ; outil de développement, exclu des releases).
+- **Compositions** : WordPress garde leur liste en cache jusqu'au changement de version du thème. Après l'ajout d'une composition sur MRZ-Dev : `wp eval 'wp_get_theme( get_template() )->delete_pattern_cache();'`.
+- **Traductions** : chaînes source en anglais, traduction française dans `languages/fr_FR.po` et `fr_FR.mo`. Après un ajout ou une modification de chaîne : régénérer le `.pot` (`wp i18n make-pot . languages/mrz-theme.pot --exclude=node_modules,lib,dist,src,tools`), compléter `fr_FR.po`, puis `wp i18n make-mo languages/fr_FR.po languages/` et `wp i18n make-json languages/fr_FR.po --no-purge` (traductions des scripts de l'éditeur et des blocs).
 - **Version** : `Version:` dans `style.css` et `MRZ_THEME_VERSION` dans `functions.php`, toujours identiques.
 ### Publier une mise à jour
 
 Les sites se mettent à jour depuis les releases GitHub du dépôt, grâce à [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) (`lib/`, branché dans `inc/updater.php`).
 
-1. **Version** : monter `Version:` dans `style.css` et `MRZ_THEME_VERSION` dans `functions.php`. Premier chiffre si un nom utilisé par les enfants casse (fonction `mrz_theme_*`, classe `.mrz-`, variable, hook, section `mrz_`), deuxième pour un ajout, troisième pour une correction.
+1. **Version** : monter `Version:` dans `style.css` et `MRZ_THEME_VERSION` dans `functions.php`. Premier chiffre si un nom utilisé par les enfants ou les pages casse (fonction `mrz_theme_*`, classe `.mrz-`, variable, hook, bloc `mrz/`, style de bloc, composition), deuxième pour un ajout, troisième pour une correction.
 2. **CHANGELOG.md** : déplacer « Non publié » sous le numéro de version, avec la date. Les notes de la release reprennent ce bloc.
-3. **Build** : `npm run build`, et `wp mrz-theme sections --check` (la fiche `docs/ia/sections.json` suit `inc/builder-sections.php` ; sinon `--write` et commiter le JSON). Commiter, pousser `main`.
+3. **Build** : `npm run build`. Commiter, pousser `main`.
 4. **Recette sur MRZ-Dev**, connecté en administrateur, en desktop et en mobile :
-   - la **page d'accueil** de MRZ-Dev, qui sert de recette : titres, texte, listes, boutons et lien fléché sur chaque fond, cartes en grille et en carrousel (flèches, points, pause, glissé au doigt), ancre sous le header, formulaire, liste MRZ Display Post dans un Texte libre (la liste s'affiche, aucun JSON en clair), MRZ Maps, HTML brut ;
-   - accueil, une page en Texte libre, un article, une catégorie, une recherche (un mot qui n'est que dans une section trouve la page, avec un extrait), une 404 (vrai statut 404) ;
+   - la **page d'accueil** de MRZ-Dev, qui sert de recette : titres, texte, listes, citation, boutons et lien fléché sur chaque fond, animations, vidéo de fond (bouton pause), parallaxe, dégradé, chiffres clés avec compteur, cartes en grille et en carrousel (flèches, points, pause, glissé au doigt), galeries (grille, carrousel, mosaïque, lightbox), bandeau défilant, accordéon, sous-menu d'ancres collé sous le header, ancre sous le header, formulaire, MRZ Display Post, MRZ Maps, HTML brut ;
+   - **dans l'éditeur** : l'accueil et une page créée depuis un modèle s'ouvrent sans bloc invalide, l'éditeur a les couleurs et polices du site ;
+   - accueil, une page de texte, un article, une catégorie, une recherche, une 404 (vrai statut 404) ;
    - boutique, fiche produit (galerie dans ses cinq dispositions, zoom, variations, accordéons, + et −), ajout au panier sans rechargement (la pastille se met à jour, le panneau s'ouvre), panneau du panier (clavier, Échap, suppression d'un article, panier vide), panier, commande, compte ;
    - menu mobile (ouverture, Échap, sous-menus), sous-menus desktop (survol, Tab puis Échap, appui sur tablette), recherche du header, footer ;
    - **site sombre** : dans le Customizer, régler « Fond du site » sur une couleur sombre et repasser la page Recette en aperçu, sans publier (texte de chaque fond de section, formulaire dans une section claire, header transparent, image de fond) ;
-   - **bilingue** (Beta-Bird, Polylang) : sélecteur de langue, footer et section globale insérée à la main dans chaque langue, 404 dans chaque langue ;
+   - **bilingue** (site de test Polylang) : sélecteur de langue, footer et bandeau du haut dans chaque langue, 404 dans chaque langue ;
    - aucune nouvelle ligne dans `wp-content/debug.log`.
 5. **Release** : un tag égal à la version précédée de `v`, les notes tirées du CHANGELOG :
 
@@ -374,14 +325,13 @@ Les sites se mettent à jour depuis les releases GitHub du dépôt, grâce à [P
    GH_TOKEN=$(gh auth token --user m0r3z) gh release create v0.4.0 --title "0.4.0" --notes-file notes.md
    ```
 
-6. **Premier site** : lancer la mise à jour sur un site de test qui n'est pas une copie Git (Beta-Bird, Beta-Sonny ou `dev.m0r3z.com/mrz-dev`), refaire la recette rapide, puis seulement les autres sites, depuis ManageWP. Chaque site affiche « Mise à jour disponible » dans les 12 heures, ou tout de suite depuis **Tableau de bord > Mises à jour**.
+6. **Premier site** : lancer la mise à jour sur un site de test qui n'est pas une copie Git, refaire la recette rapide, puis seulement les autres sites, depuis ManageWP. Chaque site affiche « Mise à jour disponible » dans les 12 heures, ou tout de suite depuis **Tableau de bord > Mises à jour**.
 
 - Le zip téléchargé est celui que GitHub génère pour la release : les fichiers listés dans `.gitattributes` (`package.json`…) en sont exclus.
 - Une release marquée « pre-release » est ignorée par les sites.
 - Sans aucune release, les sites lisent la version de `style.css` sur `main` : ne monter la version qu'au moment de publier.
 - Une copie de travail Git (site de développement) ne cherche jamais de mise à jour : elle écraserait le dépôt.
 - La mise à jour n'est détectée que sur un site où le thème est actif (directement ou par son enfant) : le contrôle est chargé par son `functions.php`. Pour tester sur un site de démo, activer le thème le temps du test.
-- Première mise à jour testée le 16/11/2026 sur `dev.local` : 0.1.0 → 0.2.0 par le système de mise à jour de WordPress, nom du dossier conservé, fichiers de développement absents.
 - Le thème enfant n'est jamais mis à jour à distance.
 
 ### Organisation des fichiers
@@ -389,55 +339,37 @@ Les sites se mettent à jour depuis les releases GitHub du dépôt, grâce à [P
 ```
 mrz-theme/
 ├── functions.php        chargeur, aucune logique
-├── inc/                 options, setup, assets, admin, customizer, template-tags,
-│                        builder (moteur), builder-sections (sections du parent),
-│                        global-sections, page-options, blog, search (texte des sections
-│                        pour la recherche et l'extrait), modules, carousel, lightbox,
-│                        video, woocommerce, woocommerce-swatches, updater,
-│                        cli (wp mrz-theme sections, chargé sous WP-CLI seulement)
-├── docs/ia/             fiches pour l'IA ; sections.json généré par wp mrz-theme sections
-├── acf-json/            groupe de champs des sections globales (emplacement, conditions)
-├── layouts/             sections du parent : mrz-text, mrz-html, mrz-global-section,
-│                        mrz-cards, mrz-footer, mrz-gallery, mrz-split, mrz-accordion,
-│                        mrz-anchors, mrz-marquee
+├── theme.json           réglages de l'éditeur de blocs (palette injectée depuis le Customizer)
+├── inc/                 options, setup, page-options, assets, customizer, template-tags,
+│                        content (contenu en blocs hors de la boucle, premier bloc),
+│                        editor (palette, dégradés, styles dans l'éditeur, blocs proposés),
+│                        blocks (blocs sur mesure, styles et réglages de bloc, rendus retouchés),
+│                        carousel, video, lightbox, modules, global-sections, blog, search,
+│                        woocommerce, woocommerce-swatches, updater
+├── blocks/              blocs sur mesure : anchors, marquee, carousel (block.json, render.php,
+│                        index.js sans build)
+├── patterns/            compositions et modèles de page
+├── docs/ia/             fiches pour l'IA (blocs, variables, composants, intégrations)
 ├── parts/               header/ (classic, centered, left, split), mobile-menu/, content/
-├── src/css/             tokens.css (variables), base.css, components.css,
+├── src/css/             tokens.css (variables), base.css, components.css, blocks.css (hors couche),
 │                        gravity-forms.css, main.css (entrée)
 ├── dist/main.css        CSS compilé, commité
-├── assets/js/           main, motion, carousel, lightbox, video, counter, marquee,
-│                        anchors, shop (chacun chargé seulement où il sert)
+├── assets/js/           main, editor (éditeur), motion, carousel, lightbox, video, counter,
+│                        marquee, anchors, shop (chacun chargé seulement où il sert)
 ├── assets/css/          woocommerce.css (sans build)
 ├── assets/icons/        SVG du header et du menu d'admin
-├── languages/           traduction française de l'admin
+├── languages/           traduction française (admin, éditeur, blocs)
 ├── lib/                 Plugin Update Checker (mises à jour par GitHub)
+├── tools/               validate-blocks.cjs (validation du balisage, exclu des releases)
 └── AGENTS.md            règles pour l'IA
 ```
 
 ## État et feuille de route
 
-**Version publiée : 0.20.1 (02/12/2026).** Détail des changements dans [CHANGELOG.md](CHANGELOG.md).
+**Version : 0.1.0, non publiée.** Issue de MRZ Theme Experience 0.20.1 (historique Git conservé), passée à l'éditeur de blocs le 05/12/2026. Détail dans [CHANGELOG.md](CHANGELOG.md).
 
-**Aucun site en production** : le thème tourne sur MRZ-Dev (où vit le dépôt), sur les sites de test Beta-Bird (Energies Réunion, bilingue), Beta-Sonny (Morez, site sombre) et la copie en ligne `https://dev.m0r3z.com/mrz-dev/`, et sur trois sites clients en construction : Le Monde de la Glace (le premier à mettre en ligne), Domaine des Manguiers et Kayamb. Les nouveaux sites partent du starter `starter-mrz-theme`. Tant qu'aucun n'est en ligne, un changement cassant ne demande aucune migration.
+Le thème tourne sur MRZ-Dev, où vit le dépôt ; l'accueil (page 7) sert de recette. Les sites déjà construits avec MRZ Theme Experience (Le Monde de la Glace, Domaine des Manguiers, Kayamb, Beta-Sonny, Beta-Bird) restent sur lui. Les nouveaux sites partiront de MRZ Theme.
 
-En place : éditeur classique, constructeur (sections du parent injectées, sections sur mesure dans l'enfant), sections globales avec conditions (dont le footer), réglages par page, menu MRZ Theme sur le Customizer, header en cinq dispositions (classique, centré, menu à gauche, logo centré, bouton Menu à gauche), collant ou caché en descendant, avec mega menu, menu secondaire, recherche (limitable aux articles, pages ou produits), compte et panier, menu mobile en quatre styles, dix sections du parent (dont Galerie, Texte et média, Accordéon, Sous-menu d'ancres, Bandeau défilant), animations au défilement, parallaxe, lightbox, carrousel, vidéo de fond, transitions de page, couleurs de la charte dans le Customizer (quatre couleurs de marque, sombre, clair, bordures) et filtres d'icônes qui les suivent, variables partagées (texte, boutons, champs, menus), style par défaut des tableaux du texte, Gravity Forms et WooCommerce (panneau du panier, variations en pastilles ou couleurs, compte, fil d'Ariane) branchés sur ces variables, traduction française, mises à jour par les releases GitHub (testées sur `dev.local`).
+En place : éditeur de blocs verrouillé par `theme.json` (palette du Customizer, dégradés, tailles et espacements du thème), blocs du cœur aux couleurs du thème, styles de bloc, animations et parallaxe, vidéo de fond conforme, trois blocs sur mesure, compositions et modèles de page, sections globales en blocs (footer, bandeau du haut, colonnes de mega menu), header, menus, transitions de page, lightbox, carrousel, blog, WooCommerce, Gravity Forms, Polylang, mises à jour par les releases GitHub.
 
-**1.0** : les deux petits restes ci-dessous, un audit Lighthouse et RGAA des pages WooCommerce, Theme Check (point 9), puis la mise en ligne de Le Monde de la Glace (point 8). Polylang (point 1) attend la suite.
-
-À faire, chacun comme un chantier à part :
-
-1. **Polylang** : reporté après la 1.0. Passer une recette sur Beta-Bird, en bilingue. Déjà en place depuis le site test Energies Réunion : sections globales traduisibles d'office, section insérée à la main et page 404 prises dans la langue courante, sélecteur compatible Polylang 3.9 (codes, drapeaux ou les deux). Reste à vérifier les conditions des sections globales sur des pages d'une seule langue.
-2. ~~**Menus du header**~~ : fait après la 0.3.0 (sous-menus au survol, au clavier, au toucher, retournés au bord de l'écran, variables `--mrz-submenu-*`).
-3. ~~**WooCommerce**~~ : fait en 0.8 (réglages Boutique, panneau du panier, ajout sans rechargement, accordéons, galerie, compte). À proposer ensuite : barre « livraison offerte » dans le panneau, bouton d'ajout collant sur mobile.
-4. ~~**Blog (0.9)**~~ : fait en 0.9. Customizer > MRZ Theme > Blog : article seul classique ou en bannière (titre sur l'image, header transparent), articles par ligne (2 ou 3), extrait affiché ou non ; sections de la page des articles au-dessus de la liste. Reste à voir à l'usage : sections propres aux catégories, choix de la disposition article par article.
-5. ~~**JS, en modules chargés seulement sur les pages qui s'en servent**~~ : faits en 0.6 (lightbox et galerie, vidéo de fond) ; carrousel fait après la 0.3.0.
-6. ~~**V2**~~ : animations au défilement et parallaxe faites en 0.6 (déclenchées par `motion.js` depuis la 0.8.4, parallaxe en CSS seul) ; mega menu fait en 0.5, avec les sections globales en colonne en 0.5.1.
-7. ~~**0.7, sections d'appoint**~~ : faites (sous-menu d'ancres, bandeau défilant, compteur ; séparateurs de forme abandonnés). Abandonné pour le parent : la fenêtre pop-up (ce sera un plugin à part), la transition d'élément partagé et la révélation circulaire (dans l'enfant du site qui les veut).
-8. **Premier site client (1.0)** : Le Monde de la Glace. Vérifier que ManageWP détecte et lance la mise à jour du thème. À trancher avant : `<h1>` absent des pages Panier, Commande, Mon compte et remerciement (RGAA), titres des produits similaires en `h2` sous un titre `h2`.
-9. **Theme Check (1.0)** : passer le plugin avant la 1.0.
-10. **Favicon pour les moteurs** (plus tard, relevé le 02/12/2026 sur Kayamb) : WordPress n'a pas de vrai fichier à `/favicon.ico`, il renvoie vers l'icône du site en PNG. Bing affiche parfois mal ce favicon, cause non confirmée. Servir un vrai `favicon.ico` (16, 32, 48) tiré de l'icône du site, et générer les tailles 32, 180, 192 et 270 quand l'icône est réglée hors Customizer (en CLI, seul le PNG d'origine est utilisé). À vérifier d'abord sur un site en production où Bing ne l'affiche pas.
-
-Petits restes, à traiter dans la 1.0 :
-- **Bordure des champs sur les fonds de couleur** (RGAA, contraste des composants) : sur une section sombre ou colorée, `--color-border` peut se confondre avec le fond. Prendre une bordure tirée du texte de la section (`color-mix()` de `--color-text`) quand `--mrz-field-border` n'est pas réglée.
-- **Mobile, connecté** : une bande de page apparaît au-dessus du header sticky au défilement.
-
-Pas prévu dans le parent : le suivi (GTM, Consent Mode) et le bandeau cookies, confiés au plugin **MRZ Cookies Exp** (`mrz-cookies-exp`, en développement) ; d'autres variantes de header et les effets de survol. Ils se font dans le thème enfant, en CSS, site par site. Le parent porte les comportements (sticky, menus, accessibilité, JS, intégrations) ; l'enfant porte l'apparence. Un ajout qui revient sur trois sites remonte dans le parent.
+Avant la première release : vérification dans l'éditeur, audit Lighthouse et RGAA de la recette, dépôt public `m0r3z/mrz-theme`, starter sur MRZ Theme. Feuille de route complète : `_AI/projets/mrz-theme/PLAN.md` (cerveau de l'agence).

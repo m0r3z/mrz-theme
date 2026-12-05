@@ -7,3 +7,4 @@ package-lock.json export-ignore
 src/ export-ignore
 # AGENTS.md, docs/ et README.md restent dans le zip : l'AGENTS.md de chaque enfant
 # renvoie à ../mrz-theme/AGENTS.md et à ses fiches docs/ia/ sur le site.
+/tools export-ignore
