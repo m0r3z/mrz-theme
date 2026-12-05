@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (05/12/2026)
+
+- Émojis de WordPress coupés sur le site : plus de script de détection ni de style en ligne, plus d'images de s.w.org dans les flux et les e-mails, plus de préchargement de ce domaine. Les navigateurs affichent les émojis eux-mêmes ; l'administration ne change pas.
+
 ## 0.1.0 (05/12/2026)
 
 Premier état de MRZ Theme, issu de MRZ Theme Experience 0.20.1 (historique Git conservé).

@@ -81,6 +81,21 @@ function mrz_theme_dequeue_block_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'mrz_theme_dequeue_block_styles', 100 );
 
+/*
+ * Émojis : le navigateur les affiche lui-même. WordPress n'imprime plus son script de
+ * détection ni son style sur le site, ne les remplace plus par des images de s.w.org dans
+ * les flux et les e-mails, et ne précharge plus ce domaine. L'administration ne change pas.
+ */
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'embed_head', 'print_emoji_detection_script' );
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+remove_action( 'wp_print_styles', 'print_emoji_styles' ); // Ancien branchement, que wp_enqueue_emoji_styles() retirait lui-même.
+remove_action( 'enqueue_embed_scripts', 'wp_enqueue_emoji_styles' );
+remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+add_filter( 'emoji_svg_url', '__return_false' );
+
 /**
  * Classes du body selon les options.
  *
