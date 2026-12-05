@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (en cours)
+## 0.1.0 (05/12/2026)
 
 Premier état de MRZ Theme, issu de MRZ Theme Experience 0.20.1 (historique Git conservé).
 
