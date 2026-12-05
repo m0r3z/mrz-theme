@@ -2,20 +2,24 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MRZ Theme 0.19.0\n"
+"Project-Id-Version: MRZ Theme 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/mrz-theme\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T11:28:40+00:00\n"
+"POT-Creation-Date: 2026-12-05T19:06:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: mrz-theme\n"
 
 #. Theme Name of the theme
 #: style.css
+#: inc/admin.php:42
+#: inc/admin.php:43
+#: inc/customizer.php:241
+#: inc/page-options.php:61
 msgid "MRZ Theme"
 msgstr ""
 
@@ -26,7 +30,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css
-msgid "Thème classique ultra léger pour les sites de l'Agence Double A : éditeur classique, constructeur ACF Flexible Content, Tailwind CSS v4."
+msgid "Thème classique ultra léger pour les sites de l'Agence Double A : éditeur de blocs (Gutenberg) verrouillé par theme.json, blocs sur mesure, Tailwind CSS v4. Sans ACF."
 msgstr ""
 
 #. Author of the theme
@@ -39,16 +43,25 @@ msgstr ""
 msgid "https://doublea.io"
 msgstr ""
 
-#: 404.php:23
+#: 404.php:19
 msgid "Page not found"
 msgstr ""
 
-#: 404.php:24
+#: 404.php:20
 msgid "The page you are looking for does not exist or has moved."
 msgstr ""
 
-#: 404.php:26
+#: 404.php:22
 msgid "Back to home"
+msgstr ""
+
+#: blocks/anchors/render.php:28
+msgid "On this page"
+msgstr ""
+
+#: blocks/marquee/render.php:84
+#: inc/modules.php:21
+msgid "Pause the scrolling band"
 msgstr ""
 
 #. translators: %d: number of comments.
@@ -67,13 +80,6 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
-#: inc/admin.php:42
-#: inc/admin.php:43
-#: inc/customizer.php:241
-#: inc/page-options.php:62
-msgid "MRZ Theme"
-msgstr ""
-
 #: inc/admin.php:53
 #: inc/admin.php:54
 msgid "Theme options"
@@ -81,6 +87,52 @@ msgstr ""
 
 #: inc/assets.php:71
 msgid "Open submenu"
+msgstr ""
+
+#: inc/blocks.php:55
+msgid "Arrow link"
+msgstr ""
+
+#: inc/blocks.php:56
+msgid "Eyebrow"
+msgstr ""
+
+#: inc/blocks.php:58
+msgid "Key figure"
+msgstr ""
+
+#: inc/blocks.php:59
+msgid "Key figure (count up)"
+msgstr ""
+
+#: inc/blocks.php:62
+msgid "Card"
+msgstr ""
+
+#: inc/blocks.php:63
+msgid "Accordion (one open at a time)"
+msgstr ""
+
+#: inc/blocks.php:65
+msgid "Icon (text color)"
+msgstr ""
+
+#: inc/blocks.php:66
+msgid "Masonry"
+msgstr ""
+
+#: inc/blocks.php:67
+msgid "Link list"
+msgstr ""
+
+#: inc/blocks.php:68
+msgid "Sticky first column"
+msgstr ""
+
+#: inc/blocks.php:233
+#: inc/video.php:31
+#: inc/video.php:63
+msgid "Pause the background video"
 msgstr ""
 
 #: inc/blog.php:20
@@ -131,807 +183,6 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: inc/builder-sections.php:26
-#: inc/builder-sections.php:69
-#: inc/builder-sections.php:210
-#: inc/builder-sections.php:226
-#: inc/builder-sections.php:292
-#: inc/builder-sections.php:709
-#: inc/woocommerce.php:258
-msgid "None"
-msgstr ""
-
-#: inc/builder-sections.php:27
-#: inc/customizer.php:74
-#: inc/customizer.php:284
-msgid "Light"
-msgstr ""
-
-#: inc/builder-sections.php:28
-#: inc/customizer.php:73
-#: inc/customizer.php:285
-msgid "Dark"
-msgstr ""
-
-#: inc/builder-sections.php:29
-#: inc/customizer.php:69
-msgid "Primary color"
-msgstr ""
-
-#: inc/builder-sections.php:30
-#: inc/customizer.php:70
-msgid "Secondary color"
-msgstr ""
-
-#: inc/builder-sections.php:31
-#: inc/customizer.php:71
-msgid "Tertiary color"
-msgstr ""
-
-#: inc/builder-sections.php:32
-#: inc/customizer.php:72
-msgid "Quaternary color"
-msgstr ""
-
-#: inc/builder-sections.php:47
-msgid "Section settings"
-msgstr ""
-
-#: inc/builder-sections.php:54
-#: inc/builder-sections.php:539
-msgid "Background"
-msgstr ""
-
-#: inc/builder-sections.php:63
-msgid "Spacing"
-msgstr ""
-
-#: inc/builder-sections.php:66
-#: inc/builder-sections.php:294
-#: inc/builder-sections.php:983
-msgid "Normal"
-msgstr ""
-
-#: inc/builder-sections.php:67
-#: inc/builder-sections.php:293
-msgid "Compact"
-msgstr ""
-
-#: inc/builder-sections.php:68
-#: inc/builder-sections.php:295
-msgid "Large"
-msgstr ""
-
-#: inc/builder-sections.php:77
-msgid "Width"
-msgstr ""
-
-#: inc/builder-sections.php:80
-msgid "Container"
-msgstr ""
-
-#: inc/builder-sections.php:81
-msgid "Narrow (reading width)"
-msgstr ""
-
-#: inc/builder-sections.php:82
-msgid "Wide"
-msgstr ""
-
-#: inc/builder-sections.php:83
-msgid "Full width"
-msgstr ""
-
-#: inc/builder-sections.php:91
-#: inc/builder-sections.php:908
-msgid "Anchor"
-msgstr ""
-
-#: inc/builder-sections.php:98
-msgid "Top spacing"
-msgstr ""
-
-#: inc/builder-sections.php:107
-msgid "Bottom spacing"
-msgstr ""
-
-#: inc/builder-sections.php:116
-msgid "Height"
-msgstr ""
-
-#: inc/builder-sections.php:119
-msgid "Automatic (content)"
-msgstr ""
-
-#: inc/builder-sections.php:120
-msgid "Large (70% of the screen)"
-msgstr ""
-
-#: inc/builder-sections.php:121
-#: inc/customizer.php:146
-msgid "Full screen"
-msgstr ""
-
-#: inc/builder-sections.php:129
-msgid "Image overlay"
-msgstr ""
-
-#: inc/builder-sections.php:132
-msgid "Dark overlay, light text"
-msgstr ""
-
-#: inc/builder-sections.php:133
-msgid "Light overlay, light text"
-msgstr ""
-
-#: inc/builder-sections.php:134
-msgid "No overlay, section colors"
-msgstr ""
-
-#: inc/builder-sections.php:142
-msgid "Background image"
-msgstr ""
-
-#: inc/builder-sections.php:146
-msgid "Shown behind the content. On the first section of the page, it loads first (main image of the page)."
-msgstr ""
-
-#: inc/builder-sections.php:151
-msgid "Background video"
-msgstr ""
-
-#: inc/builder-sections.php:152
-msgid "MP4 or WebM, muted and looped, with a pause button. Always set a background image too: it is shown first, while the video loads, and stays alone on mobile."
-msgstr ""
-
-#: inc/builder-sections.php:161
-msgid "Video on mobile"
-msgstr ""
-
-#: inc/builder-sections.php:164
-msgid "Also play the video on small screens (more data)"
-msgstr ""
-
-#: inc/builder-sections.php:170
-msgid "Gradient"
-msgstr ""
-
-#: inc/builder-sections.php:173
-msgid "From the background color to a second color"
-msgstr ""
-
-#: inc/builder-sections.php:180
-msgid "Gradient to"
-msgstr ""
-
-#: inc/builder-sections.php:182
-#: inc/customizer.php:67
-msgid "Site background"
-msgstr ""
-
-#: inc/builder-sections.php:185
-#: inc/builder-sections.php:200
-msgid "Used only when Gradient is on."
-msgstr ""
-
-#: inc/builder-sections.php:191
-msgid "Gradient direction"
-msgstr ""
-
-#: inc/builder-sections.php:194
-#: inc/customizer.php:580
-msgid "Downward"
-msgstr ""
-
-#: inc/builder-sections.php:195
-#: inc/builder-sections.php:996
-#: inc/customizer.php:582
-msgid "To the right"
-msgstr ""
-
-#: inc/builder-sections.php:196
-msgid "Diagonal"
-msgstr ""
-
-#: inc/builder-sections.php:206
-msgid "Animation on scroll"
-msgstr ""
-
-#: inc/builder-sections.php:207
-msgid "Never on the first section of the page. Off for visitors who limit animations."
-msgstr ""
-
-#: inc/builder-sections.php:211
-msgid "Appear upward"
-msgstr ""
-
-#: inc/builder-sections.php:212
-msgid "Fade in"
-msgstr ""
-
-#: inc/builder-sections.php:213
-msgid "Zoom in"
-msgstr ""
-
-#: inc/builder-sections.php:214
-msgid "Cascade (items one after another)"
-msgstr ""
-
-#: inc/builder-sections.php:222
-msgid "Parallax"
-msgstr ""
-
-#: inc/builder-sections.php:223
-msgid "The background image scrolls slower than the page."
-msgstr ""
-
-#: inc/builder-sections.php:227
-msgid "Subtle"
-msgstr ""
-
-#: inc/builder-sections.php:228
-msgid "Medium"
-msgstr ""
-
-#: inc/builder-sections.php:236
-msgid "Button color"
-msgstr ""
-
-#: inc/builder-sections.php:237
-msgid "Filled buttons of the section. Check the contrast with the background."
-msgstr ""
-
-#: inc/builder-sections.php:239
-#: inc/builder-sections.php:250
-msgid "Theme default"
-msgstr ""
-
-#: inc/builder-sections.php:246
-msgid "Highlight color"
-msgstr ""
-
-#: inc/builder-sections.php:248
-msgid "Word between <em> and </em> in the titles of the section."
-msgstr ""
-
-#: inc/builder-sections.php:265
-msgid "Put a word between <em> and </em> to color it; <br> for a line break."
-msgstr ""
-
-#: inc/builder-sections.php:291
-msgid "Same as spacing"
-msgstr ""
-
-#: inc/builder-sections.php:311
-msgid "Section settings (to clone)"
-msgstr ""
-
-#: inc/builder-sections.php:330
-msgid "Free text"
-msgstr ""
-
-#: inc/builder-sections.php:336
-#: inc/builder-sections.php:576
-msgid "Eyebrow"
-msgstr ""
-
-#: inc/builder-sections.php:343
-#: inc/builder-sections.php:926
-msgid "Alignment"
-msgstr ""
-
-#: inc/builder-sections.php:346
-#: inc/builder-sections.php:672
-#: inc/builder-sections.php:929
-msgid "Left"
-msgstr ""
-
-#: inc/builder-sections.php:347
-#: inc/builder-sections.php:696
-#: inc/builder-sections.php:930
-msgid "Centered"
-msgstr ""
-
-#: inc/builder-sections.php:355
-#: inc/builder-sections.php:532
-#: inc/builder-sections.php:582
-#: inc/builder-sections.php:1057
-msgid "Title"
-msgstr ""
-
-#: inc/builder-sections.php:363
-#: inc/builder-sections.php:590
-msgid "Title level"
-msgstr ""
-
-#: inc/builder-sections.php:364
-#: inc/builder-sections.php:591
-msgid "One H1 per page."
-msgstr ""
-
-#: inc/builder-sections.php:373
-#: inc/builder-sections.php:548
-#: inc/builder-sections.php:600
-#: inc/builder-sections.php:711
-#: inc/builder-sections.php:902
-#: inc/builder-sections.php:956
-msgid "Text"
-msgstr ""
-
-#: inc/builder-sections.php:382
-#: inc/builder-sections.php:609
-#: inc/builder-sections.php:1041
-msgid "Button"
-msgstr ""
-
-#: inc/builder-sections.php:390
-#: inc/builder-sections.php:617
-msgid "Second button"
-msgstr ""
-
-#: inc/builder-sections.php:401
-msgid "Raw HTML"
-msgstr ""
-
-#: inc/builder-sections.php:407
-msgid "HTML code"
-msgstr ""
-
-#: inc/builder-sections.php:409
-msgid "Displayed as is, scripts included. Reserved for administrators."
-msgstr ""
-
-#: inc/builder-sections.php:418
-#: inc/builder-sections.php:513
-msgid "Cards"
-msgstr ""
-
-#: inc/builder-sections.php:424
-#: inc/builder-sections.php:728
-#: inc/builder-sections.php:795
-msgid "Section title"
-msgstr ""
-
-#: inc/builder-sections.php:425
-#: inc/builder-sections.php:796
-msgid "Optional. Also names the carousel for screen readers."
-msgstr ""
-
-#: inc/builder-sections.php:432
-#: inc/builder-sections.php:821
-msgid "Display"
-msgstr ""
-
-#: inc/builder-sections.php:435
-#: inc/builder-sections.php:824
-msgid "Grid"
-msgstr ""
-
-#: inc/builder-sections.php:436
-#: inc/builder-sections.php:826
-msgid "Carousel"
-msgstr ""
-
-#: inc/builder-sections.php:444
-msgid "Autoplay"
-msgstr ""
-
-#: inc/builder-sections.php:445
-msgid "Every 5 seconds, with a pause button."
-msgstr ""
-
-#: inc/builder-sections.php:462
-msgid "Cards per row"
-msgstr ""
-
-#: inc/builder-sections.php:463
-msgid "On a large screen. Automatic: the site setting."
-msgstr ""
-
-#: inc/builder-sections.php:466
-#: inc/builder-sections.php:838
-msgid "Automatic"
-msgstr ""
-
-#: inc/builder-sections.php:477
-msgid "Card style"
-msgstr ""
-
-#: inc/builder-sections.php:478
-msgid "Key figures: the card title is the figure, shown large."
-msgstr ""
-
-#: inc/builder-sections.php:481
-msgid "Standard"
-msgstr ""
-
-#: inc/builder-sections.php:482
-msgid "Key figures"
-msgstr ""
-
-#: inc/builder-sections.php:490
-msgid "Link style"
-msgstr ""
-
-#: inc/builder-sections.php:493
-msgid "Arrow link"
-msgstr ""
-
-#: inc/builder-sections.php:494
-msgid "Outline button"
-msgstr ""
-
-#: inc/builder-sections.php:495
-msgid "Filled button"
-msgstr ""
-
-#: inc/builder-sections.php:503
-msgid "Counter"
-msgstr ""
-
-#: inc/builder-sections.php:506
-msgid "Figures count up from 0 when the cards come into view"
-msgstr ""
-
-#: inc/builder-sections.php:516
-msgid "Add a card"
-msgstr ""
-
-#: inc/builder-sections.php:522
-msgid "Image or icon"
-msgstr ""
-
-#: inc/builder-sections.php:523
-msgid "An SVG icon takes the text color of the card."
-msgstr ""
-
-#: inc/builder-sections.php:541
-msgid "None (border)"
-msgstr ""
-
-#: inc/builder-sections.php:557
-#: inc/builder-sections.php:970
-#: inc/builder-sections.php:1092
-msgid "Link"
-msgstr ""
-
-#: inc/builder-sections.php:558
-msgid "Shown as an arrow link."
-msgstr ""
-
-#: inc/builder-sections.php:570
-msgid "Text and media"
-msgstr ""
-
-#: inc/builder-sections.php:625
-msgid "Other column"
-msgstr ""
-
-#: inc/builder-sections.php:628
-#: inc/builder-sections.php:637
-#: inc/builder-sections.php:962
-msgid "Image"
-msgstr ""
-
-#: inc/builder-sections.php:629
-msgid "Content"
-msgstr ""
-
-#: inc/builder-sections.php:647
-msgid "Column background"
-msgstr ""
-
-#: inc/builder-sections.php:648
-msgid "None: a second text. A color: a colored box."
-msgstr ""
-
-#: inc/builder-sections.php:658
-msgid "Column content"
-msgstr ""
-
-#: inc/builder-sections.php:668
-msgid "Image or content side"
-msgstr ""
-
-#: inc/builder-sections.php:671
-msgid "Right"
-msgstr ""
-
-#: inc/builder-sections.php:680
-msgid "Column widths"
-msgstr ""
-
-#: inc/builder-sections.php:683
-msgid "Equal"
-msgstr ""
-
-#: inc/builder-sections.php:684
-msgid "Wide text (2/3)"
-msgstr ""
-
-#: inc/builder-sections.php:685
-msgid "Wide image or content (2/3)"
-msgstr ""
-
-#: inc/builder-sections.php:693
-msgid "Vertical alignment"
-msgstr ""
-
-#: inc/builder-sections.php:697
-msgid "Top"
-msgstr ""
-
-#: inc/builder-sections.php:705
-msgid "Sticky column"
-msgstr ""
-
-#: inc/builder-sections.php:706
-msgid "Stays visible while scrolling, on a large screen."
-msgstr ""
-
-#: inc/builder-sections.php:710
-msgid "Image or content"
-msgstr ""
-
-#: inc/builder-sections.php:722
-msgid "Accordion"
-msgstr ""
-
-#: inc/builder-sections.php:729
-msgid "Optional."
-msgstr ""
-
-#: inc/builder-sections.php:736
-#: inc/builder-sections.php:803
-msgid "Introduction"
-msgstr ""
-
-#: inc/builder-sections.php:743
-#: inc/builder-sections.php:947
-msgid "Items"
-msgstr ""
-
-#: inc/builder-sections.php:746
-#: inc/builder-sections.php:951
-msgid "Add an item"
-msgstr ""
-
-#: inc/builder-sections.php:752
-msgid "Question or heading"
-msgstr ""
-
-#: inc/builder-sections.php:758
-msgid "Answer"
-msgstr ""
-
-#: inc/builder-sections.php:769
-msgid "First item open"
-msgstr ""
-
-#: inc/builder-sections.php:777
-msgid "One item open at a time"
-msgstr ""
-
-#: inc/builder-sections.php:778
-msgid "Opening an item closes the others."
-msgstr ""
-
-#: inc/builder-sections.php:789
-msgid "Gallery"
-msgstr ""
-
-#: inc/builder-sections.php:810
-msgid "Images"
-msgstr ""
-
-#: inc/builder-sections.php:811
-msgid "The alternative text of each image describes it in the gallery; its caption is shown under it and in the viewer."
-msgstr ""
-
-#: inc/builder-sections.php:825
-msgid "Masonry (original formats, in columns)"
-msgstr ""
-
-#: inc/builder-sections.php:834
-msgid "Images per row"
-msgstr ""
-
-#: inc/builder-sections.php:835
-msgid "On a large screen."
-msgstr ""
-
-#: inc/builder-sections.php:850
-msgid "Image format"
-msgstr ""
-
-#: inc/builder-sections.php:851
-msgid "Not used in masonry."
-msgstr ""
-
-#: inc/builder-sections.php:854
-msgid "Original"
-msgstr ""
-
-#: inc/builder-sections.php:855
-msgid "Square"
-msgstr ""
-
-#: inc/builder-sections.php:865
-msgid "Captions"
-msgstr ""
-
-#: inc/builder-sections.php:868
-msgid "Show captions under the images"
-msgstr ""
-
-#: inc/builder-sections.php:874
-msgid "Viewer"
-msgstr ""
-
-#: inc/builder-sections.php:878
-msgid "Open images full size on click"
-msgstr ""
-
-#: inc/builder-sections.php:887
-msgid "Anchor menu"
-msgstr ""
-
-#: inc/builder-sections.php:893
-#: inc/builder-sections.php:1063
-msgid "Links"
-msgstr ""
-
-#: inc/builder-sections.php:894
-msgid "Each link goes to a section of the page that has this anchor (section settings > Anchor)."
-msgstr ""
-
-#: inc/builder-sections.php:897
-msgid "Add a link"
-msgstr ""
-
-#: inc/builder-sections.php:916
-msgid "Sticky"
-msgstr ""
-
-#: inc/builder-sections.php:920
-msgid "Stays visible under the header while scrolling"
-msgstr ""
-
-#: inc/builder-sections.php:941
-msgid "Scrolling band"
-msgstr ""
-
-#: inc/builder-sections.php:948
-msgid "A text, or an image (logo). With a logo, the text becomes its alternative text (the logo name); left empty, the media library alternative text is used."
-msgstr ""
-
-#: inc/builder-sections.php:979
-msgid "Speed"
-msgstr ""
-
-#: inc/builder-sections.php:982
-msgid "Slow"
-msgstr ""
-
-#: inc/builder-sections.php:984
-msgid "Fast"
-msgstr ""
-
-#: inc/builder-sections.php:992
-msgid "Direction"
-msgstr ""
-
-#: inc/builder-sections.php:995
-#: inc/customizer.php:581
-msgid "To the left"
-msgstr ""
-
-#: inc/builder-sections.php:1004
-msgid "Separator"
-msgstr ""
-
-#: inc/builder-sections.php:1005
-msgid "Between two texts."
-msgstr ""
-
-#: inc/builder-sections.php:1016
-msgid "Footer"
-msgstr ""
-
-#: inc/builder-sections.php:1022
-msgid "Logo"
-msgstr ""
-
-#: inc/builder-sections.php:1023
-msgid "Optional: centered above the footer."
-msgstr ""
-
-#: inc/builder-sections.php:1032
-msgid "Sentence"
-msgstr ""
-
-#: inc/builder-sections.php:1049
-msgid "Link columns"
-msgstr ""
-
-#: inc/builder-sections.php:1052
-msgid "Add a column"
-msgstr ""
-
-#: inc/builder-sections.php:1064
-msgid "A bulleted list of links."
-msgstr ""
-
-#: inc/builder-sections.php:1075
-msgid "Social networks"
-msgstr ""
-
-#: inc/builder-sections.php:1076
-msgid "Black SVG icon (colored by the theme), link and network name (read by screen readers)."
-msgstr ""
-
-#: inc/builder-sections.php:1079
-msgid "Add a network"
-msgstr ""
-
-#: inc/builder-sections.php:1084
-msgid "Icon"
-msgstr ""
-
-#: inc/builder-sections.php:1098
-msgid "Name"
-msgstr ""
-
-#: inc/builder-sections.php:1106
-msgid "Free column: title"
-msgstr ""
-
-#: inc/builder-sections.php:1113
-msgid "Free column: content"
-msgstr ""
-
-#: inc/builder-sections.php:1114
-msgid "After the link columns: text, newsletter form (shortcode)…"
-msgstr ""
-
-#: inc/builder-sections.php:1124
-msgid "Bottom line"
-msgstr ""
-
-#: inc/builder-sections.php:1125
-msgid "Copyright, legal links. Tags: {year}, {site}."
-msgstr ""
-
-#: inc/builder-sections.php:1137
-#: inc/builder-sections.php:1143
-#: inc/global-sections.php:44
-msgid "Global section"
-msgstr ""
-
-#: inc/builder-sections.php:1377
-msgid "Show the section settings"
-msgstr ""
-
-#: inc/builder-sections.php:1407
-msgid "Site sections"
-msgstr ""
-
-#: inc/builder-sections.php:1408
-msgid "Theme sections"
-msgstr ""
-
-#: inc/builder-sections.php:1438
-msgid "Expand all"
-msgstr ""
-
-#: inc/builder-sections.php:1442
-msgid "Collapse all"
-msgstr ""
-
-#: inc/builder.php:23
-msgid "MRZ Theme requires Advanced Custom Fields Pro. Without it, pages only display their classic content."
-msgstr ""
-
 #. translators: 1: number of the first visible item, 2: total number of items.
 #: inc/carousel.php:41
 #, php-format
@@ -971,8 +222,39 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
+#: inc/customizer.php:67
+msgid "Site background"
+msgstr ""
+
 #: inc/customizer.php:68
 msgid "Body text"
+msgstr ""
+
+#: inc/customizer.php:69
+msgid "Primary color"
+msgstr ""
+
+#: inc/customizer.php:70
+msgid "Secondary color"
+msgstr ""
+
+#: inc/customizer.php:71
+msgid "Tertiary color"
+msgstr ""
+
+#: inc/customizer.php:72
+msgid "Quaternary color"
+msgstr ""
+
+#: inc/customizer.php:73
+#: inc/customizer.php:285
+msgid "Dark"
+msgstr ""
+
+#: inc/customizer.php:74
+#: inc/customizer.php:284
+#: assets/js/editor.js:69
+msgid "Light"
 msgstr ""
 
 #: inc/customizer.php:75
@@ -1003,6 +285,10 @@ msgstr ""
 msgid "Side panel from the left"
 msgstr ""
 
+#: inc/customizer.php:146
+msgid "Full screen"
+msgstr ""
+
 #: inc/customizer.php:147
 msgid "Drops down below the header"
 msgstr ""
@@ -1027,7 +313,7 @@ msgid "Automatic (best contrast)"
 msgstr ""
 
 #: inc/customizer.php:296
-#: inc/page-options.php:97
+#: inc/page-options.php:96
 msgid "Header"
 msgstr ""
 
@@ -1220,6 +506,7 @@ msgid "Transition effect"
 msgstr ""
 
 #: inc/customizer.php:547
+#: assets/js/editor.js:51
 msgid "Fade"
 msgstr ""
 
@@ -1249,6 +536,20 @@ msgstr ""
 
 #: inc/customizer.php:579
 msgid "Upward"
+msgstr ""
+
+#: inc/customizer.php:580
+msgid "Downward"
+msgstr ""
+
+#: inc/customizer.php:581
+#: blocks/marquee/index.js:53
+msgid "To the left"
+msgstr ""
+
+#: inc/customizer.php:582
+#: blocks/marquee/index.js:54
+msgid "To the right"
 msgstr ""
 
 #: inc/customizer.php:591
@@ -1285,6 +586,22 @@ msgstr ""
 
 #: inc/customizer.php:653
 msgid "Page displayed when a URL does not exist. The real 404 status is kept for search engines."
+msgstr ""
+
+#: inc/editor.php:53
+msgid "Primary to Dark (diagonal)"
+msgstr ""
+
+#: inc/editor.php:54
+msgid "Primary to Secondary (diagonal)"
+msgstr ""
+
+#: inc/editor.php:55
+msgid "Background to Light"
+msgstr ""
+
+#: inc/editor.php:56
+msgid "Dark to Secondary"
 msgstr ""
 
 #: inc/global-sections.php:21
@@ -1336,6 +653,10 @@ msgstr ""
 msgid "Global sections"
 msgstr ""
 
+#: inc/global-sections.php:44
+msgid "Global section"
+msgstr ""
+
 #: inc/global-sections.php:45
 msgid "Add a global section"
 msgstr ""
@@ -1344,33 +665,81 @@ msgstr ""
 msgid "Edit the global section"
 msgstr ""
 
-#: inc/global-sections.php:252
-#: inc/global-sections.php:316
-msgid "Manual insertion only"
+#: inc/global-sections.php:215
+msgid "Location and conditions"
 msgstr ""
 
-#: inc/global-sections.php:268
+#: inc/global-sections.php:233
+msgid "Location"
+msgstr ""
+
+#: inc/global-sections.php:235
+#: inc/global-sections.php:367
+msgid "No location (mega menu only)"
+msgstr ""
+
+#: inc/global-sections.php:242
+msgid "Priority"
+msgstr ""
+
+#: inc/global-sections.php:244
+msgid "Lower = shown before the other sections of the same location."
+msgstr ""
+
+#: inc/global-sections.php:247
+msgid "Where to show it"
+msgstr ""
+
+#: inc/global-sections.php:250
+msgid "On the whole site"
+msgstr ""
+
+#: inc/global-sections.php:251
+msgid "Only on…"
+msgstr ""
+
+#: inc/global-sections.php:252
+msgid "Everywhere except…"
+msgstr ""
+
+#: inc/global-sections.php:259
+msgid "Content types"
+msgstr ""
+
+#: inc/global-sections.php:269
+msgid "Content of this type and its list pages (blog, categories, shop…)."
+msgstr ""
+
+#: inc/global-sections.php:273
+msgid "Specific content (IDs)"
+msgstr ""
+
+#: inc/global-sections.php:275
+msgid "IDs separated by commas: a page, the blog page, the shop page…"
+msgstr ""
+
+#: inc/global-sections.php:319
 msgid "Where it shows"
 msgstr ""
 
 #. translators: %s: list of content types or pages.
-#: inc/global-sections.php:305
+#: inc/global-sections.php:356
 #, php-format
 msgid "only on %s"
 msgstr ""
 
 #. translators: %s: list of content types or pages.
-#: inc/global-sections.php:308
+#: inc/global-sections.php:359
 #, php-format
 msgid "everywhere except %s"
 msgstr ""
 
-#: inc/global-sections.php:310
+#: inc/global-sections.php:361
 msgid "whole site"
 msgstr ""
 
 #. translators: 1: location, 2: where it shows, 3: priority.
-#: inc/global-sections.php:314
+#: inc/global-sections.php:365
 #, php-format
 msgid "%1$s, %2$s (priority %3$d)"
 msgstr ""
@@ -1402,28 +771,23 @@ msgstr ""
 msgid "%1$s / %2$s"
 msgstr ""
 
-#: inc/modules.php:21
-#: layouts/mrz-marquee.php:94
-msgid "Pause the scrolling band"
-msgstr ""
-
 #: inc/modules.php:22
 msgid "Play the scrolling band"
 msgstr ""
 
-#: inc/page-options.php:80
+#: inc/page-options.php:79
 msgid "Hide the header"
 msgstr ""
 
-#: inc/page-options.php:93
+#: inc/page-options.php:92
 msgid "Default (theme setting)"
 msgstr ""
 
-#: inc/page-options.php:94
+#: inc/page-options.php:93
 msgid "Transparent"
 msgstr ""
 
-#: inc/page-options.php:95
+#: inc/page-options.php:94
 msgid "Not transparent"
 msgstr ""
 
@@ -1474,11 +838,6 @@ msgstr ""
 
 #: inc/template-tags.php:338
 msgid "Latest articles"
-msgstr ""
-
-#: inc/video.php:31
-#: inc/video.php:63
-msgid "Pause the background video"
 msgstr ""
 
 #: inc/video.php:32
@@ -1633,6 +992,12 @@ msgstr ""
 msgid "Discount (\"-20%\")"
 msgstr ""
 
+#: inc/woocommerce.php:258
+#: assets/js/editor.js:49
+#: assets/js/editor.js:68
+msgid "None"
+msgstr ""
+
 #: inc/woocommerce.php:267
 msgid "Plus and minus buttons around the quantity"
 msgstr ""
@@ -1707,16 +1072,6 @@ msgstr ""
 msgid "Back to log in"
 msgstr ""
 
-#: layouts/mrz-anchors.php:31
-msgid "On this page"
-msgstr ""
-
-#. translators: 1: image number, 2: number of images.
-#: layouts/mrz-gallery.php:70
-#, php-format
-msgid "Enlarge image %1$s of %2$s"
-msgstr ""
-
 #: parts/content/none.php:11
 msgid "Nothing was found here."
 msgstr ""
@@ -1729,6 +1084,360 @@ msgstr ""
 msgid "Close menu"
 msgstr ""
 
+#: patterns/banner.php
+msgctxt "Pattern title"
+msgid "Bannière"
+msgstr ""
+
+#: patterns/banner.php
+msgctxt "Pattern description"
+msgid "Bannière en Couverture : titre principal, texte, deux boutons. Ajouter une image de fond dans les réglages de la Couverture."
+msgstr ""
+
+#: patterns/call-to-action.php
+msgctxt "Pattern title"
+msgid "Appel à l’action"
+msgstr ""
+
+#: patterns/call-to-action.php
+msgctxt "Pattern description"
+msgid "Titre, texte et bouton centrés sur la couleur principale."
+msgstr ""
+
+#: patterns/card-carousel.php
+msgctxt "Pattern title"
+msgid "Carrousel de cartes"
+msgstr ""
+
+#: patterns/card-carousel.php
+msgctxt "Pattern description"
+msgid "Cartes qui défilent, trois par écran."
+msgstr ""
+
+#: patterns/cards.php
+msgctxt "Pattern title"
+msgid "Cartes"
+msgstr ""
+
+#: patterns/cards.php
+msgctxt "Pattern description"
+msgid "Trois cartes en grille, apparition en cascade."
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "Pattern title"
+msgid "Questions fréquentes"
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "Pattern description"
+msgid "Accordéon, un seul élément ouvert à la fois."
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern description"
+msgid "Footer en colonnes : phrase, bouton, réseaux, liens, ligne du bas. À placer dans une section globale à l’emplacement « Footer »."
+msgstr ""
+
+#: patterns/key-figures.php
+msgctxt "Pattern title"
+msgid "Chiffres clés"
+msgstr ""
+
+#: patterns/key-figures.php
+msgctxt "Pattern description"
+msgid "Trois chiffres clés qui montent depuis 0."
+msgstr ""
+
+#: patterns/media-text.php
+msgctxt "Pattern title"
+msgid "Texte et média"
+msgstr ""
+
+#: patterns/media-text.php
+msgctxt "Pattern description"
+msgid "Texte d’un côté, image de l’autre."
+msgstr ""
+
+#: patterns/page-contact.php
+msgctxt "Pattern title"
+msgid "Page contact"
+msgstr ""
+
+#: patterns/page-contact.php
+msgctxt "Pattern description"
+msgid "Modèle de page : titre, coordonnées et formulaire, questions fréquentes."
+msgstr ""
+
+#: patterns/page-presentation.php
+msgctxt "Pattern title"
+msgid "Page de présentation"
+msgstr ""
+
+#: patterns/page-presentation.php
+msgctxt "Pattern description"
+msgid "Modèle de page : bannière, texte, cartes, chiffres clés, appel à l’action."
+msgstr ""
+
+#: patterns/text.php
+msgctxt "Pattern title"
+msgid "Section de texte"
+msgstr ""
+
+#: patterns/text.php
+msgctxt "Pattern description"
+msgid "Surtitre, titre, texte et deux boutons."
+msgstr ""
+
 #: searchform.php:14
 msgid "Search…"
+msgstr ""
+
+#: assets/js/editor.js:45
+msgid "Scroll animation"
+msgstr ""
+
+#: assets/js/editor.js:46
+msgid "Never on the first section of the page."
+msgstr ""
+
+#: assets/js/editor.js:50
+msgid "Fade up"
+msgstr ""
+
+#: assets/js/editor.js:52
+msgid "Zoom"
+msgstr ""
+
+#: assets/js/editor.js:53
+msgid "Cascade (one item after another)"
+msgstr ""
+
+#: assets/js/editor.js:64
+msgid "Parallax"
+msgstr ""
+
+#: assets/js/editor.js:65
+msgid "Background image only. Not with the fixed background option."
+msgstr ""
+
+#: assets/js/editor.js:70
+msgid "Medium"
+msgstr ""
+
+#: assets/js/editor.js:79
+msgid "Play the video on mobile"
+msgstr ""
+
+#: assets/js/editor.js:80
+msgid "Off: the poster image stays alone on mobile. Set a poster image in the cover settings."
+msgstr ""
+
+#: blocks/anchors/index.js:28
+#: blocks/carousel/index.js:36
+#: blocks/marquee/index.js:36
+msgid "Settings"
+msgstr ""
+
+#: blocks/anchors/index.js:30
+msgid "Stick under the header"
+msgstr ""
+
+#: blocks/anchors/index.js:37
+msgid "Links position"
+msgstr ""
+
+#: blocks/anchors/index.js:40
+msgid "Center"
+msgstr ""
+
+#: blocks/anchors/index.js:41
+msgid "Left"
+msgstr ""
+
+#: blocks/anchors/index.js:49
+msgid "Anchor menu: one link per section with an HTML anchor (Advanced settings). Only renamed sections are listed (List View, Rename), with their name; if none is renamed, every anchored section with its first heading. The preview shows the saved page."
+msgstr ""
+
+#: blocks/carousel/index.js:38
+msgid "Carousel name (screen readers)"
+msgstr ""
+
+#: blocks/carousel/index.js:39
+msgid "Usually the heading of the section."
+msgstr ""
+
+#: blocks/carousel/index.js:46
+msgid "Slides per view (large screen)"
+msgstr ""
+
+#: blocks/carousel/index.js:56
+msgid "Autoplay (seconds, 0 = off)"
+msgstr ""
+
+#: blocks/carousel/index.js:65
+msgid "Dots"
+msgstr ""
+
+#: blocks/marquee/index.js:24
+msgid "Item"
+msgstr ""
+
+#: blocks/marquee/index.js:38
+msgid "Speed"
+msgstr ""
+
+#: blocks/marquee/index.js:41
+msgid "Slow"
+msgstr ""
+
+#: blocks/marquee/index.js:42
+msgid "Normal"
+msgstr ""
+
+#: blocks/marquee/index.js:43
+msgid "Fast"
+msgstr ""
+
+#: blocks/marquee/index.js:50
+msgid "Direction"
+msgstr ""
+
+#: blocks/marquee/index.js:61
+msgid "Separator between texts"
+msgstr ""
+
+#: blocks/anchors/block.json
+msgctxt "block title"
+msgid "Anchor menu"
+msgstr ""
+
+#: blocks/anchors/block.json
+msgctxt "block description"
+msgid "Links to the sections of the page that have an HTML anchor. Only renamed blocks (List View, Rename) are listed, with their name; if none is renamed, every anchored section with its first heading."
+msgstr ""
+
+#: blocks/anchors/block.json
+msgctxt "block keyword"
+msgid "anchor"
+msgstr ""
+
+#: blocks/anchors/block.json
+msgctxt "block keyword"
+msgid "menu"
+msgstr ""
+
+#: blocks/anchors/block.json
+msgctxt "block keyword"
+msgid "ancre"
+msgstr ""
+
+#: blocks/carousel/block.json
+msgctxt "block title"
+msgid "Carousel"
+msgstr ""
+
+#: blocks/carousel/block.json
+msgctxt "block description"
+msgid "Each block inside is a slide (card, image, testimonial). Native scrolling, keyboard and touch, pause button with autoplay."
+msgstr ""
+
+#: blocks/carousel/block.json
+msgctxt "block keyword"
+msgid "carousel"
+msgstr ""
+
+#: blocks/carousel/block.json
+msgctxt "block keyword"
+msgid "slider"
+msgstr ""
+
+#: blocks/carousel/block.json
+msgctxt "block keyword"
+msgid "carrousel"
+msgstr ""
+
+#: blocks/marquee/block.json
+msgctxt "block title"
+msgid "Scrolling band"
+msgstr ""
+
+#: blocks/marquee/block.json
+msgctxt "block description"
+msgid "Texts or logos scrolling in a loop, with a pause button. Each paragraph or image is an item."
+msgstr ""
+
+#: blocks/marquee/block.json
+msgctxt "block keyword"
+msgid "marquee"
+msgstr ""
+
+#: blocks/marquee/block.json
+msgctxt "block keyword"
+msgid "logos"
+msgstr ""
+
+#: blocks/marquee/block.json
+msgctxt "block keyword"
+msgid "bandeau"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Petit"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Normal"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Grand"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Très petit"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Petit"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Moyen"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Grand"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Très grand"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Section compacte"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Section"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Grande section"
 msgstr ""
