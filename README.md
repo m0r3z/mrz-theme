@@ -133,11 +133,12 @@ La **priorité** ordonne plusieurs sections au même emplacement (10 par défaut
 Le menu **MRZ Theme** de l'admin rassemble le thème :
 
 - **Theme options** ouvre le Customizer natif directement sur le panneau MRZ Theme, avec l'aperçu en direct ;
-- **Global sections** liste les [sections globales](#sections-globales).
+- **Global sections** liste les [sections globales](#sections-globales) ;
+- **Compositions** liste les compositions synchronisées (morceaux réutilisés dans le texte des pages), qu'un thème classique n'affiche nulle part ailleurs.
 
 Restent à leur place native : les menus (**Apparence**), le titre, le slogan et l'icône du site (**Personnaliser > Identité du site**). Les couleurs de la charte sont dans le Customizer. Le reste de l'identité visuelle (polices, tailles, rayons) est dans le CSS de l'enfant.
 
-Les écrans Compositions et Polices de Gutenberg sont retirés d'Apparence.
+Les écrans de l'éditeur du site et des Polices, faits pour les thèmes en blocs, sont retirés d'Apparence ; Compositions est passé dans le menu MRZ Theme.
 
 | Section | Réglage | Défaut |
 | --- | --- | --- |
@@ -366,7 +367,7 @@ mrz-theme/
 
 ## État et feuille de route
 
-**Version publiée : 0.1.3 (06/12/2026).** Issue de MRZ Theme Experience 0.20.1 (historique Git conservé), passée à l'éditeur de blocs le 05/12/2026. Détail dans [CHANGELOG.md](CHANGELOG.md).
+**Version publiée : 0.1.4 (06/12/2026).** Issue de MRZ Theme Experience 0.20.1 (historique Git conservé), passée à l'éditeur de blocs le 05/12/2026. Détail dans [CHANGELOG.md](CHANGELOG.md).
 
 Le thème tourne sur MRZ-Dev, où vit le dépôt ; l'accueil (page 7) sert de recette. Les sites déjà construits avec MRZ Theme Experience (Le Monde de la Glace, Domaine des Manguiers, Kayamb, Beta-Sonny, Beta-Bird) restent sur lui. Les nouveaux sites partiront de MRZ Theme.
 

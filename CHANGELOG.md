@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.4 (06/12/2026)
+
+- Menu MRZ Theme : lien **Compositions**, vers la liste des compositions synchronisées (introuvable jusque-là dans un thème classique).
+- Boutique : une page Boutique avec un contenu en blocs ne l'affiche plus deux fois (WooCommerce le réimprimait en description).
+- Menu mobile : le reste de la page devient inerte pendant l'ouverture, le focus ne sort plus du menu ; en style « sous le header », il n'est plus annoncé comme une fenêtre modale. Chaque bouton de sous-menu porte le nom de son lien.
+- Page des articles, Boutique et 404 : la boîte MRZ Theme (masquer le header, header transparent) et le header transparent sur une Couverture y fonctionnent ; le sous-menu d'ancres y lit la bonne page. Un article ou un produit qui commence par une Couverture ne rend plus le header transparent par-dessus son titre.
+- Compositions synchronisées : leur contenu compte comme celui de la page (Couverture en tête, ancres, animations au défilement).
+- Sections globales : lues une seule fois par page ; les animations ne chargent leur script que si une section affichée sur la page en a ; la priorité 0 est respectée ; avec Polylang, un contenu précis vaut aussi pour sa traduction.
+- Sous-menu d'ancres : l'aperçu de l'éditeur ne lit un autre contenu que pour qui peut le modifier (l'API ne livre plus les titres d'un brouillon à un visiteur).
+- Panier : les + / − du tiroir respectent le stock, la quantité maximale, « vendu à l'unité » et les extensions de quantité ; le focus clavier reste sur le bouton après la mise à jour.
+- Notification du panier : la zone d'annonce reste en place, le message est lu par les lecteurs d'écran.
+- Recherche : la portée réglée dans le Customizer n'écrase plus un type demandé (recherche de produits).
+- Bandeau défilant : l'alt saisi sur un logo est repris.
+- Barre d'ancres collante sous un header qui défile : les ancres s'arrêtent sous la barre.
+- Fond « Fond du site » posé dans une section colorée : il reprend le texte, les liens, le focus et les boutons du site.
+
 ## 0.1.3 (06/12/2026)
 
 - Sections globales : elles s'ouvrent dans l'éditeur de blocs, comme les pages, au lieu de l'éditeur classique. L'emplacement et les conditions restent dans la barre latérale.
