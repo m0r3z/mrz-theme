@@ -136,23 +136,21 @@ function mrz_theme_editor_styles() {
 add_action( 'enqueue_block_assets', 'mrz_theme_editor_styles' );
 
 /**
- * Articles : lus dans une colonne étroite (48rem, parts/content/single.php). L'éditeur prend
- * la même largeur et ne propose ni « Grande largeur » ni « Pleine largeur ».
+ * Articles (et contenus rendus par parts/content/single.php) : même largeurs que sur le site,
+ * colonne de lecture de 48rem, grande largeur de 64rem, pleine largeur sur tout l'écran.
  *
  * @param array                   $settings Réglages de l'éditeur.
  * @param WP_Block_Editor_Context $context  Contexte (contenu édité).
  * @return array
  */
 function mrz_theme_post_editor_width( $settings, $context ) {
-	if ( empty( $context->post ) || 'post' !== $context->post->post_type ) {
+	if ( empty( $context->post ) || in_array( $context->post->post_type, array( 'page', 'wp_block', 'mrz_section', 'product' ), true ) ) {
 		return $settings;
 	}
 
-	$settings['alignWide'] = false;
 	$settings['__experimentalFeatures']['layout']['contentSize'] = '48rem';
-	$settings['__experimentalFeatures']['layout']['wideSize']    = '48rem';
-	$settings['__experimentalFeatures']['layout']['alignments']  = array( 'left', 'center', 'right' );
-	$settings['styles'][] = array( 'css' => 'body{--wp--style--global--content-size:48rem;--wp--style--global--wide-size:48rem}' );
+	$settings['__experimentalFeatures']['layout']['wideSize']    = '64rem';
+	$settings['styles'][] = array( 'css' => 'body{--wp--style--global--content-size:48rem;--wp--style--global--wide-size:64rem}' );
 
 	return $settings;
 }

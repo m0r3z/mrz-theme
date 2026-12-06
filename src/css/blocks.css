@@ -12,6 +12,19 @@
 	margin-block-start: 0;
 }
 
+/*
+ * Article : colonne de lecture de 48rem, grande largeur de 64rem (celle de l'image à la une),
+ * pleine largeur sur tout l'écran. Un bloc pleine largeur garde l'espace du texte au-dessus.
+ */
+.mrz-post-content {
+	--wp--style--global--content-size: 48rem;
+	--wp--style--global--wide-size: 64rem;
+}
+
+.mrz-blocks.mrz-post-content > .alignfull:not(:first-child) {
+	margin-block-start: var(--wp--style--block-gap);
+}
+
 /* Couverture : espace de section en haut et en bas, marges du site sur les côtés. */
 .wp-block-cover {
 	padding: var(--spacing-section) var(--mrz-gutter);
