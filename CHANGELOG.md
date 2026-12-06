@@ -1,8 +1,13 @@
 # Changelog
 
-## Non publié
+## 0.1.5 (06/12/2026)
 
 - Articles : l'éditeur prend la largeur de la colonne de lecture du site (48rem) et ne propose plus « Grande largeur » ni « Pleine largeur », qui ne s'affichaient pas sur le site.
+- Dégradés de l'éditeur : chacun porte la couleur de texte (Sombre ou Clair) la plus lisible sur ses deux extrémités ; titres, liens et focus la suivent.
+- Icônes sociales : les styles « Logos seulement » et « Pilule », sans effet avec le CSS du thème, ne sont plus proposés.
+- Libellés corrigés : « Aucun emplacement (mega menu ou appel par code) » pour une section globale, aide des couleurs Sombre et Clair, aide du header transparent (pages qui commencent par une Couverture).
+- Ménage du constructeur ACF retiré : vidéo de fond de section, compteur de sections, reprise de l'ancienne case « bouton Menu », classes CSS sans usage (`.mrz-container--wide`, `--narrow`, `--full`, `.mrz-input`, `.mrz-space--normal`, `--compact`, `.mrz-height--screen`, `.mrz-eyebrow`), commentaires qui parlaient encore de sections ou d'éditeur classique. Aucun changement visible.
+- Documentation alignée sur le code : menu MRZ Theme, disposition de header « bouton Menu à gauche », réglages de couleur, « Masquer le header ».
 
 ## 0.1.4 (06/12/2026)
 
