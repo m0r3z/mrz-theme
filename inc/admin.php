@@ -59,22 +59,23 @@ function mrz_theme_admin_menu() {
 add_action( 'admin_menu', 'mrz_theme_admin_menu', 9 );
 
 /**
- * Compositions synchronisées dans le menu MRZ Theme, après les sections globales :
- * un thème classique n'a pas d'autre accès à leur liste.
+ * Compositions dans le menu MRZ Theme, après les sections globales : l'écran de WordPress
+ * (aperçus, catégories, synchronisées ou non), retiré d'Apparence.
  */
 function mrz_theme_admin_menu_patterns() {
 	add_submenu_page(
 		mrz_theme_admin_menu_slug(),
 		__( 'Patterns', 'mrz-theme' ),
 		__( 'Patterns', 'mrz-theme' ),
-		'edit_posts',
-		'edit.php?post_type=wp_block'
+		'edit_theme_options',
+		'site-editor.php?p=/pattern'
 	);
 }
 add_action( 'admin_menu', 'mrz_theme_admin_menu_patterns', 11 );
 
 /**
- * Garde le menu MRZ Theme ouvert sur la liste des compositions.
+ * Liste simple des compositions synchronisées (edit.php?post_type=wp_block) : le menu
+ * MRZ Theme reste ouvert sur Compositions.
  *
  * @param string $parent_file Menu parent de l'écran.
  * @return string
@@ -83,7 +84,7 @@ function mrz_theme_patterns_parent_file( $parent_file ) {
 	global $submenu_file;
 
 	if ( 'wp_block' === get_current_screen()->post_type ) {
-		$submenu_file = 'edit.php?post_type=wp_block'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- seule façon de choisir le sous-menu actif.
+		$submenu_file = 'site-editor.php?p=/pattern'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- seule façon de choisir le sous-menu actif.
 		return mrz_theme_admin_menu_slug();
 	}
 
