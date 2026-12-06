@@ -66,6 +66,23 @@
 	--color-text: var(--color-quaternary-contrast);
 }
 
+/* Fond du site posé dans une section colorée : il reprend les couleurs du site. */
+.has-background-background-color {
+	--color-background: var(--mrz-site-background);
+	--color-text: var(--mrz-site-text);
+	--color-muted: color-mix(in srgb, var(--color-text) 60%, transparent);
+	--mrz-title-color: var(--mrz-site-title-color);
+	--mrz-focus-color: var(--mrz-site-focus-color);
+	--mrz-link-color: var(--mrz-site-link-color);
+	--mrz-title-highlight-color: var(--mrz-site-highlight-color);
+	--mrz-button-bg: var(--mrz-site-button-bg);
+	--mrz-button-color: var(--mrz-site-button-color);
+}
+
+.has-background-background-color:not(.has-text-color) {
+	color: var(--color-text);
+}
+
 :is(.has-light-background-color, .has-dark-background-color, .has-primary-background-color, .has-secondary-background-color, .has-tertiary-background-color, .has-quaternary-background-color) {
 	--color-muted: color-mix(in srgb, var(--color-text) 60%, transparent);
 	--mrz-title-color: currentColor;

@@ -309,10 +309,16 @@
 
 	/*
 	 * Valeurs du site, figées à la racine : une section ou le header peut redéfinir
-	 * --color-background ou --mrz-focus-color, ces deux-là ne bougent pas.
+	 * fond, texte, liens, focus ou boutons, celles-ci ne bougent pas (fond « Fond du site »).
 	 */
 	--mrz-site-background: var(--color-background);
 	--mrz-site-focus-color: var(--mrz-focus-color);
+	--mrz-site-text: var(--color-text);
+	--mrz-site-title-color: var(--mrz-title-color, var(--color-text));
+	--mrz-site-link-color: var(--mrz-link-color);
+	--mrz-site-highlight-color: var(--mrz-title-highlight-color);
+	--mrz-site-button-bg: var(--mrz-button-bg);
+	--mrz-site-button-color: var(--mrz-button-color);
 
 	/* Voile posé sur l'image de la bannière d'article (texte en Clair par-dessus). Couvertures : réglage du bloc. */
 	--mrz-image-overlay: rgb(0 0 0 / 0.45);
