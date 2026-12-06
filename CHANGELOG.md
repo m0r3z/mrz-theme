@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.12 (06/12/2026)
+
+- Visibilité par écran des blocs (réglage natif « Masquer ») : deux écrans, comme le header. « Mobile » va jusqu'au point de rupture du menu réglé dans le Customizer, « Ordinateur » commence au-delà. Avant, WordPress basculait à ses propres largeurs (480 et 782 px), sans rapport avec le burger du site.
+
 ## 0.1.11 (06/12/2026)
 
 - Consignes pour l'IA : la maquette décide. Dans l'ordre de construction, un outil « suffit » seulement s'il donne le rendu de la maquette ; sinon on passe au suivant, jusqu'au bloc ou au CSS de l'enfant, sans appauvrir le design.
