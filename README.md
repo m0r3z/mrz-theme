@@ -95,7 +95,7 @@ Chaque page, article ou CPT a, dans la colonne de droite de son édition, une bo
 
 | Réglage | Effet |
 | --- | --- |
-| Masquer le header | Masque le header et le menu mobile (landing page). Le body reçoit `mrz-no-header` |
+| Masquer le header | Masque le header et le menu mobile (landing page). Le bandeau du haut et les sections globales placées avant ou après le header restent. Le body reçoit `mrz-no-header` |
 | Header | Défaut (réglage du Customizer), transparent ou non transparent, pour cette page seulement |
 
 - **Titre** : une page n'affiche jamais son titre, son contenu porte son propre `<h1>` (en général le premier bloc). Un article affiche toujours le sien. Les pages faites d'un seul bloc ou shortcode (panier, commande, compte, mentions légales) ont donc besoin d'un `<h1>` dans leur contenu.
@@ -142,7 +142,7 @@ Les écrans de l'éditeur du site et des Polices, faits pour les thèmes en bloc
 
 | Section | Réglage | Défaut |
 | --- | --- | --- |
-| MRZ Theme > Colors | Couleurs principale, secondaire, tertiaire et quaternaire de la marque ; sombre (texte sur fond clair, sections « Sombre ») ; clair (texte sur fond sombre, sections « Clair ») ; bordures et traits ; fond du site (vide = blanc). Le texte suit le fond : sur un fond sombre, il passe en Clair | `#2a5bd7`, `#1d1d1f`, `#e0a526`, `#8a5cc2`, `#20201f`, `#f4f4f2`, `#dededd`, vide |
+| MRZ Theme > Colors | Fond du site (vide = blanc) ; texte courant (vide = comme les titres) ; couleurs principale, secondaire, tertiaire et quaternaire de la marque, chacune avec « Texte sur … » (automatique, Sombre ou Clair) ; sombre (texte sur fond clair, et un fond de la palette) ; clair (texte sur fond sombre, et un fond de la palette) ; bordures et traits. Le texte suit le fond : sur un fond sombre, il passe en Clair | vide, vide, `#2a5bd7`, `#1d1d1f`, `#e0a526`, `#8a5cc2` (texte : automatique), `#20201f`, `#f4f4f2`, `#dededd` |
 | MRZ Theme > Header | Logo (le logo natif de WordPress, déplacé ici) | |
 | | Logo du header transparent : affiché avant le défilement, remplacé par le logo principal ensuite | aucun |
 | | Hauteur du logo : desktop, mobile (px) | 48, 40 |
@@ -184,7 +184,7 @@ Toutes les retouches se font dans le **thème enfant**, en CSS classique : dans 
 
 ### Couleurs, polices, formes
 
-Les **couleurs** se règlent dans **MRZ Theme > Couleurs**, jamais dans le CSS : une charte de une à quatre couleurs de marque, plus sombre, clair et bordures.
+Les **couleurs** se règlent dans **MRZ Theme > Couleurs**, jamais dans le CSS : une charte de une à quatre couleurs de marque, plus sombre, clair, bordures, fond du site et texte courant.
 
 Le reste se règle en redéfinissant les variables dans le `:root` du `style.css` de l'enfant :
 
@@ -211,7 +211,7 @@ Le reste se règle en redéfinissant les variables dans le `:root` du `style.css
 | `--mrz-header-bg`, `--mrz-header-color`, `--mrz-header-border` | Header | fond, texte, bordure du site |
 | `--mrz-icon-filter`, `--mrz-icon-filter-light` | Couleur des icônes noires en image (SVG, PNG) : `filter: var(--mrz-icon-filter)`. Valeurs possibles : `url(#mrz-icon-primary)`, `-secondary`, `-tertiary`, `-quaternary`, `-dark`, `-light`, `-border`, `-white` | principale, blanc |
 
-Les couleurs du Customizer s'écrivent en variables, à utiliser dans le CSS de l'enfant : `--color-primary`, `--color-secondary`, `--color-tertiary`, `--color-quaternary`, `--color-dark`, `--color-light`, `--color-border`. En découlent, sans réglage : le texte atténué (`--color-muted`), le fond de page (blanc) et le texte posé sur chaque couleur de la marque (`--color-primary-contrast`, `-secondary-`, `-tertiary-`, `-quaternary-`, sombre ou blanc selon la couleur). La liste complète est dans `src/css/tokens.css` du parent. La largeur du site et la hauteur du logo du header se règlent dans MRZ Theme, pas en CSS.
+Les couleurs du Customizer s'écrivent en variables, à utiliser dans le CSS de l'enfant : `--color-primary`, `--color-secondary`, `--color-tertiary`, `--color-quaternary`, `--color-dark`, `--color-light`, `--color-border`. Le fond de page est `--color-background` (réglage « Fond du site », blanc par défaut). En découlent : le texte atténué (`--color-muted`) et le texte posé sur chaque couleur de la marque (`--color-primary-contrast`, `-secondary-`, `-tertiary-`, `-quaternary-`), Sombre ou Clair selon la couleur, ou forcé par son réglage « Texte sur … ». La liste complète est dans `src/css/tokens.css` du parent. La largeur du site et la hauteur du logo du header se règlent dans MRZ Theme, pas en CSS.
 
 ### Polices
 
@@ -237,7 +237,7 @@ Copier le fichier du parent dans l'enfant, au même chemin, puis le modifier :
 
 | Pour changer | Copier |
 | --- | --- |
-| Le header | `parts/header/header-classic.php` ou `header-centered.php` |
+| Le header | `parts/header/header-<disposition>.php` (`classic`, `left`, `centered`, `split`, `button`) |
 | Le menu mobile | `parts/mobile-menu/offcanvas.php` |
 | La carte d'un article dans les listes | `parts/content/content.php`, ou `content-{post_type}.php` pour un seul type |
 | L'affichage d'un article seul | `parts/content/single.php`, ou `single-{post_type}.php` pour un seul type |
@@ -351,7 +351,7 @@ mrz-theme/
 │                        index.js sans build)
 ├── patterns/            compositions et modèles de page
 ├── docs/ia/             fiches pour l'IA (blocs, variables, composants, intégrations)
-├── parts/               header/ (classic, centered, left, split), mobile-menu/, content/
+├── parts/               header/ (classic, centered, left, split, button), mobile-menu/, content/
 ├── src/css/             tokens.css (variables), base.css, components.css, blocks.css (hors couche),
 │                        gravity-forms.css, main.css (entrée)
 ├── dist/main.css        CSS compilé, commité

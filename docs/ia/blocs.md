@@ -5,7 +5,7 @@ Fiche de référence pour l'IA, lue avant de construire une page. Les règles g�
 ## Ce que l'éditeur propose
 - **Blocs du cœur** : tous, sauf ceux écartés par `mrz_theme_disallowed_blocks()` (`inc/editor.php`) : full site editing (requête, titre et contenu d'article, navigation…), listes de contenus (Derniers articles, Archives… : MRZ Display Post les remplace), Recherche (celle du header), Accordéon du cœur (les blocs Détails le remplacent, sans JavaScript), Espacement (les espacements du thème le remplacent), Audio, Code, Vers, Préformaté. Les blocs des extensions (WooCommerce, Gravity Forms, MRZ) restent proposés.
 - **Couleurs** : la palette du Customizer (`primary`, `secondary`, `tertiary`, `quaternary`, `dark`, `light`, `background`), injectée dans `theme.json` par `mrz_theme_editor_palette()`. Pas de couleur libre. Un fond de la palette redéfinit le texte, les liens, les titres, le focus et les boutons de ce qu'il contient (`src/css/blocks.css`). Sur `primary`, le bouton plein s'inverse.
-- **Dégradés** : quatre, tirés de la palette (`primary-dark`, `primary-secondary`, `background-light`, `dark-secondary`). Pas de dégradé libre. Sur un dégradé, choisir aussi une couleur de texte (titres et liens la suivent).
+- **Dégradés** : quatre, tirés de la palette (`primary-dark`, `primary-secondary`, `background-light`, `dark-secondary`). Pas de dégradé libre. Chacun porte la couleur de texte (Sombre ou Clair) la plus lisible sur ses deux extrémités, calculée depuis la palette (`mrz_theme_editor_gradients()`) ; titres, liens et focus la suivent.
 - **Tailles de texte** : `small`, `medium`, `large` (variables `--mrz-text-sm`, `--mrz-body-size`, `--mrz-text-lg`). Les titres ont leur taille par niveau.
 - **Espacements** (marges intérieures, écart entre blocs) : `xs`, `sm`, `md`, `lg`, `xl` (échelle `--mrz-space-*`) et `section-sm`, `section`, `section-lg` (`--spacing-section*`). Pas de marge extérieure.
 - **Largeurs** : contenu `--mrz-container` (réglage du Customizer), large `--mrz-container-wide`. Une largeur de lecture : Groupe en mise en page contrainte avec `contentSize` `var(--mrz-container-narrow)`.
@@ -44,7 +44,7 @@ Ajoutés aux blocs du cœur par `assets/js/editor.js`, rendus par `inc/blocks.ph
 - **Images liées à leur fichier** (Image, Galerie avec « Lien vers : fichier média ») et liens vers une image, une vidéo YouTube ou un fichier MP4 dans le texte : lightbox du thème, une par galerie. La lightbox de WordPress est coupée.
 - **Titres dans un mega menu ou le bandeau du haut** : rendus en paragraphe (`data-mrz-heading`, classe `mrz-heading--h<n>`), même apparence.
 - **Paragraphe** : `{year}` et `{site}` remplacés par l'année et le nom du site (copyright du footer).
-- **Icônes sociales** : toujours à la couleur du texte, sans les couleurs des réseaux (le CSS de WordPress pour ce bloc n'est pas chargé ; taille : `--mrz-social-icon-size`).
+- **Icônes sociales** : toujours à la couleur du texte, sans les couleurs des réseaux (le CSS de WordPress pour ce bloc n'est pas chargé, ni ses styles « Logos seulement » et « Pilule » ; taille : `--mrz-social-icon-size`).
 - **Styles globaux** : les couleurs, dégradés, tailles et ombres par défaut de WordPress sont retirés (`mrz_theme_trim_default_presets()`) ; seuls ceux du thème existent.
 
 ## Blocs sur mesure du parent (`blocks/`)
