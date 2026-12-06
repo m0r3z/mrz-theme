@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 (06/12/2026)
+
+- Sections globales : elles s'ouvrent dans l'éditeur de blocs, comme les pages, au lieu de l'éditeur classique. L'emplacement et les conditions restent dans la barre latérale.
+
 ## 0.1.2 (05/12/2026)
 
 - Accordéons de la fiche produit (Description, Informations complémentaires, Avis et onglets ajoutés) : ils retrouvent leur style. Leur balisage `.mrz-accordion__item` n'avait plus de CSS depuis le retrait du constructeur ; ils prennent désormais les règles des blocs Détails (trait, question, icône, ouverture animée).
