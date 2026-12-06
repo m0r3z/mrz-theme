@@ -119,6 +119,8 @@ function mrz_theme_block_type_args( $args, $name ) {
 			'type'    => 'boolean',
 			'default' => false,
 		);
+		// Pas de vidéo YouTube, Vimeo… en fond : iframe lourde en lecture automatique, sans pause (Lighthouse, RGAA 13.8).
+		$args['attributes']['allowedVideoProviders']['default'] = array();
 	}
 
 	return $args;

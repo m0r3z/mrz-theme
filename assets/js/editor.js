@@ -24,6 +24,8 @@
 		if ( 'core/cover' === name ) {
 			attributes.mrzParallax = { type: 'string', default: '' };
 			attributes.mrzVideoMobile = { type: 'boolean', default: false };
+			// Pas de vidéo YouTube, Vimeo… en fond (inc/blocks.php).
+			attributes.allowedVideoProviders = Object.assign( {}, attributes.allowedVideoProviders, { default: [] } );
 		}
 		return Object.assign( {}, settings, { attributes: attributes } );
 	} );
