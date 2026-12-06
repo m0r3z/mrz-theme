@@ -310,12 +310,10 @@
 
 /*
  * Blocs Panier et Commande de WooCommerce : leur mise en page vient de leurs propres
- * CSS (wc-blocks-style-cart, -checkout). Leurs boutons (.wp-element-button) attendent le
- * style de bouton du thème, que WordPress donne par theme.json ou classic-theme-styles,
- * tous deux retirés par le thème (inc/setup.php) : on le donne ici, avec les variables.
+ * CSS (wc-blocks-style-cart, -checkout). Leurs boutons de composants passent devant le style
+ * de bouton du thème (src/css/blocks.css) : on le redonne ici, avec les variables.
  */
-.wc-block-components-button:not(.is-link),
-.wp-element-button {
+.wc-block-components-button:not(.is-link) {
 	min-height: 0;
 	padding: var(--mrz-button-padding, var(--mrz-button-padding-y) var(--mrz-button-padding-x));
 	border: var(--mrz-button-border-width) solid var(--mrz-button-bg);
@@ -332,8 +330,7 @@
 	cursor: pointer;
 }
 
-.wc-block-components-button:not(.is-link):hover,
-.wp-element-button:hover {
+.wc-block-components-button:not(.is-link):hover {
 	background: var(--mrz-button-bg);
 	color: var(--mrz-button-color);
 	filter: brightness(1.08);

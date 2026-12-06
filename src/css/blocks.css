@@ -156,8 +156,12 @@
 	margin-block-start: var(--mrz-space-md);
 }
 
-/* Boutons : ceux du thème (variables --mrz-button-*). Style « Contour » natif, style « Lien fléché » du thème. */
-.wp-block-button__link {
+/*
+ * Boutons : ceux du thème (variables --mrz-button-*), pour les blocs Bouton et pour les boutons
+ * des blocs d'extensions (.wp-element-button, WooCommerce). Style « Contour » natif, style « Lien fléché » du thème.
+ */
+.wp-block-button__link,
+.wp-element-button {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -177,7 +181,8 @@
 	transition: background-color 0.2s var(--mrz-ease), color 0.2s var(--mrz-ease), border-color 0.2s var(--mrz-ease);
 }
 
-.wp-block-button__link:hover {
+.wp-block-button__link:hover,
+.wp-element-button:hover {
 	filter: brightness(1.08);
 }
 
