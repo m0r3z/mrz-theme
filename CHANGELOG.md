@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.8 (06/12/2026)
+
+- Images : les SVG des blocs Image, Média et texte et Galerie ne reçoivent plus l'arrondi du thème, qui rognait les icônes (une icône de 18 px avec 24 px d'arrondi perdait ses coins). Les photos gardent leurs coins arrondis.
+- Menu mobile plein écran : le bouton fermer est toujours en haut à droite, dans la marge du site, centré sur la hauteur du header. Il ne se cale plus sur la position du burger (calcul retiré de main.js), qui le décalait quand le bouton Menu était plus large que la croix.
+
 ## 0.1.7 (06/12/2026)
 
 - Articles : le contenu suit les largeurs de WordPress. Colonne de lecture de 48rem, et chaque bloc peut passer en grande largeur (64rem, celle de l'image à la une) ou en pleine largeur (tout l'écran) ; l'éditeur montre les mêmes largeurs. Remplace la colonne fixe de la 0.1.5. Le contenu prend les mêmes règles d'espacement que les pages.
