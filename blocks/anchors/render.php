@@ -11,7 +11,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$mrz_post_id = isset( $_GET['post_id'] ) && defined( 'REST_REQUEST' ) && REST_REQUEST ? absint( $_GET['post_id'] ) : get_the_ID(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- aperçu de l'éditeur, lecture seule.
+// Aperçu de l'éditeur : le contenu édité, seulement pour qui peut le modifier. Sur le site : le contenu affiché.
+$mrz_post_id = isset( $_GET['post_id'] ) && defined( 'REST_REQUEST' ) && REST_REQUEST ? absint( $_GET['post_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- lecture seule, droits vérifiés ci-dessous.
+if ( $mrz_post_id && ! current_user_can( 'edit_post', $mrz_post_id ) ) {
+	return;
+}
+if ( ! $mrz_post_id ) {
+	$mrz_post_id = mrz_theme_displayed_id() ? mrz_theme_displayed_id() : get_the_ID();
+}
 $mrz_items   = mrz_theme_anchor_items( (int) $mrz_post_id );
 if ( ! $mrz_items ) {
 	return;

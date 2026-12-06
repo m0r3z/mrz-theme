@@ -85,7 +85,7 @@ add_filter( 'pll_get_post_types', 'mrz_theme_translatable_global_sections' );
 function mrz_theme_render_global_section( $section_id ) {
 	static $rendering = array();
 
-	// Section insérée à la main dans une page : sa traduction, si elle existe.
+	// Section appelée par code ou dans un mega menu : sa traduction, si elle existe.
 	$section_id = mrz_theme_translated_id( $section_id );
 	if ( ! $section_id || isset( $rendering[ $section_id ] ) || 'mrz_section' !== get_post_type( $section_id ) || 'publish' !== get_post_status( $section_id ) ) {
 		return;
@@ -101,6 +101,48 @@ function mrz_theme_render_global_section( $section_id ) {
 }
 
 /**
+ * Sections globales publiées, lues une fois par page avec leurs réglages.
+ *
+ * @return WP_Post[]
+ */
+function mrz_theme_published_sections() {
+	static $sections = null;
+
+	if ( null === $sections ) {
+		$sections = get_posts(
+			array(
+				'post_type'      => 'mrz_section',
+				'post_status'    => 'publish',
+				'posts_per_page' => 50,
+				'no_found_rows'  => true,
+			)
+		);
+	}
+
+	return $sections;
+}
+
+/**
+ * Sections qui peuvent apparaître sur la page en cours : celles accrochées à un emplacement
+ * dont les conditions correspondent, et celles sans emplacement (mega menu, appel par code).
+ *
+ * @return int[]
+ */
+function mrz_theme_page_sections() {
+	$hooks = mrz_theme_global_section_hooks();
+	$ids   = array();
+
+	foreach ( mrz_theme_published_sections() as $section ) {
+		$hook = (string) get_post_meta( $section->ID, 'mrz_section_hook', true );
+		if ( '' === $hook || ( isset( $hooks[ $hook ] ) && mrz_theme_global_section_matches( $section->ID ) ) ) {
+			$ids[] = $section->ID;
+		}
+	}
+
+	return $ids;
+}
+
+/**
  * Accroche chaque section globale publiée à son emplacement.
  */
 function mrz_theme_hook_global_sections() {
@@ -108,39 +150,20 @@ function mrz_theme_hook_global_sections() {
 		return;
 	}
 
-	$section_ids = get_posts(
-		array(
-			'post_type'      => 'mrz_section',
-			'post_status'    => 'publish',
-			'posts_per_page' => 50,
-			'fields'         => 'ids',
-			'no_found_rows'  => true,
-			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- quelques sections au plus.
-				array(
-					'key'     => 'mrz_section_hook',
-					'value'   => '',
-					'compare' => '!=',
-				),
-			),
-		)
-	);
-
-	$hooks = mrz_theme_global_section_hooks();
-
-	foreach ( $section_ids as $section_id ) {
+	foreach ( mrz_theme_page_sections() as $section_id ) {
 		$hook = get_post_meta( $section_id, 'mrz_section_hook', true );
-		if ( ! isset( $hooks[ $hook ] ) || ! mrz_theme_global_section_matches( $section_id ) ) {
+		if ( '' === $hook ) {
 			continue;
 		}
 
-		$priority = (int) get_post_meta( $section_id, 'mrz_section_priority', true );
+		$priority = get_post_meta( $section_id, 'mrz_section_priority', true );
 
 		add_action(
 			$hook,
 			static function () use ( $section_id ) {
 				mrz_theme_render_global_section( $section_id );
 			},
-			$priority ? $priority : 10
+			'' === $priority ? 10 : (int) $priority
 		);
 	}
 }
@@ -175,6 +198,9 @@ function mrz_theme_global_section_matches( $section_id ) {
  */
 function mrz_theme_request_matches( $post_types, $post_ids ) {
 	$queried_id = get_queried_object_id();
+
+	// Polylang : un ID saisi dans une langue vaut aussi pour sa traduction.
+	$post_ids = array_unique( array_merge( $post_ids, array_map( 'mrz_theme_translated_id', $post_ids ) ) );
 
 	if ( $post_ids && ( is_singular() || is_home() || ( function_exists( 'is_shop' ) && is_shop() ) ) ) {
 		$current_id = ( function_exists( 'is_shop' ) && is_shop() ) ? (int) wc_get_page_id( 'shop' ) : $queried_id;

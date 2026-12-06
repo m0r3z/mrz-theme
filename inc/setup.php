@@ -134,7 +134,22 @@ add_filter( 'body_class', 'mrz_theme_body_classes' );
  * @return bool
  */
 function mrz_theme_is_transparent_header() {
-	if ( ! is_singular() || mrz_theme_page_option( '_mrz_hide_header' ) ) {
+	static $transparent = null;
+	if ( null === $transparent ) {
+		$transparent = mrz_theme_compute_transparent_header();
+	}
+
+	return $transparent;
+}
+
+/**
+ * Calcule le header transparent (voir mrz_theme_is_transparent_header()).
+ *
+ * @return bool
+ */
+function mrz_theme_compute_transparent_header() {
+	$displayed_id = mrz_theme_displayed_id();
+	if ( ! $displayed_id || mrz_theme_page_option( '_mrz_hide_header' ) ) {
 		return false;
 	}
 
@@ -153,8 +168,11 @@ function mrz_theme_is_transparent_header() {
 		return false;
 	}
 
-	// La page commence par une Couverture (image ou vidéo de fond).
-	$first = mrz_theme_first_block( get_queried_object_id() );
+	// La page commence par une Couverture : seulement là où le contenu ouvre la page (pas sous le titre d'un article).
+	if ( is_singular() && ! is_page() ) {
+		return false;
+	}
+	$first = mrz_theme_first_block( $displayed_id );
 
 	return $first && 'core/cover' === $first['blockName'];
 }

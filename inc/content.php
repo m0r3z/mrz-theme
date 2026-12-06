@@ -28,13 +28,58 @@ function mrz_theme_render_content( $post_id ) {
 }
 
 /**
+ * Contenu dont les blocs remplissent la page affichée : la page ou le contenu seul, la page
+ * des articles, la page Boutique ou la page 404 quand leur contenu est affiché.
+ *
+ * @return int 0 si la page n'affiche aucun contenu en blocs.
+ */
+function mrz_theme_displayed_id() {
+	if ( is_singular() ) {
+		return (int) get_queried_object_id();
+	}
+	if ( is_home() ) {
+		return mrz_theme_blog_sections_page();
+	}
+	if ( function_exists( 'mrz_theme_shop_has_sections' ) && mrz_theme_shop_has_sections() ) {
+		return (int) wc_get_page_id( 'shop' );
+	}
+	if ( is_404() ) {
+		$page_id = mrz_theme_translated_id( mrz_theme_option( 'page_404' ) );
+		return $page_id && 'publish' === get_post_status( $page_id ) ? (int) $page_id : 0;
+	}
+
+	return 0;
+}
+
+/**
+ * Blocs d'un contenu, compositions synchronisées remplacées par leurs propres blocs.
+ *
+ * @param int $post_id Contenu concerné.
+ * @return array Blocs analysés par parse_blocks().
+ */
+function mrz_theme_content_blocks( $post_id ) {
+	$blocks = array();
+
+	foreach ( parse_blocks( (string) get_post_field( 'post_content', $post_id ) ) as $block ) {
+		$ref = (int) ( $block['attrs']['ref'] ?? 0 );
+		if ( 'core/block' === $block['blockName'] && $ref && 'wp_block' === get_post_type( $ref ) ) {
+			$blocks = array_merge( $blocks, parse_blocks( (string) get_post_field( 'post_content', $ref ) ) );
+		} else {
+			$blocks[] = $block;
+		}
+	}
+
+	return $blocks;
+}
+
+/**
  * Premier bloc du contenu, hors blocs vides (retours à la ligne entre deux blocs).
  *
  * @param int $post_id Contenu concerné.
  * @return array|null Bloc analysé par parse_blocks().
  */
 function mrz_theme_first_block( $post_id ) {
-	foreach ( parse_blocks( (string) get_post_field( 'post_content', $post_id ) ) as $block ) {
+	foreach ( mrz_theme_content_blocks( $post_id ) as $block ) {
 		if ( ! empty( $block['blockName'] ) ) {
 			return $block;
 		}

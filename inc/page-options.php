@@ -41,15 +41,13 @@ function mrz_theme_page_option_post_types() {
 /**
  * Lit un réglage de la page affichée.
  *
- * @param string $key Clé de meta (_mrz_hide_title…).
- * @return string Valeur ('' si non réglé ou hors d'un contenu seul).
+ * @param string $key Clé de meta (_mrz_hide_header…).
+ * @return string Valeur ('' si non réglé ou si la page n'affiche pas de contenu en blocs).
  */
 function mrz_theme_page_option( $key ) {
-	if ( ! is_singular() ) {
-		return '';
-	}
+	$displayed_id = mrz_theme_displayed_id();
 
-	return (string) get_post_meta( get_queried_object_id(), $key, true );
+	return $displayed_id ? (string) get_post_meta( $displayed_id, $key, true ) : '';
 }
 
 /**

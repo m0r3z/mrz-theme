@@ -354,7 +354,7 @@ function mrz_theme_anchor_items( $post_id ) {
 		return $all;
 	}
 
-	foreach ( parse_blocks( (string) get_post_field( 'post_content', $post_id ) ) as $block ) {
+	foreach ( mrz_theme_content_blocks( $post_id ) as $block ) {
 		if ( empty( $block['blockName'] ) || ! preg_match( '#^\s*<[a-z0-9]+\b[^>]*\sid="([^"]+)"#i', (string) $block['innerHTML'], $match ) ) {
 			continue;
 		}
@@ -393,35 +393,18 @@ add_filter( 'wp_get_loading_optimization_attributes', 'mrz_theme_menu_image_load
 
 /**
  * Animations au défilement : motion.js et la classe mrz-motion-js sont posés dans <head>, avant
- * le contenu, si la page affichée ou une section globale publiée contient un bloc animé.
- * Jamais pendant le rendu du contenu (extraits, flux).
+ * le contenu, si la page affichée ou une section globale de la page contient un bloc animé,
+ * compositions synchronisées comprises. Jamais pendant le rendu du contenu (extraits, flux).
  */
 function mrz_theme_block_motion() {
-	$ids = array();
-	if ( is_singular() ) {
-		$ids[] = get_queried_object_id();
-	} elseif ( is_home() ) {
-		$ids[] = (int) get_option( 'page_for_posts' );
-	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
-		$ids[] = (int) wc_get_page_id( 'shop' );
-	} elseif ( is_404() ) {
-		$ids[] = (int) mrz_theme_translated_id( mrz_theme_option( 'page_404' ) );
-	}
+	$ids = array_merge( array( mrz_theme_displayed_id() ), mrz_theme_page_sections() );
 
-	$sections = get_posts(
-		array(
-			'post_type'      => 'mrz_section',
-			'post_status'    => 'publish',
-			'posts_per_page' => 50,
-			'fields'         => 'ids',
-			'no_found_rows'  => true,
-		)
-	);
-
-	foreach ( array_filter( array_merge( $ids, $sections ) ) as $post_id ) {
-		if ( str_contains( (string) get_post_field( 'post_content', $post_id ), '"mrzMotion":"' ) ) {
-			mrz_theme_motion_init();
-			return;
+	foreach ( array_filter( $ids ) as $post_id ) {
+		foreach ( mrz_theme_content_blocks( $post_id ) as $block ) {
+			if ( preg_match( '/"mrzMotion":"[^"]/', serialize_block( $block ) ) ) {
+				mrz_theme_motion_init();
+				return;
+			}
 		}
 	}
 }
