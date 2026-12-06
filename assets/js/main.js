@@ -124,17 +124,6 @@
 			panel.classList.add( 'is-open' );
 		} );
 		body.classList.add( 'mrz-menu-open' );
-		/*
-		 * Plein écran : le bouton fermer se place exactement sur le burger, mesuré après le
-		 * blocage du défilement et positionné par la gauche (même repère que la mesure).
-		 */
-		var burger = document.querySelector( '.mrz-burger' );
-		if ( 'fullscreen' === panel.getAttribute( 'data-mrz-style' ) && burger ) {
-			var box = burger.getBoundingClientRect();
-			panel.style.setProperty( '--mrz-close-top', box.top + 'px' );
-			panel.style.setProperty( '--mrz-close-left', box.left + 'px' );
-			panel.style.setProperty( '--mrz-close-right', 'auto' );
-		}
 		setExpanded( true );
 		if ( ! isDropdown ) {
 			setPageInert( true );

@@ -726,12 +726,11 @@
 		margin-bottom: var(--mrz-space-md);
 	}
 
-	/* Plein écran : le bouton fermer prend la place exacte du burger (mesurée par main.js). */
+	/* Plein écran : le bouton fermer en haut à droite, dans la marge du site, centré sur la hauteur du header. */
 	.mrz-offcanvas--fullscreen .mrz-offcanvas__close {
 		position: fixed;
-		top: var(--mrz-close-top, 1rem);
-		right: var(--mrz-close-right, var(--mrz-gutter));
-		left: var(--mrz-close-left, auto);
+		top: calc(var(--wp-admin--admin-bar--height, 0px) + (var(--mrz-header-height, 4.5rem) - 2.75rem) / 2);
+		right: var(--mrz-gutter);
 		z-index: 1;
 		margin: 0;
 	}
