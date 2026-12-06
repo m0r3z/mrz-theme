@@ -99,9 +99,13 @@ function mrz_theme_editor_palette( $theme_json ) {
 		array(
 			'version'  => 3,
 			'settings' => array(
-				'color' => array(
+				'color'    => array(
 					'palette'   => $palette,
 					'gradients' => $gradients,
+				),
+				// Visibilité par écran des blocs : deux écrans, comme le header. « Mobile » jusqu'au point de rupture du menu (Customizer), « Ordinateur » au-delà.
+				'viewport' => array(
+					'mobile' => max( 600, absint( mrz_theme_option( 'mobile_breakpoint' ) ) ) . 'px',
 				),
 			),
 		)

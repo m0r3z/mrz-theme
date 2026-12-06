@@ -14,6 +14,7 @@ Fiche de référence pour l'IA, lue avant de construire une page. Les règles g�
 Les dispositions se règlent dans le bloc, jamais en CSS. Ne pas refaire en CSS une grille, une rangée, un écart ou un alignement que le bloc sait faire.
 - **Grille** : Groupe en mise en page grille. Largeur minimale de colonne (les colonnes se replient seules, sans point de rupture) : `"layout":{"type":"grid","minimumColumnWidth":"16rem"}` ; nombre de colonnes fixe : `"layout":{"type":"grid","columnCount":3}`.
 - **Rangée** : Groupe en `"layout":{"type":"flex","flexWrap":"nowrap"}` (ou `wrap` pour passer à la ligne). **Pile** : `"layout":{"type":"flex","orientation":"vertical"}`.
+- **Masquer un bloc sur mobile ou sur ordinateur** : réglage natif du bloc (barre latérale, « Masquer »), jamais de CSS. Deux écrans seulement, comme le header : « Mobile » jusqu'au point de rupture du menu (Customizer), « Ordinateur » au-delà (`settings.viewport` réglé par `mrz_theme_editor_palette()`). Balisage : `"metadata":{"blockVisibility":{"viewport":{"mobile":false}}}`.
 - **Justification** : dans le `layout` (`"justifyContent":"space-between"`, `"center"`, `"right"` ; `"verticalAlignment":"center"` pour une Rangée).
 - **Écart entre blocs** : `blockGap` sur un préréglage du thème, `"style":{"spacing":{"blockGap":"var:preset|spacing|md"}}`.
 - **Largeur** : mise en page contrainte (`contentSize`, `wideSize`), alignements `wide` et `full`.
