@@ -441,7 +441,7 @@
 
 /*
  * Fiche produit : description, informations complémentaires et avis en accordéons
- * (classes et variables --mrz-accordion-* de la section Accordéon).
+ * (variables --mrz-accordion-* et règles des blocs Détails, src/css/blocks.css).
  */
 .woocommerce div.product .mrz-product-details {
 	clear: both;

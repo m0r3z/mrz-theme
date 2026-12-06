@@ -89,23 +89,8 @@ function mrz_theme_first_block( $post_id ) {
 }
 
 /**
- * Chargement d'une image de section : prioritaire dans la première section de la page
- * (image principale, LCP), différé ailleurs.
- *
- * @return array Attributs loading, fetchpriority et decoding pour wp_get_attachment_image().
- */
-function mrz_theme_section_image_loading() {
-	$is_first = empty( $GLOBALS['mrz_theme_in_menu'] ) && 1 === ( $GLOBALS['mrz_theme_section_index'] ?? 0 );
-
-	return array(
-		'loading'       => $is_first ? 'eager' : 'lazy',
-		'fetchpriority' => $is_first ? 'high' : 'auto',
-		'decoding'      => $is_first ? 'sync' : 'async',
-	);
-}
-
-/**
- * Image de fond d'une section : une vraie <img> décorative, recadrée sur toute la section.
+ * Image de fond de la bannière d'article : une vraie <img> décorative, recadrée sur toute
+ * la bannière. En haut de page, c'est l'image principale (LCP) : chargement prioritaire.
  *
  * @param int $image_id ID de l'image.
  */
@@ -115,10 +100,13 @@ function mrz_theme_section_background_image( $image_id ) {
 		'full',
 		false,
 		array(
-			'class' => 'mrz-section__bg',
-			'alt'   => '',
-			'sizes' => '100vw',
-		) + mrz_theme_section_image_loading()
+			'class'         => 'mrz-section__bg',
+			'alt'           => '',
+			'sizes'         => '100vw',
+			'loading'       => 'eager',
+			'fetchpriority' => 'high',
+			'decoding'      => 'sync',
+		)
 	);
 }
 

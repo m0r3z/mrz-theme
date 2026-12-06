@@ -54,15 +54,12 @@ function mrz_theme_logo( $context = 'header' ) {
 
 /**
  * Bouton Menu sur ordinateur : none (mobile seulement), replace (à la place du menu
- * principal) ou add (en plus). L'ancienne case cochée vaut replace.
+ * principal) ou add (en plus).
  *
  * @return string
  */
 function mrz_theme_menu_button_desktop() {
 	$value = mrz_theme_option( 'menu_button_desktop' );
-	if ( true === $value || '1' === $value || 1 === $value ) {
-		return 'replace';
-	}
 
 	return in_array( $value, array( 'replace', 'add' ), true ) ? $value : 'none';
 }
@@ -344,8 +341,8 @@ function mrz_theme_listing_title() {
  *
  * Le bandeau défile avec la page ; un header sticky reste seul en haut. Sous un header
  * transparent, main.js décale le header de la partie visible du bandeau.
- * Comme dans un mega menu, ses sections ne comptent pas dans le rang des sections
- * (la première section de la page garde l'image prioritaire) et leurs titres sont des paragraphes.
+ * Comme dans un mega menu, ses images ne prennent pas la priorité de chargement (l'image
+ * principale de la page la garde), et ses titres sont des paragraphes.
  *
  * Les mêmes sections ouvrent le panneau du panier (WooCommerce) : une seule section
  * globale pour le haut du site et le haut du panier.

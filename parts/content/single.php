@@ -13,10 +13,6 @@ $mrz_theme_banner = mrz_theme_is_post_banner();
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( $mrz_theme_banner ? 'mrz-post--banner' : 'mrz-container py-16' ); ?>>
 	<?php if ( $mrz_theme_banner ) : ?>
-		<?php
-		// Première section de la page : son image est l'image principale (chargement prioritaire).
-		$GLOBALS['mrz_theme_section_index'] = ( $GLOBALS['mrz_theme_section_index'] ?? 0 ) + 1;
-		?>
 		<header class="mrz-section mrz-post-banner mrz-bg--none mrz-space--large mrz-height--large mrz-has-bg-image mrz-has-image">
 			<?php mrz_theme_section_background_image( get_post_thumbnail_id() ); ?>
 			<div class="mrz-container">

@@ -52,7 +52,7 @@ $mrz_style    = array_key_exists( $mrz_style, mrz_theme_mobile_menu_styles() ) ?
 		<?php endif; ?>
 		<?php mrz_theme_language_switcher( 'mrz-lang--mobile' ); ?>
 		<?php
-		// Les sections du menu ne comptent pas dans le rang des sections de la page (image prioritaire).
+		// Sections du menu : leurs images ne prennent pas la priorité de chargement (image principale de la page).
 		$GLOBALS['mrz_theme_in_menu'] = true;
 		do_action( 'mrz_mobile_menu_end' );
 		$GLOBALS['mrz_theme_in_menu'] = false;

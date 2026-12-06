@@ -2,8 +2,7 @@
 /**
  * Lightbox : images en grand (taille réelle si l'écran est trop petit, au clic),
  * vidéos YouTube et fichiers MP4 ou WebM, dans un <dialog> natif. Ouverte par
- * la section Galerie, les liens vers une image ou une vidéo d'un texte, et les galeries
- * natives [gallery].
+ * les liens vers une image ou une vidéo d'un texte, et par les galeries.
  * Le script ne se charge que sur les pages qui en ont besoin.
  *
  * @package mrz-theme

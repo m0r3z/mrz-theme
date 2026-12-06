@@ -1,10 +1,10 @@
 /**
- * MRZ Theme : vidéo de fond de section (vanilla, sans dépendance).
+ * MRZ Theme : vidéo de fond des Couvertures (vanilla, sans dépendance).
  *
  * L'image de fond reste affichée tant que la vidéo n'a pas démarré. La vidéo ne se
  * télécharge qu'une fois la page chargée, jamais sur mobile (sauf réglage), ni si le
  * visiteur limite les animations ou économise ses données. Bouton pause toujours affiché
- * pendant la lecture (RGAA 13.8). Chargé seulement par mrz_theme_section_background_video().
+ * pendant la lecture (RGAA 13.8). Chargé seulement par mrz_theme_render_cover_video().
  */
 ( function () {
 	'use strict';

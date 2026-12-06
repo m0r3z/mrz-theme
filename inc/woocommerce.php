@@ -553,7 +553,7 @@ add_action( 'woocommerce_product_thumbnails', 'mrz_theme_product_gallery_thumbs'
 
 /**
  * Accordéons de la fiche produit : même balisage et mêmes variables
- * (--mrz-accordion-*) que la section Accordéon. <details> natif, sans JS.
+ * (--mrz-accordion-*) que les blocs Détails. <details> natif, sans JS.
  */
 function mrz_theme_product_details() {
 	$tabs = apply_filters( 'woocommerce_product_tabs', array() );
