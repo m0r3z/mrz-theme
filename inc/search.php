@@ -9,7 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 // Portée de la recherche (Customizer) : posée avant la requête, une recherche de produits devient la page boutique de WooCommerce.
 function mrz_theme_search_scope( $query_vars ) {
-	if ( is_admin() || ! isset( $query_vars['s'] ) ) {
+	// Un type déjà demandé (recherche de produits de WooCommerce…) passe avant la portée.
+	if ( is_admin() || ! isset( $query_vars['s'] ) || ! empty( $query_vars['post_type'] ) ) {
 		return $query_vars;
 	}
 
