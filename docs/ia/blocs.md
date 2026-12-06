@@ -8,7 +8,7 @@ Fiche de référence pour l'IA, lue avant de construire une page. Les règles g�
 - **Dégradés** : quatre, tirés de la palette (`primary-dark`, `primary-secondary`, `background-light`, `dark-secondary`). Pas de dégradé libre. Chacun porte la couleur de texte (Sombre ou Clair) la plus lisible sur ses deux extrémités, calculée depuis la palette (`mrz_theme_editor_gradients()`) ; titres, liens et focus la suivent.
 - **Tailles de texte** : `small`, `medium`, `large` (variables `--mrz-text-sm`, `--mrz-body-size`, `--mrz-text-lg`). Les titres ont leur taille par niveau.
 - **Espacements** (marges intérieures, écart entre blocs) : `xs`, `sm`, `md`, `lg`, `xl` (échelle `--mrz-space-*`) et `section-sm`, `section`, `section-lg` (`--spacing-section*`). Pas de marge extérieure.
-- **Largeurs** : contenu `--mrz-container` (réglage du Customizer), large `--mrz-container-wide`. Une largeur de lecture : Groupe en mise en page contrainte avec `contentSize` `var(--mrz-container-narrow)`.
+- **Largeurs** : contenu `--mrz-container` (réglage du Customizer), large `--mrz-container-wide`. Une largeur de lecture : Groupe en mise en page contrainte avec `contentSize` `var(--mrz-container-narrow)`. Articles (et CPT sans gabarit propre) : contenu 48rem, large 64rem, pleine largeur sur l'écran (`.mrz-post-content`, `mrz_theme_post_editor_width()` pour l'éditeur).
 
 ## Mise en page d'une page
 - Le contenu est posé dans `.mrz-blocks`, en mise en page contrainte avec les marges du site (`has-global-padding`). Un bloc pleine largeur (`alignfull`) touche les bords ; ses enfants retrouvent les marges du site.

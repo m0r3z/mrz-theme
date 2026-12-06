@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7 (06/12/2026)
+
+- Articles : le contenu suit les largeurs de WordPress. Colonne de lecture de 48rem, et chaque bloc peut passer en grande largeur (64rem, celle de l'image à la une) ou en pleine largeur (tout l'écran) ; l'éditeur montre les mêmes largeurs. Remplace la colonne fixe de la 0.1.5. Le contenu prend les mêmes règles d'espacement que les pages.
+- Article en disposition classique : l'image à la une est de nouveau centrée (une marge de WordPress sur les `<figure>` annulait son centrage).
+
 ## 0.1.6 (06/12/2026)
 
 - Menu MRZ Theme > Compositions : ouvre l'écran Compositions de WordPress (aperçus, catégories, synchronisées ou non, « Mes compositions ») au lieu de la simple liste des compositions synchronisées.
