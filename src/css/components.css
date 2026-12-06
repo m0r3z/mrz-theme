@@ -12,18 +12,6 @@
 		padding-inline: var(--mrz-gutter);
 	}
 
-	.mrz-container--wide {
-		max-width: calc(var(--mrz-container-wide) + 2 * var(--mrz-gutter));
-	}
-
-	.mrz-container--narrow {
-		max-width: calc(var(--mrz-container-narrow) + 2 * var(--mrz-gutter));
-	}
-
-	.mrz-container--full {
-		width: 100%;
-	}
-
 	.mrz-page-title {
 		font-size: var(--mrz-h1);
 	}
@@ -119,14 +107,6 @@
 		letter-spacing: var(--mrz-topbar-letter-spacing);
 		text-transform: var(--mrz-topbar-text-transform);
 		text-align: center;
-	}
-
-	.mrz-topbar .mrz-prose {
-		font-size: inherit;
-	}
-
-	.mrz-topbar .mrz-prose > * {
-		margin-block: 0;
 	}
 
 	.mrz-header-transparent:not(.mrz-header-sticky) .mrz-header {
@@ -888,7 +868,6 @@
 	}
 
 	/* Champs pleine largeur (le style vient de base.css et des variables --mrz-field-*). */
-	.mrz-input,
 	.mrz-comments input[type="text"],
 	.mrz-comments input[type="email"],
 	.mrz-comments input[type="url"],
@@ -896,42 +875,21 @@
 		width: 100%;
 	}
 
-	/* Section à image de fond (bannière d'article) : rang, espacement, hauteur */
+	/* Section à image de fond (bannière d'article) : espacement et hauteur. */
 	.mrz-section {
 		position: relative;
-	}
-
-	.mrz-space--normal {
-		padding-block: var(--spacing-section);
-	}
-
-	.mrz-space--compact {
-		padding-block: var(--spacing-section-sm);
 	}
 
 	.mrz-space--large {
 		padding-block: var(--spacing-section-lg);
 	}
 
-	/* Hauteur : grande ou plein écran, contenu centré verticalement. */
-	.mrz-height--large,
-	.mrz-height--screen {
+	/* Hauteur de la bannière, contenu centré verticalement. */
+	.mrz-height--large {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-	}
-
-	.mrz-height--large {
 		min-height: var(--mrz-section-height-large);
-	}
-
-	.mrz-height--screen {
-		min-height: var(--mrz-section-height-screen);
-	}
-
-	/* Sous un header transparent, la première section passe sous le header : tout l'écran. */
-	.mrz-header-transparent .mrz-main > .mrz-height--screen:first-child {
-		min-height: 100svh;
 	}
 
 	/*
@@ -1618,17 +1576,6 @@
 		}
 	}
 
-	/* Texte libre : surtitre, alignement, boutons. */
-	.mrz-eyebrow {
-		margin: 0 0 var(--mrz-space-sm);
-		color: var(--mrz-eyebrow-color, var(--mrz-link-color));
-		font-family: var(--mrz-eyebrow-font-family, inherit);
-		font-size: var(--mrz-eyebrow-size);
-		font-weight: var(--mrz-eyebrow-weight);
-		letter-spacing: var(--mrz-eyebrow-letter-spacing);
-		text-transform: var(--mrz-eyebrow-text-transform);
-	}
-
 	/* Cartes des articles */
 	.mrz-card {
 		position: relative;
@@ -1664,14 +1611,9 @@
 		z-index: 1;
 	}
 
-	/* Texte riche (contenu de l'éditeur classique et des champs WYSIWYG) */
+	/* Texte courant des articles, des archives et des descriptions WooCommerce. */
 	.mrz-prose > * + * {
 		margin-top: var(--mrz-prose-space);
-	}
-
-	/* Le titre colle à son surtitre ; les boutons du Texte libre prennent un peu d'air. */
-	.mrz-prose > .mrz-eyebrow + * {
-		margin-top: 0;
 	}
 
 	.mrz-prose h2 {

@@ -121,7 +121,7 @@
 		border-radius: var(--radius-base);
 	}
 
-	/* Classes d'alignement de WordPress (images de l'éditeur classique). */
+	/* Classes d'alignement de WordPress (blocs alignés à gauche ou à droite). */
 	.alignleft {
 		float: left;
 		margin: var(--mrz-space-2xs) var(--mrz-space-lg) var(--mrz-space-md) 0;

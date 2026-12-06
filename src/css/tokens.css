@@ -90,7 +90,7 @@
 	--mrz-title-highlight-style: normal; /* italic pour garder l'italique */
 	/* --mrz-title-highlight-color-on-image : mot en couleur sur une image de fond (couleur du texte par défaut). */
 
-	/* Surtitre (Texte libre) : petite ligne au-dessus du titre. Couleur : --mrz-eyebrow-color, celle des liens par défaut. */
+	/* Surtitre (style de paragraphe) : petite ligne au-dessus du titre. Couleur : --mrz-eyebrow-color, celle des liens par défaut. */
 	--mrz-eyebrow-size: var(--mrz-text-sm);
 	--mrz-eyebrow-weight: 600;
 	--mrz-eyebrow-text-transform: uppercase;
@@ -344,7 +344,6 @@
 
 	/* Hauteur des sections (réglage « Hauteur ») */
 	--mrz-section-height-large: 70svh;
-	--mrz-section-height-screen: calc(100svh - var(--mrz-header-offset));
 
 	--mrz-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
