@@ -262,11 +262,11 @@ msgid "Borders and lines"
 msgstr ""
 
 #: inc/customizer.php:86
-msgid "Text on light backgrounds, \"Dark\" sections."
+msgid "Text on light backgrounds; also a background of the palette."
 msgstr ""
 
 #: inc/customizer.php:87
-msgid "Text on dark backgrounds, \"Light\" sections."
+msgid "Text on dark backgrounds; also a background of the palette."
 msgstr ""
 
 #: inc/customizer.php:88
@@ -398,7 +398,7 @@ msgid "Transparent header when applicable"
 msgstr ""
 
 #: inc/customizer.php:408
-msgid "The header is transparent over the page until the user scrolls, on pages whose first section has a background image or video. A page can force it or turn it off (MRZ Theme box of the page)."
+msgid "The header is transparent over the page until the user scrolls, on pages that start with a Cover block (image or video background). A page can force it or turn it off (MRZ Theme box of the page)."
 msgstr ""
 
 #: inc/customizer.php:418
@@ -679,7 +679,7 @@ msgstr ""
 
 #: inc/global-sections.php:235
 #: inc/global-sections.php:367
-msgid "No location (mega menu only)"
+msgid "No location (mega menu or called by code)"
 msgstr ""
 
 #: inc/global-sections.php:242

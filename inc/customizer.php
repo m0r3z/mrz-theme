@@ -83,8 +83,8 @@ function mrz_theme_color_labels() {
  */
 function mrz_theme_color_descriptions() {
 	return array(
-		'dark'       => __( 'Text on light backgrounds, "Dark" sections.', 'mrz-theme' ),
-		'light'      => __( 'Text on dark backgrounds, "Light" sections.', 'mrz-theme' ),
+		'dark'       => __( 'Text on light backgrounds; also a background of the palette.', 'mrz-theme' ),
+		'light'      => __( 'Text on dark backgrounds; also a background of the palette.', 'mrz-theme' ),
 		'background' => __( 'Empty: white. The text takes Dark or Light, whichever reads best on it.', 'mrz-theme' ),
 		'body'       => __( 'Paragraphs on the site background, when they differ from the titles. Empty: same as the titles. Colored sections are not affected.', 'mrz-theme' ),
 	);
@@ -405,7 +405,7 @@ function mrz_theme_customize_register( $wp_customize ) {
 		'mrz_header_transparent',
 		array(
 			'label'       => __( 'Transparent header when applicable', 'mrz-theme' ),
-			'description' => __( 'The header is transparent over the page until the user scrolls, on pages whose first section has a background image or video. A page can force it or turn it off (MRZ Theme box of the page).', 'mrz-theme' ),
+			'description' => __( 'The header is transparent over the page until the user scrolls, on pages that start with a Cover block (image or video background). A page can force it or turn it off (MRZ Theme box of the page).', 'mrz-theme' ),
 			'section'     => 'mrz_header',
 			'type'        => 'checkbox',
 		)
@@ -721,6 +721,13 @@ function mrz_theme_customizer_css() {
 	$css .= '--mrz-logo-height-mobile:' . absint( mrz_theme_option( 'logo_height_mobile' ) ) . 'px;';
 	$css .= '--mrz-container:' . absint( mrz_theme_option( 'container_width' ) ) . 'px;';
 	$css .= '}';
+
+	// Dégradés de l'éditeur : texte, liens, titres et focus de la couleur la plus lisible sur le dégradé.
+	foreach ( mrz_theme_editor_gradients() as $gradient ) {
+		$class = '.has-' . $gradient['slug'] . '-gradient-background';
+		$css  .= $class . '{--color-text:' . $gradient['text'] . ';--color-muted:color-mix(in srgb,var(--color-text) 60%,transparent);--mrz-title-color:currentColor;--mrz-focus-color:var(--color-text);--mrz-link-color:var(--color-text);--mrz-title-highlight-color:currentColor}';
+		$css  .= $class . ':not(.has-text-color){color:var(--color-text)}';
+	}
 
 	// Header qui défile avec la page : seule la barre d'ancres collante masque le haut des sections.
 	$css .= 'html:has(.mrz-anchors--sticky){scroll-padding-top:calc(var(--mrz-anchors-height,0px) + var(--wp-admin--admin-bar--height,0px))}';

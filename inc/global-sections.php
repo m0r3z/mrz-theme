@@ -260,7 +260,7 @@ function mrz_theme_render_section_box( $post ) {
 
 	echo '<p><label for="mrz-section-hook"><strong>' . esc_html__( 'Location', 'mrz-theme' ) . '</strong></label><br>';
 	echo '<select id="mrz-section-hook" name="mrz_section_hook" class="widefat">';
-	foreach ( array( '' => __( 'No location (mega menu only)', 'mrz-theme' ) ) + mrz_theme_global_section_hooks() as $value => $label ) {
+	foreach ( array( '' => __( 'No location (mega menu or called by code)', 'mrz-theme' ) ) + mrz_theme_global_section_hooks() as $value => $label ) {
 		printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $value ), selected( $hook, $value, false ), esc_html( $label ) );
 	}
 	echo '</select></p>';
@@ -392,7 +392,7 @@ function mrz_theme_section_column_content( $column, $post_id ) {
 		/* translators: 1: location, 2: where it shows, 3: priority. */
 		echo esc_html( sprintf( __( '%1$s, %2$s (priority %3$d)', 'mrz-theme' ), $hooks[ $hook ], $scope, $priority ? $priority : 10 ) );
 	} else {
-		esc_html_e( 'No location (mega menu only)', 'mrz-theme' );
+		esc_html_e( 'No location (mega menu or called by code)', 'mrz-theme' );
 	}
 }
 add_action( 'manage_mrz_section_posts_custom_column', 'mrz_theme_section_column_content', 10, 2 );

@@ -20,48 +20,79 @@ function mrz_theme_editor_palette_colors() {
 }
 
 /**
- * Palette de theme.json : les couleurs du Customizer, seule source des couleurs du site.
- * Une couleur non réglée garde la valeur par défaut du thème (src/css/tokens.css).
+ * Couleurs de la palette : celles du Customizer, ou leur valeur par défaut (inc/options.php).
  *
- * @param WP_Theme_JSON_Data $theme_json Données de theme.json.
- * @return WP_Theme_JSON_Data
+ * @return array Slug => couleur hexadécimale.
  */
-function mrz_theme_editor_palette( $theme_json ) {
-	$defaults = array(
-		'primary'    => '#2a5bd7',
-		'secondary'  => '#1d1d1f',
-		'tertiary'   => '#e0a526',
-		'quaternary' => '#8a5cc2',
-		'dark'       => '#20201f',
-		'light'      => '#f4f4f2',
-		'background' => '#ffffff',
-	);
-
-	$palette = array();
-	foreach ( mrz_theme_editor_palette_colors() as $slug => $label ) {
-		$color     = sanitize_hex_color( mrz_theme_option( 'color_' . $slug ) );
-		$palette[] = array(
-			'slug'  => $slug,
-			'name'  => $label,
-			'color' => $color ? $color : ( $defaults[ $slug ] ?? '#000000' ),
-		);
+function mrz_theme_editor_palette_hex() {
+	$hex = array();
+	foreach ( array_keys( mrz_theme_editor_palette_colors() ) as $slug ) {
+		$color        = sanitize_hex_color( mrz_theme_option( 'color_' . $slug ) );
+		$hex[ $slug ] = $color ? $color : '#ffffff'; // Seul le fond du site est vide par défaut : blanc.
 	}
 
-	// Dégradés : quelques paires de la palette, en diagonale ou vers le bas (pas de dégradé libre).
-	$hex       = wp_list_pluck( $palette, 'color', 'slug' );
-	$pairs     = array(
+	return $hex;
+}
+
+/**
+ * Dégradés : quelques paires de la palette, en diagonale ou vers le bas (pas de dégradé libre).
+ * Chacun porte la couleur de texte (Sombre ou Clair) la plus lisible sur ses deux extrémités.
+ *
+ * @return array Liste de slug, name, gradient et text (valeur CSS).
+ */
+function mrz_theme_editor_gradients() {
+	$hex   = mrz_theme_editor_palette_hex();
+	$pairs = array(
 		array( 'primary', 'dark', '135deg', __( 'Primary to Dark (diagonal)', 'mrz-theme' ) ),
 		array( 'primary', 'secondary', '135deg', __( 'Primary to Secondary (diagonal)', 'mrz-theme' ) ),
 		array( 'background', 'light', 'to bottom', __( 'Background to Light', 'mrz-theme' ) ),
 		array( 'dark', 'secondary', 'to bottom', __( 'Dark to Secondary', 'mrz-theme' ) ),
 	);
+
 	$gradients = array();
 	foreach ( $pairs as $pair ) {
+		$ends = array( mrz_theme_luminance( $hex[ $pair[0] ] ), mrz_theme_luminance( $hex[ $pair[1] ] ) );
+		$best = array( 'var(--color-dark)', 0 );
+		foreach ( array( 'dark', 'light' ) as $text ) {
+			$luminance = mrz_theme_luminance( $hex[ $text ] );
+			$worst     = min( mrz_theme_contrast_ratio( $luminance, $ends[0] ), mrz_theme_contrast_ratio( $luminance, $ends[1] ) );
+			if ( $worst > $best[1] ) {
+				$best = array( 'var(--color-' . $text . ')', $worst );
+			}
+		}
+
 		$gradients[] = array(
 			'slug'     => $pair[0] . '-' . $pair[1],
 			'name'     => $pair[3],
 			'gradient' => 'linear-gradient(' . $pair[2] . ',' . $hex[ $pair[0] ] . ',' . $hex[ $pair[1] ] . ')',
+			'text'     => $best[0],
 		);
+	}
+
+	return $gradients;
+}
+
+/**
+ * Palette de theme.json : les couleurs du Customizer, seule source des couleurs du site.
+ *
+ * @param WP_Theme_JSON_Data $theme_json Données de theme.json.
+ * @return WP_Theme_JSON_Data
+ */
+function mrz_theme_editor_palette( $theme_json ) {
+	$hex     = mrz_theme_editor_palette_hex();
+	$palette = array();
+	foreach ( mrz_theme_editor_palette_colors() as $slug => $label ) {
+		$palette[] = array(
+			'slug'  => $slug,
+			'name'  => $label,
+			'color' => $hex[ $slug ],
+		);
+	}
+
+	$gradients = array();
+	foreach ( mrz_theme_editor_gradients() as $gradient ) {
+		unset( $gradient['text'] );
+		$gradients[] = $gradient;
 	}
 
 	return $theme_json->update_with(
@@ -255,7 +286,7 @@ add_filter( 'wp_theme_json_data_default', 'mrz_theme_trim_default_presets' );
 
 /**
  * Icônes sociales : le CSS de WordPress (couleurs de chaque réseau) n'est pas chargé ;
- * src/css/blocks.css l'affiche à la couleur du texte, en quelques lignes.
+ * src/css/blocks.css l'affiche à la couleur du texte, en quelques lignes, sans styles de bloc.
  *
  * @param array  $args Arguments du type de bloc.
  * @param string $name Nom du bloc.
@@ -264,6 +295,8 @@ add_filter( 'wp_theme_json_data_default', 'mrz_theme_trim_default_presets' );
 function mrz_theme_social_links_style( $args, $name ) {
 	if ( 'core/social-links' === $name ) {
 		$args['style_handles'] = array();
+		// Styles « Logos seulement » et « Pilule » : sans effet avec ce CSS, retirés de l'éditeur.
+		$args['styles'] = array();
 	}
 
 	return $args;
