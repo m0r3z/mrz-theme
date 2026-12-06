@@ -93,6 +93,15 @@ function mrz_theme_patterns_parent_file( $parent_file ) {
 add_filter( 'parent_file', 'mrz_theme_patterns_parent_file' );
 
 /**
+ * Boîtes MRZ Theme de l'éditeur (réglages de la page, emplacement d'une section globale) :
+ * dans l'éditeur de blocs, leurs champs pleine largeur comptaient leur marge en plus et débordaient.
+ */
+function mrz_theme_meta_box_fields() {
+	wp_add_inline_style( 'wp-edit-post', '#mrz-theme-page-options .widefat,#mrz-theme-section .widefat{box-sizing:border-box;max-width:100%}' );
+}
+add_action( 'enqueue_block_editor_assets', 'mrz_theme_meta_box_fields' );
+
+/**
  * Retire d'Apparence les écrans de l'éditeur du site et des polices, faits pour les thèmes
  * en blocs, et les Compositions, déjà dans le menu MRZ Theme.
  */
