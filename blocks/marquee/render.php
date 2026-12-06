@@ -20,7 +20,8 @@ foreach ( $block->inner_blocks as $mrz_inner ) {
 	if ( 'core/image' === $mrz_inner->name && ! empty( $mrz_inner->attributes['id'] ) ) {
 		$mrz_items[] = array(
 			'image' => (int) $mrz_inner->attributes['id'],
-			'alt'   => (string) ( $mrz_inner->attributes['alt'] ?? '' ),
+			// L'alt du bloc vit dans son HTML : WordPress ne le lit pas en attribut côté serveur.
+			'alt'   => preg_match( '#<img\s[^>]*\balt="([^"]*)"#', $mrz_html, $mrz_alt ) ? html_entity_decode( $mrz_alt[1], ENT_QUOTES, 'UTF-8' ) : '',
 			'link'  => $mrz_link,
 		);
 	} elseif ( 'core/paragraph' === $mrz_inner->name && '' !== trim( wp_strip_all_tags( $mrz_html ) ) ) {

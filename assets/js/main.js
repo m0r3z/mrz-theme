@@ -86,6 +86,26 @@
 	var closeTimer = null;
 	var isDropdown = 'dropdown' === panel.getAttribute( 'data-mrz-style' );
 
+	/* Panneau modal : le reste de la page devient inerte, le focus ne peut plus en sortir. */
+	var inertElements = [];
+
+	function setPageInert( value ) {
+		if ( value ) {
+			Array.prototype.forEach.call( body.children, function ( element ) {
+				// Les zones d'annonce restent actives : un message doit pouvoir être lu menu ouvert.
+				if ( element !== panel && ! element.inert && 'SCRIPT' !== element.tagName && ! element.matches( '[aria-live], [role="status"], [role="alert"], .a11y-speak-intro-text' ) ) {
+					element.inert = true;
+					inertElements.push( element );
+				}
+			} );
+		} else {
+			inertElements.forEach( function ( element ) {
+				element.inert = false;
+			} );
+			inertElements = [];
+		}
+	}
+
 	function setExpanded( value ) {
 		toggles.forEach( function ( toggle ) {
 			toggle.setAttribute( 'aria-expanded', value ? 'true' : 'false' );
@@ -116,6 +136,9 @@
 			panel.style.setProperty( '--mrz-close-right', 'auto' );
 		}
 		setExpanded( true );
+		if ( ! isDropdown ) {
+			setPageInert( true );
+		}
 		var firstFocus = isDropdown ? panel.querySelector( 'nav a' ) : panel.querySelector( '.mrz-offcanvas__close' );
 		if ( firstFocus ) {
 			firstFocus.focus();
@@ -129,6 +152,7 @@
 		panel.classList.remove( 'is-open' );
 		body.classList.remove( 'mrz-menu-open' );
 		setExpanded( false );
+		setPageInert( false );
 		closeTimer = setTimeout( function () {
 			panel.hidden = true;
 		}, 300 );
@@ -182,7 +206,7 @@
 		button.className = 'mrz-submenu-toggle';
 		button.setAttribute( 'aria-expanded', 'false' );
 		button.setAttribute( 'aria-controls', submenu.id );
-		button.setAttribute( 'aria-label', label );
+		button.setAttribute( 'aria-label', label + ' : ' + link.textContent.trim() );
 		button.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 		link.after( button );
 

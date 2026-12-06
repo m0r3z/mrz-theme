@@ -14,7 +14,8 @@ $mrz_style    = array_key_exists( $mrz_style, mrz_theme_mobile_menu_styles() ) ?
 ?>
 <div id="mrz-mobile-menu" class="mrz-offcanvas mrz-offcanvas--<?php echo esc_attr( $mrz_style ); ?>" data-mrz-style="<?php echo esc_attr( $mrz_style ); ?>" hidden>
 	<div class="mrz-offcanvas__overlay" data-mrz-close></div>
-	<div class="mrz-offcanvas__panel" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Menu', 'mrz-theme' ); ?>">
+	<?php // Sous le header, le menu se déplie sous le burger : pas une fenêtre modale. ?>
+	<div class="mrz-offcanvas__panel"<?php echo 'dropdown' === $mrz_style ? '' : ' role="dialog" aria-modal="true"'; ?> aria-label="<?php esc_attr_e( 'Menu', 'mrz-theme' ); ?>">
 		<button type="button" class="mrz-offcanvas__close" data-mrz-close>
 			<span class="screen-reader-text"><?php esc_html_e( 'Close menu', 'mrz-theme' ); ?></span>
 			<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>

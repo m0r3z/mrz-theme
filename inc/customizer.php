@@ -722,6 +722,8 @@ function mrz_theme_customizer_css() {
 	$css .= '--mrz-container:' . absint( mrz_theme_option( 'container_width' ) ) . 'px;';
 	$css .= '}';
 
+	// Header qui défile avec la page : seule la barre d'ancres collante masque le haut des sections.
+	$css .= 'html:has(.mrz-anchors--sticky){scroll-padding-top:calc(var(--mrz-anchors-height,0px) + var(--wp-admin--admin-bar--height,0px))}';
 	/*
 	 * Header sticky ou transparent : un lien vers une ancre s'arrête juste sous le header
 	 * (hauteur mesurée par main.js) et sous la barre d'admin. Écrit ici, hors couche,
@@ -747,7 +749,7 @@ function mrz_theme_customizer_css() {
 	// Logo centré : sur mobile, le menu est dans le burger, le logo repasse à gauche (pas la place de le centrer).
 	$css .= '.mrz-header--split .mrz-header__bar{grid-template-columns:auto 1fr}.mrz-header--split .mrz-header__start{display:none}';
 	$css .= '.mrz-mobile-static:not(.mrz-header-transparent) .mrz-header{position:relative}';
-	$css .= 'html:has(> body.mrz-mobile-static:not(.mrz-header-transparent)){scroll-padding-top:var(--wp-admin--admin-bar--height,0px)}';
+	$css .= 'html:has(> body.mrz-mobile-static:not(.mrz-header-transparent)){scroll-padding-top:calc(var(--mrz-anchors-height,0px) + var(--wp-admin--admin-bar--height,0px))}';
 	$css .= '.mrz-mobile-static:not(.mrz-header-transparent) .mrz-header *{scroll-margin-top:0}';
 	$css .= '}';
 

@@ -844,7 +844,7 @@
 	right: 1rem;
 	bottom: 1rem;
 	z-index: 200;
-	display: none;
+	display: flex;
 	align-items: flex-start;
 	gap: var(--mrz-space-xs);
 	width: min(26rem, calc(100vw - 2rem));
@@ -857,8 +857,17 @@
 	font-size: var(--mrz-text-sm);
 }
 
+/* Masquée sans display:none : la zone role="status" reste en place pour que l'annonce soit lue. */
+.mrz-toast:not(.is-visible) {
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
 .mrz-toast.is-visible {
-	display: flex;
 	animation: mrz-toast-in 0.3s var(--mrz-ease);
 }
 
