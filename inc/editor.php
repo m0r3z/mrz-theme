@@ -116,7 +116,8 @@ add_filter( 'should_load_separate_core_block_assets', '__return_true' );
  * Styles du site dans l'éditeur (dans son iframe) : même CSS, mêmes couleurs, même enfant.
  */
 function mrz_theme_editor_styles() {
-	if ( ! is_admin() ) {
+	// Seulement dans le contenu édité (iframe) : l'interface de l'éditeur garde son style neutre.
+	if ( ! is_admin() || wp_should_load_block_editor_scripts_and_styles() ) {
 		return;
 	}
 
