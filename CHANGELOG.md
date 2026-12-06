@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.10 (06/12/2026)
+
+- Couverture : plus de vidéo YouTube, Vimeo… en fond (proposée d'office par WordPress 7.x) : iframe lourde en lecture automatique, sans bouton pause. La vidéo de fond reste un fichier de la médiathèque.
+- Éditeur : liste des blocs du cœur autorisés (`mrz_theme_allowed_core_blocks()`) au lieu d'une liste d'exclusions. Les nouveaux blocs du cœur (onglets, playlist, fil d'Ariane, temps de lecture…) n'arrivent plus dans l'inserteur sans CSS du thème. Les blocs du thème, de l'enfant et des extensions restent tous proposés.
+- Style Icône (bloc Image) : l'icône prend le texte de remplacement saisi dans le bloc, plus celui de la médiathèque ; vide ou case « décorative » cochée, elle est masquée aux lecteurs d'écran.
+- Boutons : une seule règle pour les boutons des blocs et ceux des extensions (`.wp-element-button`). Rendu inchangé.
+- Consignes pour l'IA réécrites : un seul ordre de construction (bloc du cœur, style, composition, composition synchronisée, section globale, bloc de l'enfant, CSS), tableau « Quoi choisir », mise en page native, styles de bloc de l'enfant, compositions synchronisées, vérification. Développement du parent dans `docs/ia/parent.md`.
+
 ## 0.1.9 (06/12/2026)
 
 - Éditeur : les styles du site ne sont plus chargés que dans le contenu édité. L'interface de l'éditeur (titre du document, boîtes de réglages, barre latérale) garde le style neutre de WordPress au lieu de prendre les polices et les titres du thème.
