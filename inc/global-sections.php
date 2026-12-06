@@ -52,6 +52,8 @@ function mrz_theme_register_global_sections() {
 			// Proposée dans Apparence > Menus : une section globale peut former une colonne de mega menu.
 			'show_in_nav_menus'   => true,
 			'exclude_from_search' => true,
+			// Requis par l'éditeur de blocs.
+			'show_in_rest'        => true,
 			'menu_position'       => 21,
 			'menu_icon'           => 'dashicons-layout',
 			'supports'            => array( 'title', 'editor', 'revisions' ),
