@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.9 (06/12/2026)
+
+- Éditeur : les styles du site ne sont plus chargés que dans le contenu édité. L'interface de l'éditeur (titre du document, boîtes de réglages, barre latérale) garde le style neutre de WordPress au lieu de prendre les polices et les titres du thème.
+- Boîtes MRZ Theme de l'éditeur (réglages de la page, emplacement d'une section globale) : les menus déroulants et champs pleine largeur ne débordent plus de la barre latérale.
+
 ## 0.1.8 (06/12/2026)
 
 - Images : les SVG des blocs Image, Média et texte et Galerie ne reçoivent plus l'arrondi du thème, qui rognait les icônes (une icône de 18 px avec 24 px d'arrondi perdait ses coins). Les photos gardent leurs coins arrondis.
