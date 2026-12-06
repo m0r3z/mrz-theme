@@ -36,6 +36,7 @@
 
 	/* Fragments : chaque sélecteur est remplacé par son HTML (pastille, mini-panier). */
 	function applyFragments( fragments ) {
+		var focusTarget = cartFocusTarget();
 		Object.keys( fragments || {} ).forEach( function ( selector ) {
 			if ( 'div.mrz-shop-notices' === selector ) {
 				return;
@@ -44,9 +45,40 @@
 				element.outerHTML = fragments[ selector ];
 			} );
 		} );
+		restoreCartFocus( focusTarget );
 		// Pour les plugins qui écoutent WooCommerce.
 		if ( window.jQuery ) {
 			window.jQuery( document.body ).trigger( 'wc_fragments_refreshed' );
+		}
+	}
+
+	/* Le mini-panier est remplacé : le focus revient sur la même commande du même article, ou sur le tiroir. */
+	function cartFocusTarget() {
+		var active = document.activeElement;
+		var item = active && active.closest ? active.closest( '[data-mrz-cart-item]' ) : null;
+		if ( ! item ) {
+			return null;
+		}
+		var control = [ 'mrz-qty__button--decrease', 'mrz-qty__button--increase', 'qty' ].filter( function ( name ) {
+			return active.classList.contains( name );
+		} )[ 0 ];
+		return { key: item.getAttribute( 'data-mrz-cart-item' ), control: control, dialog: active.closest( 'dialog' ) };
+	}
+
+	function restoreCartFocus( target ) {
+		if ( ! target || ( document.activeElement && document.activeElement !== document.body && document.contains( document.activeElement ) ) ) {
+			return;
+		}
+		var item = document.querySelector( '[data-mrz-cart-item="' + target.key + '"]' );
+		var element = item && target.control ? item.querySelector( '.' + target.control ) : null;
+		if ( ! element && target.dialog ) {
+			element = document.contains( target.dialog ) ? target.dialog : document.querySelector( 'dialog[open]' );
+			if ( element && ! element.hasAttribute( 'tabindex' ) ) {
+				element.setAttribute( 'tabindex', '-1' );
+			}
+		}
+		if ( element ) {
+			element.focus();
 		}
 	}
 

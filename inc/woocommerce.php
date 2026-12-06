@@ -74,6 +74,16 @@ function mrz_theme_shop_page_title( $show ) {
 add_filter( 'woocommerce_show_page_title', 'mrz_theme_shop_page_title' );
 
 /**
+ * Page Boutique avec un contenu en blocs : WooCommerce ne le réimprime pas en description.
+ */
+function mrz_theme_shop_page_description() {
+	if ( mrz_theme_shop_has_sections() ) {
+		remove_action( 'woocommerce_archive_description', 'woocommerce_product_archive_description', 10 );
+	}
+}
+add_action( 'wp', 'mrz_theme_shop_page_description' );
+
+/**
  * Réglages Customizer > MRZ Theme > Boutique (seulement quand WooCommerce est actif).
  *
  * @param WP_Customize_Manager $wp_customize Manager.
@@ -799,8 +809,24 @@ function mrz_theme_ajax_cart_quantity() {
 	$quantity = isset( $_POST['quantity'] ) ? wc_stock_amount( wp_unslash( $_POST['quantity'] ) ) : -1;
 	// phpcs:enable
 
-	if ( ! $key || $quantity < 0 || ! WC()->cart->get_cart_item( $key ) ) {
+	$item = $key ? WC()->cart->get_cart_item( $key ) : array();
+	if ( ! $item || $quantity < 0 ) {
 		wp_send_json_error();
+	}
+
+	// Mêmes contrôles que la page panier : vendu à l'unité, quantité maximale, validation des extensions.
+	if ( $quantity > 0 ) {
+		$product = $item['data'];
+		if ( $product->is_sold_individually() ) {
+			$quantity = 1;
+		}
+		$max = $product->get_max_purchase_quantity();
+		if ( $max > 0 ) {
+			$quantity = min( $quantity, $max );
+		}
+		if ( ! apply_filters( 'woocommerce_update_cart_validation', true, $key, $item, $quantity ) ) {
+			WC_AJAX::get_refreshed_fragments();
+		}
 	}
 
 	WC()->cart->set_quantity( $key, $quantity );

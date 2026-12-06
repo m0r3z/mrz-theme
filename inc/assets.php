@@ -29,7 +29,7 @@ function mrz_theme_enqueue_assets() {
 	// CSS des intégrations, branchés sur les variables du thème.
 	$child_dependencies = array( 'mrz-theme' );
 
-	// Partout : une grille [products] peut se trouver sur n'importe quelle page (3 Ko).
+	// Partout : tiroir du panier, notifications et grilles [products] servent sur toutes les pages.
 	if ( class_exists( 'WooCommerce' ) ) {
 		wp_enqueue_style( 'mrz-theme-woocommerce', MRZ_THEME_URI . '/assets/css/woocommerce.css', array( 'mrz-theme' ), mrz_theme_asset_version( 'assets/css/woocommerce.css' ) );
 		wp_add_inline_style( 'mrz-theme-woocommerce', mrz_theme_shop_inline_css() );
