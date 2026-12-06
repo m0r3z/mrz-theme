@@ -18,6 +18,8 @@ Prendre le premier outil qui suffit, dans cet ordre :
 6. **Bloc de l'enfant** : seulement pour une donnée dynamique, une interaction JS ou un rendu impossible en blocs. Jamais pour une mise en page.
 7. **CSS de l'enfant** : variables d'abord.
 
+« Suffit » veut dire : donne le rendu de la maquette. La maquette décide, l'ordre ne fait que fixer par quoi commencer. Un outil du haut qui donne un rendu moins fidèle ne suffit pas : passer au suivant, jusqu'au bloc ou au CSS de l'enfant, sans appauvrir le design. Chaque site garde son identité.
+
 ### Quoi choisir
 | Besoin | Outil |
 | --- | --- |
