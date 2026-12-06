@@ -38,7 +38,7 @@ Aucun Node n'est nécessaire sur le serveur : le CSS compilé (`dist/main.css`) 
 
 ## Démarrer un site
 
-1. Installer le thème parent `mrz-theme` (zip de la dernière release) et un thème enfant copié du modèle privé `mrz-theme-child`. Activer **l'enfant**, jamais le parent seul.
+1. Installer le thème parent `mrz-theme` (zip de la dernière release) et un thème enfant copié de celui du starter (site Local `starter-mrz-theme`, source de l'enfant des nouveaux sites). Activer **l'enfant**, jamais le parent seul. L'enfant de MRZ-Dev sert au développement du parent, pas de modèle.
 2. **Apparence > Menus** : affecter les emplacements.
 
    | Emplacement | Rôle |
@@ -80,14 +80,14 @@ Les pages, les articles et les sections globales s'éditent avec l'éditeur de b
 | Bandeau défilant | Bloc | Textes (paragraphes) ou logos (images) qui défilent, avec bouton pause |
 | Carrousel | Bloc | Chaque bloc intérieur est une diapositive ; défilement automatique en option, avec bouton pause |
 
-- **Vidéo de fond** : une Couverture vidéo avec une **image de prévisualisation** (réglage de la Couverture). L'image s'affiche d'abord et reste seule sur mobile (sauf réglage), si le visiteur limite les animations ou économise ses données ; la vidéo se lit ensuite, avec un bouton pause.
+- **Vidéo de fond** : une Couverture avec un fichier vidéo de la médiathèque (pas de YouTube ni de Vimeo en fond) et une **image de prévisualisation** (réglage de la Couverture). L'image s'affiche d'abord et reste seule sur mobile (sauf réglage), si le visiteur limite les animations ou économise ses données ; la vidéo se lit ensuite, avec un bouton pause.
 - **Lightbox** : une image ou une galerie liée à son fichier (« Lien vers : fichier média ») s'ouvre dans la lightbox du thème, comme les liens vers une image, une vidéo YouTube ou un fichier MP4 dans le texte.
 - **Formulaire, liste MRZ Display Post, carte MRZ Maps** : leur shortcode dans un bloc Code court.
 - Les couleurs, tailles de texte, espacements et dégradés proposés sont ceux du site : pas de couleur ni de taille libre, pour garder le contraste et l'unité du site.
 
 ### Ajouter un bloc ou une composition sur mesure
 
-Une rangée de maquette faite de blocs du cœur devient une composition de l'enfant (`patterns/<nom>.php`). Seulement si aucun assemblage ne convient, un bloc de l'enfant (`blocks/<nom>/` : `block.json`, `render.php`, `index.js`), enregistré tout seul par le parent. La recette est dans [AGENTS.md](AGENTS.md). Une mise à jour du parent ne touche jamais les blocs ni les compositions de l'enfant.
+On part toujours du natif : réglages du bloc, styles, compositions, puis seulement un bloc de l'enfant. L'ordre complet est dans [AGENTS.md](AGENTS.md) (« Ordre de construction »), les recettes dans [docs/ia/blocs.md](docs/ia/blocs.md). Une mise à jour du parent ne touche jamais les blocs ni les compositions de l'enfant.
 
 ## Réglages par page
 
@@ -161,6 +161,10 @@ Les écrans Design (éditeur du site) et Polices, faits pour les thèmes en bloc
 | MRZ Theme > Page transitions | Transitions animées entre les pages, sans JavaScript ; désactivées pour les visiteurs qui limitent les animations | non |
 | | Effet : fondu, glissement, rideau (la page s'efface en balayant) ou zoom ; durée (ms). En deux temps : la page disparaît sur une couleur, puis la suivante arrive, sans superposition | fondu, 300 |
 | | Couleur entre les deux pages (palette ou fond du site) ; sens du rideau, affiché seulement pour le rideau | fond du site, vers le haut |
+| MRZ Theme > Blog | Disposition de l'article seul : classique (titre, puis image à la une) ou bannière (titre posé sur l'image à la une) | classique |
+| | Articles par ligne sur ordinateur (page des articles, catégories, archives, recherche ; un seul sur mobile) : 2 ou 3 | 3 |
+| | Extrait affiché dans les listes | oui |
+| | Liens vers l'article précédent et suivant, en bas d'un article | oui |
 | MRZ Theme > General | Largeur du contenu (px) | 1280 |
 | | Surlignage animé du mot en couleur des titres | non |
 | | Jouer les animations au défilement une seule fois : un élément apparu reste affiché, même si on remonte puis redescend (décoché : l'animation se joue en descendant, et à l'envers en remontant) | non |
@@ -278,13 +282,7 @@ Les icônes du header sont dans `assets/icons/` du parent : `cart.svg` (panier),
 
 ## Pour l'IA
 
-L'IA construit chaque site à partir de sa maquette : les compositions du parent et, pour une rangée qu'elles ne couvrent pas, une composition ou un bloc de l'enfant ; puis les pages, en écrivant leur balisage de blocs dans `post_content` (comme l'éditeur l'enregistre), validé avant enregistrement :
-
-```bash
-npm run validate -- page.html
-```
-
-Blocs, styles, réglages, compositions et balisage de référence : [docs/ia/blocs.md](docs/ia/blocs.md). Règles : [AGENTS.md](AGENTS.md). Tout ce que l'IA construit reste visible et modifiable dans l'éditeur.
+Les règles pour l'IA (ordre de construction, CSS, vérification) sont dans [AGENTS.md](AGENTS.md), le détail dans `docs/ia/`. Tout ce que l'IA construit reste visible et modifiable dans l'éditeur.
 
 ## Faire évoluer le thème parent
 
@@ -301,7 +299,7 @@ npm run build
 - Une classe Tailwind s'écrit en entier dans le code (pas `'md:grid-cols-' . $n`), sinon Tailwind ne la voit pas.
 - Le JS (`assets/js/`, l'éditeur et les blocs compris) et `assets/css/woocommerce.css` ne passent par aucun build.
 - **Valider un balisage de blocs** : `npm run validate -- fichier.html` (`tools/validate-blocks.cjs`, avec les scripts de l'éditeur du WordPress du site : blocs invalides et blocs à l'ancien format ; outil de développement, exclu des releases).
-- **Compositions** : WordPress garde leur liste en cache jusqu'au changement de version du thème. Après l'ajout d'une composition sur MRZ-Dev : `wp eval 'wp_get_theme( get_template() )->delete_pattern_cache();'`.
+- **Compositions** : WordPress garde leur liste en cache jusqu'au changement de version du thème. Après l'ajout ou la modification d'une composition (parent ou enfant) : `wp eval 'wp_get_theme()->delete_pattern_cache(); wp_get_theme( get_template() )->delete_pattern_cache();'`.
 - **Traductions** : chaînes source en anglais, traduction française dans `languages/fr_FR.po` et `fr_FR.mo`. Après un ajout ou une modification de chaîne : régénérer le `.pot` (`wp i18n make-pot . languages/mrz-theme.pot --exclude=node_modules,lib,dist,src,tools`), compléter `fr_FR.po`, puis `wp i18n make-mo languages/fr_FR.po languages/` et `wp i18n make-json languages/fr_FR.po --no-purge` (traductions des scripts de l'éditeur et des blocs).
 - **Version** : `Version:` dans `style.css` et `MRZ_THEME_VERSION` dans `functions.php`, toujours identiques.
 ### Publier une mise à jour
@@ -350,7 +348,7 @@ mrz-theme/
 ├── blocks/              blocs sur mesure : anchors, marquee, carousel (block.json, render.php,
 │                        index.js sans build)
 ├── patterns/            compositions et modèles de page
-├── docs/ia/             fiches pour l'IA (blocs, variables, composants, intégrations)
+├── docs/ia/             fiches pour l'IA (blocs, variables, composants, intégrations, parent)
 ├── parts/               header/ (classic, centered, left, split, button), mobile-menu/, content/
 ├── src/css/             tokens.css (variables), base.css, components.css, blocks.css (hors couche),
 │                        gravity-forms.css, main.css (entrée)
@@ -369,8 +367,8 @@ mrz-theme/
 
 **Version publiée : 0.1.9 (06/12/2026).** Issue de MRZ Theme Experience 0.20.1 (historique Git conservé), passée à l'éditeur de blocs le 05/12/2026. Détail dans [CHANGELOG.md](CHANGELOG.md).
 
-Le thème tourne sur MRZ-Dev, où vit le dépôt ; l'accueil (page 7) sert de recette. Les sites déjà construits avec MRZ Theme Experience (Le Monde de la Glace, Domaine des Manguiers, Kayamb, Beta-Sonny, Beta-Bird) restent sur lui. Les nouveaux sites partiront de MRZ Theme.
+Le thème tourne sur MRZ-Dev, où vit le dépôt ; l'accueil (page 7) sert de recette. Le Monde de la Glace est sur MRZ Theme depuis le 05/12/2026. Domaine des Manguiers et Kayamb restent sur MRZ Theme Experience. Beta-Bird et Beta-Sonny sont des sites de test. Les nouveaux sites partent du starter (`starter-mrz-theme`), qui fournit leur thème enfant.
 
 En place : éditeur de blocs verrouillé par `theme.json` (palette du Customizer, dégradés, tailles et espacements du thème), blocs du cœur aux couleurs du thème, styles de bloc, animations et parallaxe, vidéo de fond conforme, trois blocs sur mesure, compositions et modèles de page, sections globales en blocs (footer, bandeau du haut, colonnes de mega menu), header, menus, transitions de page, lightbox, carrousel, blog, WooCommerce, Gravity Forms, Polylang, mises à jour par les releases GitHub.
 
-Suite : audit Lighthouse et RGAA de la recette, starter sur MRZ Theme pour les nouveaux sites.
+Suite : audit Lighthouse et RGAA de la recette.

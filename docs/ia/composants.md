@@ -9,6 +9,7 @@ Sous un header transparent, la Couverture du haut reçoit en haut `--spacing-sec
 ## Options
 - Customizer natif, panneau « MRZ Theme » (le logo natif y est déplacé, section Header), ouvert par le menu d'admin « MRZ Theme » (`inc/admin.php`), qui porte aussi les sections globales. Pas de page d'options sur mesure : garder les écrans natifs de WordPress. Lecture : `mrz_theme_option( 'nom' )`, valeurs par défaut dans `inc/options.php`.
 - Le point de rupture mobile est un réglage : les classes `.mrz-desktop-only` et `.mrz-mobile-only` sont pilotées par du CSS en ligne, pas par Tailwind. Une variable ne peut pas servir dans `@media` : l'enfant recopie la valeur du réglage (`@media (max-width: <valeur>px)`) et la note dans sa fiche de site.
+- Classes `.mrz-bg--*` (`light`, `dark`, `primary`, `secondary`, `tertiary`, `quaternary` ; `src/css/components.css`) : le pendant des fonds de la palette pour le balisage PHP du parent (bannière d'article). Elles redéfinissent fond, texte et texte atténué. Dans une page, le fond se règle sur le bloc, jamais par ces classes.
 
 ## Réglages par page
 Meta box native « MRZ Theme » (`inc/page-options.php`), sans ACF, sur tous les types publics. Metas `_mrz_hide_header` (`'1'` ou absente) et `_mrz_transparent_header` (`on`, `off` ou absente). Lecture : `mrz_theme_page_option( '_mrz_hide_header' )`. Classe du body : `mrz-no-header`. Ne jamais écrire de CSS sur `.page-id-*` : passer par ces réglages.
@@ -16,7 +17,39 @@ Meta box native « MRZ Theme » (`inc/page-options.php`), sans ACF, sur tous les
 - **Footer** : section globale ; on le retire d'une page par ses conditions, pas par un réglage de page.
 
 ## Sections globales
-CPT `mrz_section`, édité en blocs (comme une page). Meta box native « Emplacement et conditions » (`inc/global-sections.php`) : `mrz_section_hook` (emplacement, ou aucun pour une colonne de mega menu), `mrz_section_priority`, et conditions : `mrz_section_display` (`all`, `include`, `exclude`), `mrz_section_post_types` (types publics : un type couvre ses contenus et ses listes), `mrz_section_posts` (IDs, séparés par des virgules ; avec Polylang, un ID vaut aussi pour sa traduction). Test : `mrz_theme_global_section_matches()` ; sections de la page : `mrz_theme_page_sections()`. Polylang : voir plus bas. Hooks du thème : `mrz_topbar` (bandeau au-dessus du header et en haut du panneau du panier, `mrz_theme_topbar( 'header' | 'cart' )` ; ses images ne prennent pas la priorité de chargement et ses titres deviennent des paragraphes, comme dans un mega menu), `mrz_before_header`, `mrz_after_header`, `mrz_before_content`, `mrz_after_content`, `mrz_footer`, `mrz_before_footer`, `mrz_after_footer`. Une section sur toutes les pages (bannière avant le footer) : emplacement `mrz_before_footer`, conditions `all`. Sur quelques pages seulement : conditions `include`. Un même bloc répété à la main dans plusieurs pages : une **composition synchronisée** (bloc réutilisable de WordPress, menu MRZ Theme > Compositions, écran `site-editor.php?p=/pattern`), pas une section globale. Le thème lit leur contenu comme celui de la page (header transparent, sous-menu d'ancres, animations) : `mrz_theme_content_blocks()`. Contenu en blocs de la page affichée (page, page des articles, Boutique, 404) : `mrz_theme_displayed_id()`.
+CPT `mrz_section`, édité en blocs comme une page. Meta box native « Emplacement et conditions » (`inc/global-sections.php`). Place dans l'ordre de construction : `../../AGENTS.md`.
+
+### Emplacements
+Liste de référence : `mrz_theme_global_section_hooks()`. Meta `mrz_section_hook` ; `mrz_section_priority` ordonne plusieurs sections au même emplacement (10 par défaut).
+
+| Emplacement | Position |
+| --- | --- |
+| `mrz_topbar` | Bandeau au-dessus du header et en haut du panneau du panier (`mrz_theme_topbar( 'header' \| 'cart' )`). Ses images ne prennent pas la priorité de chargement, ses titres deviennent des paragraphes |
+| `mrz_before_header`, `mrz_after_header` | Autour du header |
+| `mrz_before_content`, `mrz_after_content` | Début et fin du contenu principal |
+| `mrz_footer` | Le footer du site, dans `<footer class="mrz-footer">` |
+| `mrz_before_footer`, `mrz_after_footer` | Avant et après le footer |
+| `mrz_mobile_menu_end` | En bas du menu mobile |
+| `woocommerce_before_shop_loop` | Au-dessus de la liste des produits |
+| `woocommerce_after_single_product` | Sous la fiche produit |
+| Aucun | Colonne de mega menu (voir Sous-menus du header) |
+
+### Conditions
+- `mrz_section_display` : `all` (tout le site), `include` (seulement sur…), `exclude` (partout sauf sur…).
+- `mrz_section_post_types` : types publics ; un type couvre ses contenus et ses listes.
+- `mrz_section_posts` : IDs séparés par des virgules ; avec Polylang, un ID vaut aussi pour sa traduction.
+
+### Quand l'utiliser
+- Ce qui entoure le contenu et s'affiche seul, selon l'emplacement et les conditions : footer, bandeau du haut, colonne de mega menu, bloc sur tout un type de contenu (sous chaque fiche produit). Exemple : bannière avant le footer sur tout le site, emplacement `mrz_before_footer`, conditions `all`.
+- Pas pour un même bloc posé à la main dans quelques pages : c'est une composition synchronisée (`docs/ia/blocs.md`).
+
+### Fonctions PHP
+- `mrz_theme_global_section_matches( $section_id )` : la section s'affiche-t-elle sur la page courante.
+- `mrz_theme_page_sections()` : sections de la page courante.
+- `mrz_theme_render_global_section( $section_id )` : affiche une section (dans un hook de l'enfant, par exemple).
+- `mrz_theme_content_blocks( $post_id )` : le thème lit le contenu des sections comme celui de la page (header transparent, sous-menu d'ancres, animations).
+- `mrz_theme_displayed_id()` : contenu en blocs de la page affichée (page, page des articles, Boutique, 404).
+- Polylang : voir `integrations.md`.
 
 ### Footer
 - Le parent n'a pas de footer par défaut (ni widgets, ni menu de footer, ni copyright). Le footer d'un site est une section globale à l'emplacement `mrz_footer`, que `footer.php` enveloppe dans `<footer class="mrz-footer">`.

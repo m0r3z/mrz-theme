@@ -11,6 +11,7 @@ Fiche de référence pour l'IA, lue quand la tâche touche ce sujet. Les règles
 - Mettre en forme une liste : écrire ses propres classes `mrzchild-*` dans le gabarit de la liste (réglage du plugin) et styler celles-là dans l'enfant. Jamais les classes internes du plugin (`.mrz-display-post-exp-*`).
 - Site multilingue : une liste MRZ Display Post par langue (ses libellés de filtres, de recherche et de bouton sont propres à la liste).
 - Noter les plugins MRZ utilisés dans la fiche du site (`AGENTS.md` de l'enfant).
+- **MRZ Product Filter** (`mrz-product-filter-exp`) : filtres de produits WooCommerce (catégories, attributs, étiquettes, marques, prix, pastilles), en jeux de filtres (CPT). Affichage automatique sur la boutique et les archives (colonne à gauche ou au-dessus des produits ; avec sa colonne, il impose ses propres colonnes de produits à la place du réglage « Produits par ligne »), ou shortcode `[mrzpfe_product_filter id="X"]` dans un bloc Code court. Apparence : CSS de l'enfant, avec les variables du site.
 
 ## Images SVG
 Les icônes (images en style « Icône », logos) sont souvent des SVG : le plugin **Safe SVG** (prérequis du README) les autorise et les nettoie. Ne jamais écrire sa propre autorisation des SVG (filtre `upload_mimes` dans un mu-plugin ou l'enfant) : un SVG non nettoyé peut porter du script.
@@ -34,3 +35,5 @@ Les icônes (images en style « Icône », logos) sont souvent des SVG : le plug
 
 ## WooCommerce
 Aucune surcharge de template. `woocommerce.php` + hooks dans `inc/woocommerce.php` + `assets/css/woocommerce.css` (chargé sur tout le site : une grille `[products]` peut être sur n'importe quelle page). Panier et commande : les blocs de WooCommerce (pages créées par WooCommerce), jamais remplacés par les shortcodes ; leurs boutons prennent ceux du thème. Les boutons + et − de quantité ne concernent que l'ancien panier en shortcode. Jamais de sélecteur de WooCommerce dans l'enfant : passer par les variables (`--mrz-product-title-*`, boutons, champs). Page Boutique : son contenu en blocs s'affiche au-dessus des produits et porte le `h1` ; sans contenu, WooCommerce affiche le titre « Boutique » en `h1`.
+- **Listes de produits dans une page** : d'abord les blocs de WooCommerce. Le shortcode `[products]` (bloc Code court) reste possible quand la carte doit reprendre celle de la boutique et ses hooks.
+- **Filtres de la boutique** : MRZ Product Filter (ci-dessus), jamais de filtre maison.
