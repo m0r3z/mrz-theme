@@ -648,6 +648,10 @@ msgstr ""
 msgid "WooCommerce: after a product"
 msgstr ""
 
+#: inc/admin.php
+msgid "Patterns"
+msgstr ""
+
 #: inc/global-sections.php:43
 #: inc/global-sections.php:47
 msgid "Global sections"

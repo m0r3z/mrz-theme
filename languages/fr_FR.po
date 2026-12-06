@@ -261,6 +261,10 @@ msgstr "WooCommerce : avant la liste des produits"
 msgid "WooCommerce: after a product"
 msgstr "WooCommerce : après un produit"
 
+#: inc/admin.php
+msgid "Patterns"
+msgstr "Compositions"
+
 #: inc/global-sections.php:43
 #: inc/global-sections.php:47
 msgid "Global sections"
