@@ -255,8 +255,9 @@ function mrz_theme_render_icon( $html, $block ) {
 		return $html;
 	}
 
-	$id  = (int) $block['attrs']['id'];
-	$alt = (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
+	$id = (int) $block['attrs']['id'];
+	// Texte de remplacement saisi dans le bloc (vide ou case « décorative » : image décorative), pas celui de la médiathèque.
+	$alt = empty( $block['attrs']['isDecorative'] ) && preg_match( '#<img\b[^>]*\balt="([^"]*)"#', (string) $html, $match ) ? html_entity_decode( $match[1], ENT_QUOTES, 'UTF-8' ) : '';
 	$url = wp_get_attachment_url( $id );
 	if ( ! $url ) {
 		return $html;
