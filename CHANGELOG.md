@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11 (06/12/2026)
+
+- Consignes pour l'IA : la maquette décide. Dans l'ordre de construction, un outil « suffit » seulement s'il donne le rendu de la maquette ; sinon on passe au suivant, jusqu'au bloc ou au CSS de l'enfant, sans appauvrir le design.
+
 ## 0.1.10 (06/12/2026)
 
 - Couverture : plus de vidéo YouTube, Vimeo… en fond (proposée d'office par WordPress 7.x) : iframe lourde en lecture automatique, sans bouton pause. La vidéo de fond reste un fichier de la médiathèque.

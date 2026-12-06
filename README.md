@@ -365,7 +365,7 @@ mrz-theme/
 
 ## État et feuille de route
 
-**Version publiée : 0.1.10 (06/12/2026).** Issue de MRZ Theme Experience 0.20.1 (historique Git conservé), passée à l'éditeur de blocs le 05/12/2026. Détail dans [CHANGELOG.md](CHANGELOG.md).
+**Version publiée : 0.1.11 (06/12/2026).** Issue de MRZ Theme Experience 0.20.1 (historique Git conservé), passée à l'éditeur de blocs le 05/12/2026. Détail dans [CHANGELOG.md](CHANGELOG.md).
 
 Le thème tourne sur MRZ-Dev, où vit le dépôt ; l'accueil (page 7) sert de recette. Le Monde de la Glace est sur MRZ Theme depuis le 05/12/2026. Domaine des Manguiers et Kayamb restent sur MRZ Theme Experience. Beta-Bird et Beta-Sonny sont des sites de test. Les nouveaux sites partent du starter (`starter-mrz-theme`), qui fournit leur thème enfant.
 
