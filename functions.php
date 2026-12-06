@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MRZ_THEME_VERSION', '0.1.5' );
+define( 'MRZ_THEME_VERSION', '0.1.6' );
 define( 'MRZ_THEME_DIR', get_template_directory() );
 define( 'MRZ_THEME_URI', get_template_directory_uri() );
 

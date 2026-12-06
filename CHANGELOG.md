@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6 (06/12/2026)
+
+- Menu MRZ Theme > Compositions : ouvre l'écran Compositions de WordPress (aperçus, catégories, synchronisées ou non, « Mes compositions ») au lieu de la simple liste des compositions synchronisées.
+
 ## 0.1.5 (06/12/2026)
 
 - Articles : l'éditeur prend la largeur de la colonne de lecture du site (48rem) et ne propose plus « Grande largeur » ni « Pleine largeur », qui ne s'affichaient pas sur le site.
