@@ -158,92 +158,63 @@ function mrz_theme_post_editor_width( $settings, $context ) {
 add_filter( 'block_editor_settings_all', 'mrz_theme_post_editor_width', 10, 2 );
 
 /**
- * Blocs du cœur écartés : ceux qui font doublon avec le thème (navigation, accordéon
- * remplacé par les blocs Détails sans JavaScript, listes de
- * contenus remplacées par MRZ Display Post, recherche du header), ceux du full site
- * editing, et ceux qui ne servent pas sur un site vitrine. Les blocs des extensions
- * (WooCommerce, Gravity Forms, MRZ) restent proposés.
+ * Blocs du cœur proposés : ceux que le thème met en forme. Les autres (full site editing,
+ * navigation, requêtes, listes de contenus remplacées par MRZ Display Post, accordéon remplacé
+ * par les blocs Détails, nouveaux blocs sans CSS du thème) restent hors de l'inserteur.
+ * Les blocs des extensions, du thème et de l'enfant sont tous proposés.
  *
  * @return array Noms de blocs.
  */
-function mrz_theme_disallowed_blocks() {
+function mrz_theme_allowed_core_blocks() {
 	return array(
-		'core/archives',
-		'core/audio',
-		'core/avatar',
-		'core/calendar',
-		'core/categories',
-		'core/code',
-		'core/comment-author-name',
-		'core/comment-content',
-		'core/comment-date',
-		'core/comment-edit-link',
-		'core/comment-reply-link',
-		'core/comment-template',
-		'core/comments',
-		'core/comments-pagination',
-		'core/comments-title',
-		'core/footnotes',
-		'core/freeform',
-		'core/home-link',
-		'core/latest-comments',
-		'core/latest-posts',
-		'core/accordion',
-		'core/accordion-heading',
-		'core/accordion-item',
-		'core/accordion-panel',
-		'core/loginout',
-		'core/more',
-		'core/navigation',
-		'core/navigation-link',
-		'core/navigation-submenu',
-		'core/nextpage',
-		'core/page-list',
-		'core/post-author',
-		'core/post-author-biography',
-		'core/post-author-name',
-		'core/post-comments-form',
-		'core/post-content',
-		'core/post-date',
-		'core/post-excerpt',
-		'core/post-featured-image',
-		'core/post-navigation-link',
-		'core/post-template',
-		'core/post-terms',
-		'core/post-title',
-		'core/preformatted',
-		'core/query',
-		'core/query-no-results',
-		'core/query-pagination',
-		'core/query-title',
-		'core/read-more',
-		'core/rss',
-		'core/search',
-		'core/site-logo',
-		'core/site-tagline',
-		'core/site-title',
-		'core/spacer',
-		'core/tag-cloud',
-		'core/template-part',
-		'core/term-description',
-		'core/verse',
+		'core/block',
+		'core/button',
+		'core/buttons',
+		'core/column',
+		'core/columns',
+		'core/cover',
+		'core/details',
+		'core/embed',
+		'core/file',
+		'core/gallery',
+		'core/group',
+		'core/heading',
+		'core/html',
+		'core/image',
+		'core/list',
+		'core/list-item',
+		'core/media-text',
+		'core/missing',
+		'core/paragraph',
+		'core/pattern',
+		'core/pullquote',
+		'core/quote',
+		'core/separator',
+		'core/shortcode',
+		'core/social-link',
+		'core/social-links',
+		'core/table',
+		'core/video',
 	);
 }
 
 /**
- * Liste des blocs proposés : tous les blocs enregistrés, moins les blocs écartés.
+ * Liste des blocs proposés : les blocs du cœur autorisés et tous les autres blocs.
  *
  * @param bool|array $allowed Blocs autorisés.
  * @return bool|array
  */
 function mrz_theme_allowed_blocks( $allowed ) {
-	if ( is_array( $allowed ) ) {
-		return array_values( array_diff( $allowed, mrz_theme_disallowed_blocks() ) );
-	}
+	$names = is_array( $allowed ) ? $allowed : array_keys( WP_Block_Type_Registry::get_instance()->get_all_registered() );
 
-	$names = array_keys( WP_Block_Type_Registry::get_instance()->get_all_registered() );
-
-	return array_values( array_diff( $names, mrz_theme_disallowed_blocks() ) );
+	return array_values(
+		array_filter(
+			$names,
+			static function ( $name ) {
+				return ! str_starts_with( $name, 'core/' ) || in_array( $name, mrz_theme_allowed_core_blocks(), true );
+			}
+		)
+	);
 }
 add_filter( 'allowed_block_types_all', 'mrz_theme_allowed_blocks' );
 
