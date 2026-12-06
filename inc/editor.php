@@ -105,6 +105,29 @@ function mrz_theme_editor_styles() {
 add_action( 'enqueue_block_assets', 'mrz_theme_editor_styles' );
 
 /**
+ * Articles : lus dans une colonne étroite (48rem, parts/content/single.php). L'éditeur prend
+ * la même largeur et ne propose ni « Grande largeur » ni « Pleine largeur ».
+ *
+ * @param array                   $settings Réglages de l'éditeur.
+ * @param WP_Block_Editor_Context $context  Contexte (contenu édité).
+ * @return array
+ */
+function mrz_theme_post_editor_width( $settings, $context ) {
+	if ( empty( $context->post ) || 'post' !== $context->post->post_type ) {
+		return $settings;
+	}
+
+	$settings['alignWide'] = false;
+	$settings['__experimentalFeatures']['layout']['contentSize'] = '48rem';
+	$settings['__experimentalFeatures']['layout']['wideSize']    = '48rem';
+	$settings['__experimentalFeatures']['layout']['alignments']  = array( 'left', 'center', 'right' );
+	$settings['styles'][] = array( 'css' => 'body{--wp--style--global--content-size:48rem;--wp--style--global--wide-size:48rem}' );
+
+	return $settings;
+}
+add_filter( 'block_editor_settings_all', 'mrz_theme_post_editor_width', 10, 2 );
+
+/**
  * Blocs du cœur écartés : ceux qui font doublon avec le thème (navigation, accordéon
  * remplacé par les blocs Détails sans JavaScript, listes de
  * contenus remplacées par MRZ Display Post, recherche du header), ceux du full site

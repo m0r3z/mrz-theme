@@ -1,5 +1,9 @@
 # Changelog
 
+## Non publié
+
+- Articles : l'éditeur prend la largeur de la colonne de lecture du site (48rem) et ne propose plus « Grande largeur » ni « Pleine largeur », qui ne s'affichaient pas sur le site.
+
 ## 0.1.4 (06/12/2026)
 
 - Menu MRZ Theme : lien **Compositions**, vers la liste des compositions synchronisées (introuvable jusque-là dans un thème classique).
