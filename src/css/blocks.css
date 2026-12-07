@@ -284,6 +284,13 @@
 	mask-position: center;
 }
 
+/* Éditeur et aperçus : l'image reste une <img> (le masque n'est posé qu'au rendu PHP), même taille qu'au front. */
+.wp-block-image.is-style-mrz-icon img {
+	width: var(--mrz-card-icon-size);
+	height: var(--mrz-card-icon-size);
+	object-fit: contain;
+}
+
 /* Images : coins du thème. Pas sur les SVG : ce sont des icônes, l'arrondi les rognerait. */
 .wp-block-image img:not([src$=".svg"]),
 .wp-block-media-text__media img:not([src$=".svg"]),
