@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.13 (07/12/2026)
+
+- Menu mobile plein écran : ouverture plus douce. Le fond arrive en fondu, puis le menu monte légèrement. Le header reste visible par-dessus (logo, menu, outils) et prend les couleurs du panneau ; son burger devient une croix et ferme le menu, le libellé « Menu » reste affiché. Le bouton fermer du panneau n'est plus affiché dans ce style. Le panneau n'est plus une fenêtre modale : le header reste utilisable, le reste de la page devient inerte.
+- Burger : l'icône passe des trois traits à une croix quand le menu est ouvert (tous les styles). Sans libellé visible, son nom pour les lecteurs d'écran passe de « Ouvrir le menu » à « Fermer le menu ».
+- Libellé « Menu » du burger : à droite de l'icône quand le bouton est à gauche du header, à gauche de l'icône quand il est à droite.
+- Transition entre les pages : un lien du menu mobile ferme d'abord le menu, la page change une fois le fondu fini. Avant, la transition partait d'une capture avec le menu ouvert.
+- Menu mobile : vitesses d'ouverture et de fermeture réglables dans l'enfant, `--mrz-menu-open-duration` (0.4s) et `--mrz-menu-close-duration` (0.25s), pour les quatre styles. Les panneaux latéraux et le menu sous le header passent de 0.3s dans les deux sens à ces valeurs.
+- Header transparent : la rubrique en cours du menu prend la couleur du header et est soulignée, au lieu de la couleur des liens du site, sombre sur l'image de la bannière.
+- Éditeur : les images en style Icône ont la même taille qu'en ligne.
+
 ## 0.1.12 (06/12/2026)
 
 - Visibilité par écran des blocs (réglage natif « Masquer ») : deux écrans, comme le header. « Mobile » va jusqu'au point de rupture du menu réglé dans le Customizer, « Ordinateur » commence au-delà. Avant, WordPress basculait à ses propres largeurs (480 et 782 px), sans rapport avec le burger du site.
