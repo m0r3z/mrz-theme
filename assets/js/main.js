@@ -188,12 +188,32 @@
 		}
 	} );
 
-	/* Un lien vers une ancre de la page courante ferme le menu. */
+	/*
+	 * Transition entre les pages (Customizer) : le menu se ferme d'abord, la page change ensuite.
+	 * Sinon la transition part d'une capture avec le menu ouvert et tout s'enchaîne d'un coup.
+	 */
+	var pageTransition = window.mrzTheme && window.mrzTheme.pageTransition && 'onpagereveal' in window && ! window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+
 	panel.querySelectorAll( 'a' ).forEach( function ( link ) {
-		link.addEventListener( 'click', function () {
+		link.addEventListener( 'click', function ( event ) {
+			/* Un lien vers une ancre de la page courante ferme le menu. */
 			if ( link.hash && link.pathname === window.location.pathname ) {
 				closeMenu();
+				return;
 			}
+			// Nouvel onglet, téléchargement, autre site : le navigateur fait comme d'habitude.
+			if ( ! pageTransition || event.defaultPrevented || 0 !== event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || ( link.target && '_self' !== link.target ) || link.hasAttribute( 'download' ) || link.origin !== window.location.origin ) {
+				return;
+			}
+			event.preventDefault();
+			closeMenu();
+			// Le header reprend son apparence en même temps que le panneau s'efface.
+			if ( keepHeader ) {
+				header.classList.remove( 'is-menu-open' );
+			}
+			setTimeout( function () {
+				window.location.assign( link.href );
+			}, 300 );
 		} );
 	} );
 
