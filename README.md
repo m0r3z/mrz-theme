@@ -301,12 +301,13 @@ npm run build
 - **Valider un balisage de blocs** : `npm run validate -- fichier.html` (`tools/validate-blocks.cjs`, avec les scripts de l'éditeur du WordPress du site : blocs invalides et blocs à l'ancien format ; outil de développement, exclu des releases).
 - **Compositions** : WordPress garde leur liste en cache jusqu'au changement de version du thème. Après l'ajout ou la modification d'une composition (parent ou enfant) : `wp eval 'wp_get_theme()->delete_pattern_cache(); wp_get_theme( get_template() )->delete_pattern_cache();'`.
 - **Traductions** : chaînes source en anglais, traduction française dans `languages/fr_FR.po` et `fr_FR.mo`. Après un ajout ou une modification de chaîne : régénérer le `.pot` (`wp i18n make-pot . languages/mrz-theme.pot --exclude=node_modules,lib,dist,src,tools`), compléter `fr_FR.po`, puis `wp i18n make-mo languages/fr_FR.po languages/` et `wp i18n make-json languages/fr_FR.po --no-purge` (traductions des scripts de l'éditeur et des blocs).
-- **Version** : `Version:` dans `style.css` et `MRZ_THEME_VERSION` dans `functions.php`, toujours identiques.
 ### Publier une mise à jour
 
 Les sites se mettent à jour depuis les releases GitHub du dépôt, grâce à [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) (`lib/`, branché dans `inc/updater.php`).
 
-1. **Version** : monter `Version:` dans `style.css` et `MRZ_THEME_VERSION` dans `functions.php`. Premier chiffre si un nom utilisé par les enfants ou les pages casse (fonction `mrz_theme_*`, classe `.mrz-`, variable, hook, bloc `mrz/`, style de bloc, composition), deuxième pour un ajout, troisième pour une correction.
+1. **Version** : monter `Version:` dans `style.css` et `MRZ_THEME_VERSION` dans `functions.php`, toujours identiques. Un nom « casse » quand un nom utilisé par les enfants ou les pages change ou disparaît (fonction `mrz_theme_*`, classe `.mrz-`, variable, hook, bloc `mrz/`, style de bloc, composition) :
+   - en 0.x (aujourd'hui) : deuxième chiffre si un nom casse, troisième pour tout le reste, ajout ou correction ;
+   - à partir de 1.0 : premier chiffre si un nom casse, deuxième pour un ajout, troisième pour une correction.
 2. **CHANGELOG.md** : déplacer « Non publié » sous le numéro de version, avec la date. Les notes de la release reprennent ce bloc.
 3. **Build** : `npm run build`. Commiter, pousser `main`.
 4. **Recette sur MRZ-Dev**, connecté en administrateur, en desktop et en mobile :
@@ -367,7 +368,7 @@ mrz-theme/
 
 **Version publiée : 0.1.13 (07/12/2026).** Issue de MRZ Theme Experience 0.20.1 (historique Git conservé), passée à l'éditeur de blocs le 05/12/2026. Détail dans [CHANGELOG.md](CHANGELOG.md).
 
-Le thème tourne sur MRZ-Dev, où vit le dépôt ; l'accueil (page 7) sert de recette. Le Monde de la Glace est sur MRZ Theme depuis le 05/12/2026. Domaine des Manguiers et Kayamb restent sur MRZ Theme Experience. Beta-Bird et Beta-Sonny sont des sites de test. Les nouveaux sites partent du starter (`starter-mrz-theme`), qui fournit leur thème enfant.
+Le thème tourne sur MRZ-Dev, où vit le dépôt ; l'accueil (page 7) sert de recette. Le Monde de la Glace et Domaine des Manguiers sont sur MRZ Theme et passent en production depuis le 07/12/2026 : un nom qui casse demande désormais un chemin de migration pour ces sites. Kayamb sera refait. Beta-Bird et Beta-Sonny sont des sites de test. Les nouveaux sites partent du starter (`starter-mrz-theme`), qui fournit leur thème enfant.
 
 En place : éditeur de blocs verrouillé par `theme.json` (palette du Customizer, dégradés, tailles et espacements du thème), blocs du cœur aux couleurs du thème, styles de bloc, animations et parallaxe, vidéo de fond conforme, trois blocs sur mesure, compositions et modèles de page, sections globales en blocs (footer, bandeau du haut, colonnes de mega menu), header, menus, transitions de page, lightbox, carrousel, blog, WooCommerce, Gravity Forms, Polylang, mises à jour par les releases GitHub.
 

@@ -8,7 +8,7 @@ Fiche de référence pour l'IA, lue avant de modifier le thème parent. Seulemen
 
 ## Noms à ne jamais casser
 - Préfixes : `mrz_theme_` (fonctions), `mrz_` (theme_mods, CSS), `mrz/` (blocs), `mrz-<nom>` (styles de bloc, classe `is-style-mrz-<nom>`), `mrz-theme/` (compositions). L'enfant prend `mrzchild`.
-- Un bloc, un style, un attribut, une fonction `mrz_theme_*`, une classe `.mrz-`, un hook, un emplacement de menu ou une composition n'est jamais renommé ni supprimé : le contenu des pages et les enfants y sont rattachés. Retirer de l'inserteur, garder le rendu. Un changement qui casse ces noms impose une version majeure et des notes de release.
+- Un bloc, un style, un attribut, une fonction `mrz_theme_*`, une classe `.mrz-`, un hook, un emplacement de menu ou une composition n'est jamais renommé ni supprimé : le contenu des pages et les enfants y sont rattachés. Retirer de l'inserteur, garder le rendu. Un changement qui casse ces noms monte la version selon la règle du README (« Publier une mise à jour ») et demande des notes de migration.
 
 ## Tailwind et CSS du parent
 - Tailwind v4 compile seulement le parent : `npm run build`. `dist/main.css` est commité ; recompiler avant chaque commit qui touche un template PHP ou `src/css/`.
@@ -22,8 +22,15 @@ Fiche de référence pour l'IA, lue avant de modifier le thème parent. Seulemen
 - JS vanilla, sans jQuery, dans `assets/js/`, sans build. L'éditeur aussi (`assets/js/editor.js`, `index.js` des blocs) : objets globaux `wp.*`, sans JSX.
 - Icônes SVG dans `assets/icons/`, affichées par `mrz_theme_icon( 'nom' )` (`fill="currentColor"`). L'enfant remplace une icône par un fichier du même nom dans son `assets/icons/`.
 - Tailles d'images : le thème n'en ajoute aucune, il déclare seulement celles de WooCommerce (`inc/setup.php`). Les templates appellent `medium`, `medium_large`, `large` et `full`. Le tri des tailles générées relève du mu-plugin d'agence `aa-images`.
-- **Traductions** : textdomain `mrz-theme`, chaînes source en anglais. Toute chaîne ajoutée ou modifiée : `languages/mrz-theme.pot`, `fr_FR.po`, puis `fr_FR.mo` et les JSON des scripts.
-- **Version** : `Version:` dans `style.css` et `MRZ_THEME_VERSION` dans `functions.php`, toujours identiques, montées seulement au moment de publier.
+- **Traductions** : textdomain `mrz-theme`, chaînes source en anglais. Toute chaîne ajoutée ou modifiée : `.pot`, `fr_FR.po`, `.mo` et JSON des scripts (commandes : README).
+- **Version** : montée seulement au moment de publier, selon la règle du README (« Publier une mise à jour »).
+
+## À chaque changement du parent
+Dans le même commit que le code :
+1. **CHANGELOG.md** : une ligne sous `## Non publié` (créer la section si elle manque), en français, du point de vue du site.
+2. **Fiche `docs/ia/` du sujet** : tout comportement, réglage, classe ou hook ajouté, modifié ou retiré y est décrit. Une fiche périmée induit l'IA en erreur sur le site suivant.
+3. **`variables.md`** pour toute variable ajoutée (avec sa valeur par défaut), en plus de `src/css/tokens.css`.
+4. **Traductions** si une chaîne change, **`npm run build`** si `src/css/` ou un template PHP change.
 
 ## Surcharges et hooks offerts à l'enfant
 - Surcharge d'un gabarit : même chemin dans l'enfant (`parts/`), en dernier recours (la copie ne reçoit plus les corrections du parent).
