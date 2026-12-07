@@ -241,6 +241,14 @@
 		opacity: 0.75;
 	}
 
+	/* Rubrique en cours sur le header transparent : couleur du header, repérée par un soulignement (pas par la couleur seule). */
+	.mrz-header-transparent .mrz-header:not(.is-scrolled, .is-menu-open) .mrz-menu > :is(.current-menu-item, .current-menu-ancestor) > a {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.4em;
+	}
+
 	.mrz-menu li {
 		position: relative;
 	}
