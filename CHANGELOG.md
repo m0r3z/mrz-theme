@@ -1,6 +1,6 @@
 # Changelog
 
-## Non publié
+## 0.1.14 (07/12/2026)
 
 - Image principale : une Couverture en premier bloc reçoit de nouveau `fetchpriority="high"` quand le header a un mega menu avec image. L'image du mega menu prenait la priorité de WordPress, que le thème lui retirait ensuite sans la rendre : plus aucune image de la page n'était prioritaire.
 - Consignes pour l'IA : menu mobile (plein écran, burger, vitesses) et transitions de page à jour ; règle de version unique dans le README (en 0.x, deuxième chiffre si un nom casse, troisième pour le reste) ; à chaque changement du parent, CHANGELOG, fiche `docs/ia/` et `variables.md` dans le même commit.
