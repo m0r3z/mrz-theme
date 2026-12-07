@@ -65,7 +65,7 @@
 	}
 
 	/* Header transparent : par-dessus le hero, couleurs claires jusqu'au défilement. */
-	.mrz-header-transparent .mrz-header:not(.is-scrolled) {
+	.mrz-header-transparent .mrz-header:not(.is-scrolled, .is-menu-open) {
 		backdrop-filter: none;
 		--mrz-focus-color: var(--mrz-header-transparent-color);
 		/* Sous-menus : fond plein du site, même quand le header est transparent. */
@@ -74,7 +74,7 @@
 	}
 
 	/* Les sous-menus ont le fond du site : ils reprennent le focus du site, pas celui du header transparent. */
-	.mrz-header-transparent .mrz-header:not(.is-scrolled) .sub-menu {
+	.mrz-header-transparent .mrz-header:not(.is-scrolled, .is-menu-open) .sub-menu {
 		--mrz-focus-color: var(--mrz-site-focus-color);
 	}
 
@@ -119,6 +119,36 @@
 		color: var(--mrz-header-color);
 	}
 
+	/*
+	 * Menu plein écran ouvert : le header reste au-dessus du panneau et en prend les
+	 * couleurs. Header non collant : il se colle en haut le temps du menu (sticky garde sa place,
+	 * le transparent absolu passe en fixe).
+	 */
+	.mrz-header.is-menu-open,
+	.mrz-header-transparent .mrz-header.is-menu-open {
+		z-index: 101;
+		background: transparent;
+		border-color: transparent;
+		color: var(--color-text);
+		backdrop-filter: none;
+		--mrz-focus-color: var(--mrz-site-focus-color);
+	}
+
+	body:not(.mrz-header-sticky, .mrz-header-transparent) .mrz-header.is-menu-open {
+		position: sticky;
+		top: 0;
+	}
+
+	.mrz-header-transparent:not(.mrz-header-sticky) .mrz-header.is-menu-open {
+		position: fixed;
+	}
+
+	@media (min-width: 601px) {
+		.admin-bar:not(.mrz-header-sticky, .mrz-header-transparent) .mrz-header.is-menu-open {
+			top: var(--wp-admin--admin-bar--height, 32px);
+		}
+	}
+
 	/* Logo */
 	.mrz-logo {
 		display: inline-flex;
@@ -157,11 +187,11 @@
 		display: none;
 	}
 
-	.mrz-header-transparent .mrz-header:not(.is-scrolled) .mrz-logo:has(.mrz-logo__img--transparent) .mrz-logo__img:not(.mrz-logo__img--transparent) {
+	.mrz-header-transparent .mrz-header:not(.is-scrolled, .is-menu-open) .mrz-logo:has(.mrz-logo__img--transparent) .mrz-logo__img:not(.mrz-logo__img--transparent) {
 		display: none;
 	}
 
-	.mrz-header-transparent .mrz-header:not(.is-scrolled) .mrz-logo__img--transparent {
+	.mrz-header-transparent .mrz-header:not(.is-scrolled, .is-menu-open) .mrz-logo__img--transparent {
 		display: block;
 	}
 
@@ -206,7 +236,7 @@
 		color: var(--mrz-link-color);
 	}
 
-	.mrz-header-transparent .mrz-header:not(.is-scrolled) .mrz-menu .menu-item > a:hover {
+	.mrz-header-transparent .mrz-header:not(.is-scrolled, .is-menu-open) .mrz-menu .menu-item > a:hover {
 		color: inherit;
 		opacity: 0.75;
 	}
@@ -434,11 +464,45 @@
 		cursor: pointer;
 	}
 
+	/* Burger : les trois traits deviennent une croix quand le menu est ouvert. */
+	.mrz-burger__icon {
+		display: grid;
+		width: 24px;
+		height: 24px;
+	}
+
+	.mrz-burger__icon svg {
+		grid-area: 1 / 1;
+		transition: opacity 0.3s var(--mrz-ease), rotate 0.3s var(--mrz-ease);
+	}
+
+	.mrz-burger__close,
+	.mrz-burger[aria-expanded="true"] .mrz-burger__open {
+		opacity: 0;
+		rotate: -90deg;
+	}
+
+	.mrz-burger[aria-expanded="true"] .mrz-burger__close {
+		opacity: 1;
+		rotate: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.mrz-burger__icon svg {
+			transition: none;
+		}
+	}
+
 	/* Libellé « Menu » visible à côté du burger (réglage du Customizer). */
 	.mrz-burger:has(.mrz-burger__label) {
 		width: auto;
 		gap: var(--mrz-space-xs);
 		padding-inline: var(--mrz-space-xs);
+	}
+
+	/* Burger à droite du header : le libellé passe à gauche de l'icône (ordre visuel seulement, un seul bouton). */
+	.mrz-header__end .mrz-burger {
+		flex-direction: row-reverse;
 	}
 
 	.mrz-burger__label {
@@ -680,11 +744,37 @@
 		transform: translateX(-100%);
 	}
 
-	/* Plein écran : le panneau couvre tout, en fondu. */
+	/*
+	 * Plein écran : le fond arrive en fondu, puis le contenu monte doucement.
+	 * Le header reste visible par-dessus : son burger ferme le menu.
+	 */
 	.mrz-offcanvas--fullscreen .mrz-offcanvas__panel {
 		width: 100%;
 		transform: none;
 		opacity: 0;
+		transition: opacity 0.25s var(--mrz-ease);
+	}
+
+	.mrz-offcanvas--fullscreen.is-open .mrz-offcanvas__panel {
+		transition-duration: 0.4s;
+	}
+
+	.mrz-offcanvas--fullscreen .mrz-offcanvas__panel > * {
+		opacity: 0;
+		translate: 0 1.5rem;
+		transition: opacity 0.2s var(--mrz-ease), translate 0.2s var(--mrz-ease);
+	}
+
+	.mrz-offcanvas--fullscreen.is-open .mrz-offcanvas__panel > * {
+		opacity: 1;
+		translate: none;
+		transition-duration: 0.5s;
+		transition-delay: 0.1s;
+	}
+
+	.mrz-offcanvas--fullscreen .mrz-offcanvas__overlay,
+	.mrz-offcanvas--fullscreen .mrz-offcanvas__close {
+		display: none;
 	}
 
 	/* Connecté : le menu s'ouvre sous la barre d'admin (fixe au-delà de 600px). */
@@ -715,7 +805,9 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		.mrz-offcanvas__overlay,
-		.mrz-offcanvas__panel {
+		.mrz-offcanvas__panel,
+		.mrz-offcanvas--fullscreen .mrz-offcanvas__panel > *,
+		.mrz-offcanvas--fullscreen.is-open .mrz-offcanvas__panel > * {
 			transition: none;
 		}
 	}
@@ -726,17 +818,9 @@
 		margin-bottom: var(--mrz-space-md);
 	}
 
-	/* Plein écran : le bouton fermer en haut à droite, dans la marge du site, centré sur la hauteur du header. */
-	.mrz-offcanvas--fullscreen .mrz-offcanvas__close {
-		position: fixed;
-		top: calc(var(--wp-admin--admin-bar--height, 0px) + (var(--mrz-header-height, 4.5rem) - 2.75rem) / 2);
-		right: var(--mrz-gutter);
-		z-index: 1;
-		margin: 0;
-	}
-
+	/* Plein écran : le menu commence sous le header (hauteur mesurée par main.js à l'ouverture). */
 	.mrz-offcanvas--fullscreen .mrz-offcanvas__panel {
-		padding-top: calc(var(--mrz-header-height, 4.5rem) + var(--mrz-space-md));
+		padding-top: calc(var(--mrz-menu-offset, var(--mrz-header-height, 4.5rem)) + var(--mrz-space-md));
 	}
 
 	.mrz-mobile-nav,

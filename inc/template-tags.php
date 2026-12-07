@@ -143,12 +143,15 @@ function mrz_theme_menu_button( $always = false ) {
 	$extra_class = ! $always && 'none' === mrz_theme_menu_button_desktop() ? ' mrz-mobile-only' : '';
 	?>
 	<button type="button" class="mrz-burger<?php echo esc_attr( $extra_class ); ?>" data-mrz-menu-toggle aria-controls="mrz-mobile-menu" aria-expanded="false">
-		<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+		<span class="mrz-burger__icon">
+			<svg class="mrz-burger__open" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+			<svg class="mrz-burger__close" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+		</span>
 		<?php if ( mrz_theme_option( 'menu_button_label' ) ) : ?>
 			<?php // Libellé visible : il sert aussi de nom au bouton (RGAA 11.9, l'état vient d'aria-expanded). ?>
 			<span class="mrz-burger__label"><?php echo esc_html_x( 'Menu', 'menu button', 'mrz-theme' ); ?></span>
 		<?php else : ?>
-			<span class="screen-reader-text"><?php esc_html_e( 'Open menu', 'mrz-theme' ); ?></span>
+			<span class="screen-reader-text" data-mrz-label-close="<?php esc_attr_e( 'Close menu', 'mrz-theme' ); ?>"><?php esc_html_e( 'Open menu', 'mrz-theme' ); ?></span>
 		<?php endif; ?>
 	</button>
 	<?php

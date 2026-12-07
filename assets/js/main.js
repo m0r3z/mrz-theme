@@ -85,6 +85,8 @@
 	var lastFocus = null;
 	var closeTimer = null;
 	var isDropdown = 'dropdown' === panel.getAttribute( 'data-mrz-style' );
+	/* Plein écran : le header reste visible et actif par-dessus le menu, son burger le ferme. */
+	var keepHeader = 'fullscreen' === panel.getAttribute( 'data-mrz-style' ) && header;
 
 	/* Panneau modal : le reste de la page devient inerte, le focus ne peut plus en sortir. */
 	var inertElements = [];
@@ -93,7 +95,7 @@
 		if ( value ) {
 			Array.prototype.forEach.call( body.children, function ( element ) {
 				// Les zones d'annonce restent actives : un message doit pouvoir être lu menu ouvert.
-				if ( element !== panel && ! element.inert && 'SCRIPT' !== element.tagName && ! element.matches( '[aria-live], [role="status"], [role="alert"], .a11y-speak-intro-text' ) ) {
+				if ( element !== panel && ! ( keepHeader && element.contains( header ) ) && ! element.inert && 'SCRIPT' !== element.tagName && ! element.matches( '[aria-live], [role="status"], [role="alert"], .a11y-speak-intro-text' ) ) {
 					element.inert = true;
 					inertElements.push( element );
 				}
@@ -109,6 +111,14 @@
 	function setExpanded( value ) {
 		toggles.forEach( function ( toggle ) {
 			toggle.setAttribute( 'aria-expanded', value ? 'true' : 'false' );
+			// Burger sans libellé visible : son nom dit ce qu'il fait (ouvrir ou fermer).
+			var text = toggle.querySelector( '[data-mrz-label-close]' );
+			if ( text ) {
+				if ( ! text.hasAttribute( 'data-mrz-label-open' ) ) {
+					text.setAttribute( 'data-mrz-label-open', text.textContent );
+				}
+				text.textContent = text.getAttribute( value ? 'data-mrz-label-close' : 'data-mrz-label-open' );
+			}
 		} );
 	}
 
@@ -120,6 +130,11 @@
 			panel.style.setProperty( '--mrz-menu-top', Math.max( 0, header.getBoundingClientRect().bottom ) + 'px' );
 		}
 		panel.hidden = false;
+		if ( keepHeader ) {
+			header.classList.add( 'is-menu-open' );
+			/* Le menu commence sous le header, bandeau et barre d'admin compris. */
+			panel.style.setProperty( '--mrz-menu-offset', Math.max( 0, header.getBoundingClientRect().bottom - panel.getBoundingClientRect().top ) + 'px' );
+		}
 		requestAnimationFrame( function () {
 			panel.classList.add( 'is-open' );
 		} );
@@ -128,7 +143,7 @@
 		if ( ! isDropdown ) {
 			setPageInert( true );
 		}
-		var firstFocus = isDropdown ? panel.querySelector( 'nav a' ) : panel.querySelector( '.mrz-offcanvas__close' );
+		var firstFocus = isDropdown || keepHeader ? panel.querySelector( 'nav a' ) : panel.querySelector( '.mrz-offcanvas__close' );
 		if ( firstFocus ) {
 			firstFocus.focus();
 		}
@@ -144,6 +159,9 @@
 		setPageInert( false );
 		closeTimer = setTimeout( function () {
 			panel.hidden = true;
+			if ( keepHeader ) {
+				header.classList.remove( 'is-menu-open' );
+			}
 		}, 300 );
 		if ( lastFocus ) {
 			lastFocus.focus();
