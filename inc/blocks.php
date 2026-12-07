@@ -386,6 +386,10 @@ function mrz_theme_menu_image_loading( $attributes ) {
 		return $attributes;
 	}
 
+	// WordPress ne donne la priorité qu'à une image : retirée ici, elle revient à l'image principale.
+	if ( isset( $attributes['fetchpriority'] ) && 'high' === $attributes['fetchpriority'] ) {
+		wp_high_priority_element_flag( true );
+	}
 	unset( $attributes['fetchpriority'] );
 	$attributes['loading']  = 'lazy';
 	$attributes['decoding'] = 'async';

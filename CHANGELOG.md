@@ -1,5 +1,9 @@
 # Changelog
 
+## Non publié
+
+- Image principale : une Couverture en premier bloc reçoit de nouveau `fetchpriority="high"` quand le header a un mega menu avec image. L'image du mega menu prenait la priorité de WordPress, que le thème lui retirait ensuite sans la rendre : plus aucune image de la page n'était prioritaire.
+
 ## 0.1.13 (07/12/2026)
 
 - Menu mobile plein écran : ouverture plus douce. Le fond arrive en fondu, puis le menu monte légèrement. Le header reste visible par-dessus (logo, menu, outils) et prend les couleurs du panneau ; son burger devient une croix et ferme le menu, le libellé « Menu » reste affiché. Le bouton fermer du panneau n'est plus affiché dans ce style. Le panneau n'est plus une fenêtre modale : le header reste utilisable, le reste de la page devient inerte.
