@@ -225,6 +225,10 @@
 
 	--mrz-header-reveal-duration: 0.4s; /* header caché en descendant : glissement */
 
+	/* Menu mobile (tous les styles) : ouverture et fermeture. En plein écran, le contenu monte un peu après le fond. */
+	--mrz-menu-open-duration: 0.4s;
+	--mrz-menu-close-duration: 0.25s;
+
 	/* Formulaire de recherche (header, 404). */
 	--mrz-search-width: 30rem; /* panneau du header sur grand écran */
 	--mrz-search-height: 3.5rem;

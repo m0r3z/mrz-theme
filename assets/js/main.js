@@ -149,6 +149,16 @@
 		}
 	}
 
+	/* Durée de fermeture (--mrz-menu-close-duration) : le panneau est masqué, la page change, une fois le fondu fini. */
+	function closeDuration() {
+		var value = getComputedStyle( panel ).getPropertyValue( '--mrz-menu-close-duration' ).trim();
+		var number = parseFloat( value );
+		if ( isNaN( number ) ) {
+			return 300;
+		}
+		return /ms$/.test( value ) ? number : number * 1000;
+	}
+
 	function closeMenu() {
 		if ( panel.hidden ) {
 			return;
@@ -162,7 +172,7 @@
 			if ( keepHeader ) {
 				header.classList.remove( 'is-menu-open' );
 			}
-		}, 300 );
+		}, closeDuration() );
 		if ( lastFocus ) {
 			lastFocus.focus();
 		}
@@ -213,7 +223,7 @@
 			}
 			setTimeout( function () {
 				window.location.assign( link.href );
-			}, 300 );
+			}, closeDuration() );
 		} );
 	} );
 
